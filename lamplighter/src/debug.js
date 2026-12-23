@@ -9,6 +9,8 @@ const M = {
   landing: [['Braking over the crater'], ['Controls are yours', ctl], ['Two hundred metres', at('d4')], ['Fifty metres', at('d5')], ['Touchdown', (G) => G.ch.down]],
   surface: [['Ramp and rover'], ['Driving', (G) => G.ch.mode === 'drive' && !G.filming], ['First mirror', (G) => G.ch.mode === 'aim'], ['The Well', at('s8')], ['Ice turns to steam', at('s9')], ['The pump', at('s11')], ['Last mirror', at('s13')], ['Station lights up', at('s14')], ['Airlock', at('s15')], ['Something green', at('b1')]],
   finale: [['Signal to Earth'], ['One light', at('f2')], ['More lights', at('f4')], ['Mars answered', at('k4')]],
+  entry: [['The long way to Mars'], ['Mars ahead', at('m2')], ['Heat shield', at('e1')], ['Controls are yours', ctl], ['Out of the fire', (G) => G.ch.mode === 'drop'], ['Parachute', (G) => G.ch.mode === 'chute'], ['Engine on', (G) => G.ch.mode === 'power'], ['Touchdown', at('e8')]],
+  mars: [['Voice in the dust'], ['Controls are yours', (G) => G.ch.mode === 'drive' && !G.filming], ['First lamp', at('r5')], ['Fourth lamp', at('r6')], ['The door opens', at('r8')], ['One word', at('r9')], ['The second storm', at('r12')], ['Heart of the ring', at('r15')], ['Blue sunset', at('r16')]],
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');

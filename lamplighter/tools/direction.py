@@ -3,6 +3,8 @@ CAST = {
  'E': "A man in his late forties, neutral American accent, warm, slightly husky low baritone, relaxed and intimate. Talks quietly and close to a radio microphone, like a real person to a friend, never like an announcer or narrator. No loud breaths, gasps or sighs. ",
  'W': "A dry, quick-witted woman in her thirties with a clear mid-range voice, a ship's computer with a sense of humour. Conversational, never like an announcer. ",
  'O': "A woman in her fifties with a deep, calm, weathered voice, a station commander recording a private log. ",
+ 'N': "A woman in her early sixties with a low, warm, slightly rough voice and a clear, neutral accent. Patient and dry-humoured, someone who has led a small community through hard years. Speaks quietly, close to a radio microphone, never like an announcer. ",
+ 'A': "A woman of about forty with a soft, slightly husky voice and a light, neutral accent. An engineer recording a last log entry, exhausted, completely calm, almost smiling. Very close to the microphone. ",
 }
 FEEL = {
  'p1': "Tender and nostalgic, remembering something he only knows from stories. A small smile on 'a light on'.",
@@ -84,4 +86,17 @@ FEEL = {
  'f4': "Quick, amazed counting, then she gives up, laughing softly, deeply happy.",
  'k4': "Quiet and intimate, then a spark of amazement and hope on 'Mars answered'.",
  'f5': "Stops dead. A long stunned pause after 'Wick', then slow disbelief, voice rising.",
+ 'm1': "Dry and a little lonely, trying to be light about it. A soft pause before the last sentence.",
+ 'm3': "Dry storytelling, no sighs. Lands on 'which one' with a small shrug.",
+ 'e1': "Deadpan, brisk.", 'e2': "Clear instructions, calm but urgent on 'or we melt'.", 'e3': "Completely deadpan, mild and cheerful.",
+ 'e4': "Brisk and precise, a firm falling tone on 'Not before'.", 'e4b': "Quick, firm warning.", 'e5': "Pleased, dry, a small smile. No shouting.",
+ 'e6': "Focused, steady instructions.", 'e7': "Stops herself, surprised. Quiet wonder on the last sentence.", 'e8': "Long relief hidden behind dignity. Dry.", 'e8c': "Quick and level, then resigned. No gasp, no question.",
+ 'r1': "Breathless disbelief on 'you're real', then she gathers herself and gives firm, careful instructions.",
+ 'r2': "Practical, peering into the dark. Slight hope at the end.", 'r3': "Tired and matter of fact, an old sorrow under it.", 'r4': "Dry and warm, no pause and no sigh.",
+ 'r5': "Soft, touched, like greeting an old friend.", 'r6': "Rising joy, voice almost breaking, then calling out loud and warm to the children in the next room.", 'r7': "Calm correction.",
+ 'r8': "Close to tears but steady and kind.", 'r9': "Slow, proud, remembering her mother. A pause before 'Yes'.", 'r10': "Gentle, curious.", 'r11': "Simple and quiet, letting it land.",
+ 'r12': "Serious, level, like a doctor with bad news.", 'r13': "Low, no jokes now.", 'r13b': "Practical, a tired dreamer who still believes in the drawing.", 'r14': "Quiet, certain, warm.",
+ 'r15': "Handing over something precious. Ends with a small smile.", 'r16': "Soft, relaxed at last, a host showing the view.", 'r17': "Quiet, short, moved. No sigh.",
+ 'c1': "Dry, squinting, a little awed under the joke.", 'c3': "Brisk facts, a dry last sentence.", 'c4': "Thoughtful, hopeful.", 'c5': "Prim relief.", 'c6': "Clear instructions, a light warning at the end.", 'c7': "Quick, alarmed, almost comic.", 'c8': "Relieved, short, dry.", 'c8c': "Rueful.", 'c9': "Hushed admiration, then a little sad.", 'c10': "Focused and practical.", 'c11': "Soft delight.", 'c12': "Pleased, then wry and small.", 'c13': "Quiet, a respectful fear.", 'c14': "Very gentle, as if to a friend far away.",
+ 'v1': "Warm, storytelling, wistful.", 'v2': "Matter of fact, then a drop in the voice on the last sentence.", 'v3': "Deadpan.", 'v4': "Clear and calm instructions.", 'v5': "Alert.", 'v6': "Breath held, wonder.", 'v7': "Low and serious, a dry last sentence.", 'v8': "Hushed, she has found it.", 'v9': "Concentrated, quiet.", 'v9b': "Sharp alarm.", 'v10': "Triumph, urgent.", 'v11': "Exhausted, peaceful. Slow. A long pause before the last sentence, which is almost a whisper.", 'v12': "Relief spreading slowly.", 'v14': "Tiny, touched, trying not to show it.", 'v15': "Rueful.",
 }

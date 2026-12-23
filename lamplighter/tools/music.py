@@ -125,4 +125,21 @@ def finale():
     for r, th in ((0, TH), (4, TH), (8, TH2)): [(s.piano(n(m), (r * 4 + t) * b, d * b * 1.2, .5), r >= 8 and s.strings(n(m), (r * 4 + t) * b, d * b, .9, att=.35, bright=.9)) for t, m, d in th]
     for t, m in ((64, 'A4'), (66, 'D5'), (68, 'E5'), (71, 'A5')): s.piano(n(m), t * b, 5, .4)
     s.out('finale', fade=6, rev=4.6)
+def dust():  # Mars in the storm: low drones, a slow heartbeat, a plucked figure that keeps losing its way
+    s = Mix(84, 66, seed=21); b = s.b; seq = ['Dm', 'Dm', 'Bbm9', 'Dm', 'Gm', 'Dm', 'Bbm9', 'Am']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 10.4; s.sub(c[0], t, 10, .62); [s.strings(m - 12, t, 9.6, .34, att=3, bright=.10) for m in c[1:4]]; s.drum(t, .42, 40, 1.2); s.drum(t + b * 1.4, .22, 38, 1.); s.swell(t + 5, 5, .10, 200, 1600)
+        for q in range(7): (q * 3 + i) % 4 and s.pluck([c[1], c[3], c[4], c[2], c[5], c[3], c[1]][q], t + q * b * 1.5, .24, (-1) ** q * .6, send=.9)
+    s.out('dust', True, 5., .75, .06)
+def candor():  # the door opens: warm strings, the lamp theme on the piano
+    s = Mix(82, 66, seed=22); b = s.b; seq = ['Bb', 'F/A', 'Gm', 'C', 'F', 'C/E', 'Dm', 'Bb', 'F/A', 'Gm', 'Bb', 'C', 'F', 'C/E', 'Dm', 'Bb', 'F', 'F', 'Dm', 'Bb', 'F', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 4 * b; g = min(.75, .3 + i * .05); s.sub(c[0], t, 4 * b, .5); [s.strings(m, t, 4 * b, .52 * g, att=1.4, bright=.2 + .4 * g) for m in c[1:5]]; [s.pluck(c[j] + 12, t + q * b, .26, (-1) ** q * .5) for q, j in ((0, 1), (1, 3), (2, 4), (3, 5))]
+    for r, th in ((4, TH), (12, TH2)): [s.piano(n(m), (r * 4 + t) * b, d * b * 1.2, .42) for t, m, d in th]
+    s.out('candor', True, 4.6, .65, .07)
+def bluesun():  # blue sunset
+    s = Mix(38, 60, seed=23); b = s.b; seq = ['Bbm9', 'F/A', 'Gm', 'Bb', 'F', 'C/E', 'Bb', 'F', 'F']
+    for i, k in enumerate(seq): c = ch(k); t = i * 4 * b; g = [.4, .5, .6, .75, .9, .9, .7, .5, .3][i]; s.sub(c[0], t, 4 * b, .6 * g + .1); [s.strings(m, t, 4 * b, .6 * g, att=1.6, bright=.2 + .6 * g) for m in c[1:5]]; [s.choir(m + 12, t, 4 * b, .42 * g) for m in c[2:4]]; [s.glass(c[j] + 24, t + q * b, .10, (-1) ** q * .7) for q, j in ((1, 3), (3, 4))]
+    [s.piano(n(m), (8 + t) * b, d * b * 1.3, .5) for t, m, d in TH]
+    s.out('bluesun', fade=6, rev=5.)
 for c in sys.argv[2:]: globals()[c]()
