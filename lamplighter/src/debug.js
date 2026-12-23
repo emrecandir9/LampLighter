@@ -12,6 +12,7 @@ const M = {
   entry: [['The long way to Mars'], ['Mars ahead', at('m2')], ['Heat shield', at('e1')], ['Controls are yours', ctl], ['Out of the fire', (G) => G.ch.mode === 'drop'], ['Parachute', (G) => G.ch.mode === 'chute'], ['Engine on', (G) => G.ch.mode === 'power'], ['Touchdown', at('e8')]],
   mars: [['Voice in the dust'], ['Controls are yours', (G) => G.ch.mode === 'drive' && !G.filming], ['First lamp', at('r5')], ['Fourth lamp', at('r6')], ['The door opens', at('r8')], ['One word', at('r9')], ['The second storm', at('r12')], ['Heart of the ring', at('r15')], ['Blue sunset', at('r16')]],
   mercury: [['Across the Sun'], ['The crescent', at('c2')], ['Landing in the dark', at('c4')], ['Controls are yours', (G) => G.ch.mode === 'drive' && !G.filming], ['The foundry', at('c9')], ['First pour', (G) => !!G.ch.pour], ['Three pieces', at('c12')], ['The Sun up close', at('c13')]],
+  venus: [['The bright one'], ['The balloon opens', at('v3')], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['Under the clouds', at('v6')], ['The last kilometres', (G) => G.ch.mode === 'deep' && G.ch.ctl], ['Aphrodite', at('v8')], ['Caught', at('v10')], ['The last entry', at('v11')], ['Above the clouds', at('v13')]],
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');

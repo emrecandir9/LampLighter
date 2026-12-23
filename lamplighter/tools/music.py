@@ -153,4 +153,16 @@ def corona():  # the Sun up close: a huge quiet chord that never stands still
     s = Mix(34, 60, seed=25); b = s.b; seq = ['Dm', 'Bbm9', 'F/A', 'Gm', 'Bb', 'C', 'F', 'F']
     for i, k in enumerate(seq): c = ch(k); t = i * 4 * b; g = [.35, .5, .6, .7, .9, 1., .8, .4][i]; s.sub(c[0], t, 4 * b, .7 * g + .1); [s.strings(m, t, 4 * b, .62 * g, att=1.4, bright=.2 + .7 * g) for m in c[1:5]]; [s.choir(m + 12, t, 4 * b, .5 * g) for m in c[1:4]]; s.drum(t, .5 * g, 36, 1.8)
     s.out('corona', fade=5, rev=5.)
+def veil():  # Venus from above: warm, floating, a slow waltz that never lands
+    s = Mix(84, 76, seed=26); b = s.b; seq = ['F', 'Dm', 'Bbm9', 'C', 'F/A', 'Gm', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 12 * b; s.sub(c[0], t, 12 * b * .95, .42); [s.strings(m, t, 12 * b, .34, att=2.6, bright=.34) for m in c[1:4]]; s.choir(c[3] + 12, t + 3 * b, 9 * b, .22)
+        for q in range(12): q % 3 == 0 and s.pluck(c[1 + q // 3 % 3], t + q * b, .22, -.4, send=.8); q % 3 and s.pluck(c[2 + (q % 3)] + 12, t + q * b, .13, .45, send=.9)
+        s.glass(c[4] + 12, t + 1.5 * b, .10, .3); s.glass(c[3] + 12, t + 7.5 * b, .09, -.3); s.swell(t + 6 * b, 6 * b, .10, 250, 1500)
+    s.out('veil', True, 4.6, .6, .04)
+def deep():  # the bottom of an ocean of air: pressure, very low, one bell from the city
+    s = Mix(80, 54, seed=27); b = s.b; seq = ['Dm', 'Bbm9', 'Gm', 'Am', 'Dm', 'Bb', 'Gm', 'Am']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b, .85); [s.strings(m - 12, t, 8 * b, .40, att=3., bright=.08) for m in c[1:4]]; s.drum(t, .55, 34, 2.6); s.drum(t + 4.5 * b, .28, 36, 2.2); s.glass(c[2] + 12, t + 2 * b, .16, .1); s.glass(c[1] + 12, t + 5 * b, .10, -.2); s.swell(t + 3 * b, 5 * b, .16, 90, 420)
+    s.out('deep', True, 5.2, .75, .05)
 for c in sys.argv[2:]: globals()[c]()

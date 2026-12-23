@@ -30,7 +30,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;c
 #credits{background:var(--glass);border-radius:8px;padding:4px 8px;position:fixed;right:24px;bottom:16px;font-size:13px;line-height:20px;color:var(--ink3);max-width:46vw;text-align:right;opacity:0;pointer-events:none;transition:opacity .6s}.home:not(.charting) #credits{opacity:1}
 #pad{position:fixed;left:24px;bottom:96px;width:128px;height:128px;border-radius:50%;border:1px solid var(--line);background:rgba(10,9,8,.3);display:grid;place-items:center}#pad i{width:52px;height:52px;border-radius:50%;background:rgba(241,236,228,.28)}#tbtn{position:fixed;right:24px;bottom:104px;display:flex;gap:12px;align-items:flex-end}#tbtn button{width:80px;height:80px;border-radius:50%;background:rgba(10,9,8,.45);border:1px solid var(--line);text-align:center}.menu #pad,.menu #tbtn,.film #pad,.film #tbtn{display:none}
 @media (max-width:720px){#goal{left:20px;top:68px;font-size:19px;line-height:26px}#nums{left:20px;bottom:20px;gap:16px}#nums b{font-size:20px;min-width:64px}#nums span{font-size:13px}#sub{font-size:18px;line-height:26px;bottom:240px}#title dl,#credits{background:var(--glass);border-radius:8px;padding:4px 8px;display:none}#tools{right:8px;top:8px}#hint{bottom:88px;font-size:16px}.mk{font-size:14px}#worlds{justify-content:center}}
-@media (min-width:721px) and (max-width:1100px){#hint{bottom:104px}#sub{bottom:168px}}
+@media (min-width:721px) and (max-width:1500px){#hint{bottom:104px}#sub{bottom:168px}}
 #debug,.scr{touch-action:pan-y}.touch #hint{bottom:auto;top:132px}
 @media (max-height:560px){.touch #hint{top:64px}.touch #sub{bottom:88px;max-width:440px}}
 @media (max-height:560px){#title dl{display:none}}
