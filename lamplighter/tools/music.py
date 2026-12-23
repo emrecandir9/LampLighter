@@ -271,8 +271,8 @@ def starbow():  # almost as fast as light
     s = Mix(98, 112, seed=40); b = s.b; seq = ['Dm', 'Bb', 'F', 'C', 'Gm', 'Bb', 'F/A', 'C', 'Dm', 'F', 'Bb', 'Gm', 'C', 'C', 'Dm', 'Bb', 'F', 'C', 'Gm', 'Bb', 'C', 'F']
     for i, k in enumerate(seq):
         c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b * .95, .6); [s.strings(m + 12, t, 8 * b, .24, att=1, bright=.7) for m in c[1:5]]; s.choir(c[3] + 12, t, 8 * b, .2)
-        for q in range(16): s.pluck(c[1 + [0, 2, 1, 3, 2, 3, 1, 2][q % 8]] + 12 * (1 + (q % 4 == 3)), t + q * .5 * b, .13, (-1) ** q * .6, send=.8)
-        for q in range(4): s.drum(t + q * 2 * b, .34 if q % 2 == 0 else .18, 44, .7)
+        for q in range(16): s.pluck(c[1 + [0, 2, 1, 3, 2, 3, 1, 2][q % 8]] + 12 * (1 + (q % 4 == 3)), t + q * .5 * b, .18, (-1) ** q * .6, send=.7)
+        for q in range(4): s.drum(t + q * 2 * b, .52 if q % 2 == 0 else .30, 44, .7)
         s.glass(c[4] + 24, t + 6 * b, .09, .4); i % 4 == 3 and s.swell(t + 4 * b, 4 * b, .16, 400, 6000)
     s.out('starbow', True, 5., .6, .062)
 def hole():  # four million Suns, squeezed into the dark
