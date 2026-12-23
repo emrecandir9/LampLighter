@@ -245,14 +245,16 @@ def rowing(): tune('rowing', 80, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), 
 def cliff():  # Miranda: a long, long way down. High and thin, the floor far below
     s = Mix(94, 60, seed=33); b = s.b; seq = ['Dm', 'Bbm9', 'Gm', 'Dm', 'Am', 'Bbm9', 'Gm', 'A']
     for i, k in enumerate(seq):
-        c = ch(k); t = i * 11.5 * b; s.sub(c[0], t, 11 * b, .55); [s.strings(m + 12, t, 11.5 * b, .10, att=3.4, bright=.30) for m in c[2:5]]; s.choir(c[3] + 12, t + 3 * b, 8 * b, .07)
-        for q in range(6): s.pluck(c[4 - q % 4] + 12 - (q // 4) * 12, t + q * 1.75 * b, .15, .7 - q * .28, send=.9)
+        c = ch(k); t = i * 11.5 * b; x = i / 7; s.sub(c[0], t, 11 * b, .28 + .5 * x); [s.strings(m + 12, t, 11.5 * b, .045 + .13 * x, att=3.4 - 2 * x, bright=.18 + .40 * x) for m in c[2:5]]; s.choir(c[3] + 12, t + 3 * b, 8 * b, .03 + .10 * x)
+        for q in range(6): s.pluck(c[4 - q % 4] + 12 - (q // 4) * 12, t + q * 1.75 * b, .07 + .15 * x, .7 - q * .28, send=.9)
         s.glass(c[2] + 24, t + 5.5 * b, .08, .5); s.glass(c[1] + 24, t + 8.5 * b, .06, -.5)
-    [s.lamp(s.fiddle, i * 11.5 * b + 4 * b, .40, 12, 1.4) for i in (2, 6)]
+    [s.lamp(s.horn, i * 11.5 * b + 4 * b, g, 0, 1.3) for i, g in ((0, .07), (3, .11), (6, .17))]
+    # one long pull from the edge to the floor: the pulse closes in and the low half step leans harder, once, over the whole fall
+    q = 0.
+    while q < 90: x = q / 90; s.drum(q * b, .30 + .5 * x, 66, .32); s.drum((q + .28) * b, .14 + .32 * x, 60, .26); q += 2.4 - 1.5 * x
     for i, k in enumerate(seq):
-        c = ch(k); t = i * 11.5 * b; s.fiddle(c[3] + 24, t + b, 9 * b, .20, .35, .7); s.fiddle(c[3] + 25, t + 7.5 * b, 3.4 * b, .15, .5, .8); q = 0.; step = 2.
-        while q < 11: s.drum(t + q * b, .42 + .045 * q, 40, .35); s.drum(t + (q + .28) * b, .22 + .03 * q, 38, .3); q += step; step = max(.8, step * .86)
-        s.strings(c[0] + 1, t + 8 * b, 3.4 * b, .50, att=1.6, bright=.30); s.swell(t + 7 * b, 4.4 * b, .26, 200, 2600)
+        c = ch(k); t = i * 11.5 * b; x = i / 7; s.fiddle(c[3] + 12, t + b, 10 * b, .06 + .10 * x, .35, .6); s.strings(c[0] + 1, t + 8 * b, 3.4 * b, .16 + .34 * x, att=1.6, bright=.15 + .2 * x)
+    s.swell(60 * b, 30 * b, .22, 160, 1700)
     s.out('cliff', True, 6., .75, .055)
 def geyser():  # Triton: quick, cold, bright
     s = Mix(90, 104, seed=34); b = s.b; seq = ['Dm', 'Dm', 'Bb', 'F', 'Gm', 'Gm', 'C', 'Am', 'Dm', 'F', 'Bb', 'C', 'Gm', 'Bb', 'C', 'C', 'Dm', 'Bb', 'F']

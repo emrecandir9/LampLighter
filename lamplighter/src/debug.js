@@ -26,13 +26,14 @@ export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments');
   list.innerHTML = Object.keys(M).map((k) => `<div><h3>${names[k]}</h3>${M[k].map(([n], i) => `<button data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div>`).join('');
   async function jump(k, i, text = 'Playing ahead to that moment') {
-    if (G.manual) return; const [, when] = M[k][i], A = G.audio, on = A.on; wake(); close(); G.start(k); if (!when) return;
-    G.note(text); G.manual = true; A.on = false; window.__ct = 0; window.__stuck = null; G.now = null; let n = 0, ok = false; const frame = () => new Promise((r) => setTimeout(r)); await frame(); await frame();
+    if (G.manual) return; const [, when] = M[k][i], A = G.audio; wake(); close(); G.start(k); if (!when) return;
+    while (G.waiting === k || G.key === k && G.mode === 'pause') await new Promise((r) => setTimeout(r, 50)); if (G.key !== k || G.manual) return; const on = A.on; // its maps may still be on their way
+    G.note(text); G.manual = G.ahead = true; A.on = false; window.__ct = 0; window.__stuck = null; G.now = null; let n = 0, ok = false; const frame = () => new Promise((r) => setTimeout(r)); await frame(); await frame();
     while (!ok && G.key === k && n < 15000) { const t = performance.now(); while (!ok && G.key === k && n++ < 15000 && performance.now() - t < 60) { window.__bot(); G.tick(1 / 30); ok = when(G); } await frame(); }
-    G.input.fake = null; A.on = on || !!A.c; G.manual = false; G.note(); const w = A.want; A.want = null; if (w) A.play(w, 1); if (G.isBusy()) A.say(G.now); if (!ok) console.warn('debug: moment not reached', k, i);
+    G.input.fake = null; A.on = on || !!A.c; G.manual = G.ahead = false; G.note(); const w = A.want; A.want = null; if (w != null) A.play(w, 1); if (G.isBusy()) A.say(G.now); if (!ok) console.warn('debug: moment not reached', k, i); document.dispatchEvent(new Event('visibilitychange'));
   }
   list.onclick = (e) => { const b = e.target.closest('button'); if (b) jump(b.dataset.k, +b.dataset.i); }; G.jump = jump; G.moments = M;
   // the last moment of this part already lived through: Continue comes back to it
-  G.reached = (k, n) => { for (let i = M[k].length - 1; i > n; i--) if (M[k][i][1]?.(G, true)) return i; return n; };
+  G.reached = (k, n) => { for (let i = (M[k]?.length || 0) - 1; i > n; i--) if (M[k][i][1]?.(G, true)) return i; return n; };
   document.getElementById('bdbg').onclick = document.getElementById('bdbg2').onclick = open; document.getElementById('bdclose').onclick = () => close(true);
 }
