@@ -9,6 +9,7 @@ export class UI {
   prompt(t) { const p = $('prompt'); if (this.p === t) return; this.p = t; if (t) p.innerHTML = `<kbd>${document.body.classList.contains('touch') ? this.tn?.KeyE || 'Use' : 'E'}</kbd><span>${esc(t)}</span>`; p.classList.toggle('in', !!t); }
   sub(who, text) { const s = $('sub'); if (!text) { s.classList.remove('in'); return; } s.innerHTML = `<b class="${who}">${WHO[who]}</b><span>${esc(text)}</span>`; s.style.width = ''; const r = document.createRange(); r.selectNodeContents(s.lastChild); const w = r.getBoundingClientRect().width; if (w) s.style.width = `${Math.ceil(w) + 42}px`; s.classList.add('in'); }
   nums(list) { this.set('nums', (list || []).map(([l, v, w]) => `<div class="${w || ''}"><span>${l}</span><b>${v}</b></div>`).join('')); }
+  found(t) { const f = $('found'); f.textContent = t; f.classList.add('in'); clearTimeout(this.ft); this.ft = setTimeout(() => f.classList.remove('in'), 5000); }
   bars(on) { document.body.classList.toggle('film', !!on); }
   card(big, small, on = true) { const c = $('card'); if (on) c.innerHTML = `<h2>${esc(big)}</h2><p>${esc(small || '')}</p>`; c.classList.toggle('in', on); }
   fade(v, white) { const f = $('fade'); f.style.opacity = v; f.style.background = white ? '#fff' : '#000'; }
