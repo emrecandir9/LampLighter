@@ -216,4 +216,19 @@ def tune(name, bpm, notes, chords, bars, waltz, voice):  # a small song from an 
 def lullaby(): tune('lullaby', 72, [(4, 1.5), (2, .5), (2, 1), (4, 1.5), (2, .5), (2, 1), (4, 1), (7, 1), (6, 1), (5, 2), (4, 1), (1, 1.5), (2, .5), (3, 1), (1, 1.5), (2, .5), (3, 1), (1, 1), (3, 1), (2, 1), (0, 3), (5, 1.5), (5, .5), (6, 1), (7, 2), (5, 1), (4, 1.5), (3, .5), (2, 1), (4, 3), (1, 1.5), (3, .5), (5, 1), (4, 2), (2, 1), (1, 1), (2, 1), (1, 1), (0, 3)], ['F', 'F', 'Dm', 'Bb', 'Gm', 'Gm', 'C', 'F', 'Bb', 'Dm', 'F/A', 'C', 'Gm', 'F', 'C', 'F'], 16, True, True)
 def waltz(): tune('waltz', 96, [(2, 3), (4, 2), (7, 1), (6, 3), (4, 3), (3, 3), (5, 2), (8, 1), (7, 3), (5, 3), (9, 2), (8, 1), (7, 2), (5, 1), (6, 2), (5, 1), (4, 3), (3, 2), (2, 1), (1, 2), (4, 1), (0, 6), (2, 3), (4, 2), (7, 1), (9, 3), (8, 3), (7, 3), (5, 2), (3, 1), (4, 6), (3, 2), (5, 1), (4, 2), (2, 1), (1, 2), (2, 1), (1, 3), (0, 6)], ['F', 'Dm', 'C', 'C', 'Bb', 'Gm', 'Dm', 'Bb', 'F', 'Bb', 'C', 'F/A', 'Bb', 'C', 'F', 'F', 'F', 'Dm', 'F', 'C', 'Bb', 'Gm', 'F', 'F', 'Bb', 'F/A', 'Gm', 'C', 'F', 'F'], 30, True, False)
 def rowing(): tune('rowing', 80, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), (2, 2), (1, 1.5), (2, .5), (3, 1), (1, 1), (0, 4), (4, 1.5), (5, .5), (7, 2), (6, 1), (5, 1), (4, 2), (5, 1.5), (4, .5), (3, 1), (2, 1), (1, 4), (7, 1.5), (7, .5), (5, 1), (4, 1), (5, 1.5), (4, .5), (2, 2), (3, 1), (4, 1), (5, 1), (3, 1), (4, 4), (0, 1.5), (2, .5), (4, 2), (3, 1), (1, 1), (0, 2), (0, 4)], ['F', 'Bb', 'Gm', 'F', 'Dm', 'F/A', 'Bb', 'C', 'Dm', 'Bb', 'Gm', 'F', 'F', 'C', 'F'], 15, False, False)
+def cliff():  # Miranda: a long, long way down. High and thin, the floor far below
+    s = Mix(94, 60, seed=33); b = s.b; seq = ['Dm', 'Am', 'Bbm9', 'F', 'Gm', 'Dm', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 11.5 * b; s.sub(c[0], t, 11 * b, .55); [s.strings(m + 12, t, 11.5 * b, .20, att=3.4, bright=.45) for m in c[2:5]]; s.choir(c[3] + 12, t + 3 * b, 8 * b, .18)
+        for q in range(6): s.pluck(c[4 - q % 4] + 12 - (q // 4) * 12, t + q * 1.75 * b, .15, .7 - q * .28, send=.9)
+        s.glass(c[2] + 24, t + 5.5 * b, .08, .5); s.glass(c[1] + 24, t + 8.5 * b, .06, -.5)
+    s.out('cliff', True, 6., .75, .055)
+def geyser():  # Triton: quick, cold, bright
+    s = Mix(90, 104, seed=34); b = s.b; seq = ['Dm', 'Dm', 'Bb', 'F', 'Gm', 'Gm', 'C', 'Am', 'Dm', 'F', 'Bb', 'C', 'Gm', 'Bb', 'C', 'C', 'Dm', 'Bb', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b * .95, .6); [s.strings(m, t, 8 * b, .26, att=1.2, bright=.6) for m in c[1:5]]
+        for q in range(16): s.pluck(c[[1, 3, 4, 3, 2, 4, 3, 4][q % 8]] + (12 if q % 8 in (2, 5) else 0), t + q * .5 * b, .15 + .06 * (q % 4 == 0), (-1) ** q * .5, send=.5)
+        for q in range(0, 8, 2): s.drum(t + q * b, .34 if q % 4 == 0 else .2, 46, .5)
+        i % 2 and s.glass(c[4] + 12, t + 3 * b, .14, .4); i % 4 == 3 and s.swell(t + 5 * b, 3 * b, .14, 300, 3000)
+    s.out('geyser', True, 4., .5, .06)
 for c in sys.argv[2:]: globals()[c]()
