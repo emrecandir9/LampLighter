@@ -260,4 +260,39 @@ def aurora():  # it goes round
         for q in range(5): s.glass(c[1 + q % 4] + 24, t + (1 + q * 1.8) * b, .10, (q - 2) * .3)
         s.piano(c[4], t + 2 * b, 6, .26); s.piano(c[3] + 12, t + 5 * b, 6, .22)
     s.out('aurora', True, 6.5, .75, .06)
+def goodbye():  # the ring at work, and home no bigger than a lamp
+    s = Mix(104, 58, seed=39); b = s.b; seq = ['F', 'Dm', 'Bb', 'C', 'F/A', 'Bb', 'Gm', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 11 * b; s.sub(c[0], t, 11 * b, .5); [s.strings(m, t, 11 * b, .22, att=3, bright=.3) for m in c[1:4]]
+        for q, (n, o, d) in enumerate([(3, 12, 0), (4, 12, 2), (2, 12, 3), (3, 0, 5), (1, 12, 7.5)]): s.piano(c[n] + o, t + d * b, 6, .32 - q * .03, (q - 2) * .15)
+        i % 3 == 2 and s.choir(c[2] + 12, t, 11 * b, .16)
+    s.out('goodbye', True, 5.5, .6, .06)
+def starbow():  # almost as fast as light
+    s = Mix(98, 112, seed=40); b = s.b; seq = ['Dm', 'Bb', 'F', 'C', 'Gm', 'Bb', 'F/A', 'C', 'Dm', 'F', 'Bb', 'Gm', 'C', 'C', 'Dm', 'Bb', 'F', 'C', 'Gm', 'Bb', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b * .95, .6); [s.strings(m + 12, t, 8 * b, .24, att=1, bright=.7) for m in c[1:5]]; s.choir(c[3] + 12, t, 8 * b, .2)
+        for q in range(16): s.pluck(c[1 + [0, 2, 1, 3, 2, 3, 1, 2][q % 8]] + 12 * (1 + (q % 4 == 3)), t + q * .5 * b, .13, (-1) ** q * .6, send=.8)
+        for q in range(4): s.drum(t + q * 2 * b, .34 if q % 2 == 0 else .18, 44, .7)
+        s.glass(c[4] + 24, t + 6 * b, .09, .4); i % 4 == 3 and s.swell(t + 4 * b, 4 * b, .16, 400, 6000)
+    s.out('starbow', True, 5., .6, .062)
+def hole():  # four million Suns, squeezed into the dark
+    s = Mix(104, 50, seed=41); b = s.b; seq = ['Dm', 'Dm', 'Bbm9', 'Bbm9', 'Gm', 'Am', 'Bb', 'Dm']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 10 * b; s.sub(c[0] - 12 if c[0] > 40 else c[0], t, 10 * b, .85); [s.strings(m, t, 10 * b, .30, att=3.4, bright=.25) for m in c[0:4]]; [s.choir(m, t + b, 9 * b, .26) for m in c[1:4]]
+        s.drum(t, .5, 34, 1.6); s.drum(t + 5 * b, .3, 32, 1.4); s.glass(c[3] + 24, t + 3 * b, .07, -.5); s.glass(c[2] + 24, t + 7 * b, .06, .5); s.swell(t + 5 * b, 5 * b, .10, 90, 700)
+    s.out('hole', True, 8., .85, .06)
+def lamps():  # there is a light. There are a lot of lights
+    s = Mix(108, 56, seed=42); b = s.b; seq = ['Bb', 'F/A', 'Gm', 'Dm', 'Bb', 'F', 'C', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 11 * b; s.sub(c[0], t, 11 * b, .5); [s.strings(m + 12, t, 11 * b, .16 + .02 * i, att=3, bright=.5) for m in c[1:4]]; [s.choir(m + 12, t, 11 * b, .12 + .015 * i) for m in c[2:4]]
+        for q in range(7): s.glass(c[1 + (q * 2) % 4] + 24 + 12 * (q % 3 == 2), t + (q * 1.5 + .5) * b, .09, ((q * 37) % 10 - 5) * .14)
+        s.piano(c[4], t + b, 6, .26); s.piano(c[2] + 12, t + 6 * b, 6, .20)
+    s.out('lamps', True, 7., .8, .058)
+def home():  # rain on Cappadocia
+    s = Mix(72, 54, seed=43); b = s.b; seq = ['F', 'C', 'Dm', 'Bb', 'F/A', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 9 * b; s.sub(c[0], t, 9 * b, .4); [s.strings(m, t, 9 * b, .20, att=2.6, bright=.3) for m in c[1:4]]
+        for q, (n, o, d) in enumerate([(2, 12, 0), (3, 12, 1.5), (4, 12, 2.5), (3, 12, 4), (1, 12, 5.5), (2, 12, 7)]): s.piano(c[n] + o, t + d * b, 5, .30 - q * .02, (q - 2) * .14)
+        i > 2 and s.choir(c[3] + 12, t, 9 * b, .15)
+    s.out('home', True, 5., .55, .06)
 for c in sys.argv[2:]: globals()[c]()

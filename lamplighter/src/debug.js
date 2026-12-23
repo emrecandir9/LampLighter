@@ -20,6 +20,7 @@ const M = {
   miranda: [['Uranus'], ['On the edge', at('i3')], ['The jump', at('i4')], ['Controls are yours', at('i5')], ['The last kilometres', (G) => (G.ch.ctl && !G.ch.canBurn && (G.ch.p.y = 4400, G.ch.vy = -49, G.ch.p.x = 1900), G.ch.canBurn)], ['Still on', at('i9')], ['The signal', at('i11')]],
   triton: [['Neptune'], ['A letter from home', at('n2')], ['Triton', at('n3')], ['Controls are yours', at('n4')], ['The first tank', at('n5')], ['The middle of the galaxy', at('n8')]],
   shield: [['Five seconds away'], ['Join the pieces', at('q5')], ['The ring is closed', at('q7')], ['The warning', at('q8')], ['Hold the field', at('q10')], ['It goes round', at('q13')], ['Rain', at('q14')]],
+  centre: [['Goodbye'], ['Almost as fast as light', at('z5')], ['Sagittarius A*', at('z7')], ['Round the edge', at('z8')], ['Lamps', at('z10')], ['The question', at('z11')], ['Yes', at('z12')], ['Earth, much later', at('z14')]],
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');
