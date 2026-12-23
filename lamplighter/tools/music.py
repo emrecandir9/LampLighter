@@ -194,4 +194,26 @@ def rings():  # Saturn: a slow waltz made of ice
         for q in range(9): q % 3 and s.pluck(c[2 + q % 3] + 12, t + q * b, .13, (-1) ** q * .5, send=.7)
         for q, n in enumerate([4, 3, 2, 4, 3, 1][:4 + i % 3]): s.glass(c[n] + (24 if q % 2 else 12), t + (q * 1.5) * b, .10, .6 - q * .24)
     s.out('rings', True, 5., .7, .06)
+def glide():  # Titan: long wings, thick air
+    s = Mix(98, 66, seed=32); b = s.b; seq = ['F', 'Gm', 'Dm', 'Bb', 'F/A', 'C', 'Dm', 'Bb', 'Gm', 'Am', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 9 * b; s.sub(c[0], t, 9 * b * .97, .6); [s.strings(m, t, 9 * b, .30, att=2.6, bright=.35) for m in c[1:5]]; i % 3 == 1 and s.choir(c[2] + 12, t, 9 * b, .22)
+        for q, (n, o) in enumerate([(1, 0), (2, 0), (4, 0), (3, 12), (2, 12), (4, 0)]): s.piano(c[n] + o, t + q * 1.5 * b, 4, .20 + .05 * (q % 3 == 0), (q - 3) * .16)
+    s.out('glide', True, 5., .65, .065)
+def tune(name, bpm, notes, chords, bars, waltz, voice):  # a small song from an old record: melody (scale step in F, beats) over plain chords
+    tot = bars * (3 if waltz else 4) * 60 / bpm; s = Mix(tot * 2 + 1, bpm, seed=len(name)); b = s.b; bt = 3 if waltz else 4; sc = [65, 67, 69, 70, 72, 74, 76, 77, 79, 81, 82]
+    for r in range(2):
+        t0 = r * tot
+        for i in range(bars):
+            c = ch(chords[i % len(chords)]); t = t0 + i * bt * b; s.piano(c[0] if c[0] > 34 else c[0] + 12, t, 3, .34, -.3)
+            for q in range(1, bt): [s.piano(m, t + q * b, 1.4, .17, -.15) for m in c[2:4]]
+            r and [s.strings(m, t, bt * b, .20, att=.8, bright=.3) for m in c[1:4]]
+        t = t0
+        for n, d in notes:
+            if n is not None: (s.piano(sc[n], t, 3.5, .52, .15), voice and s.glass(sc[n] + 12, t, .10, .3), r and s.strings(sc[n], t, d * b, .26, att=.25, bright=.6))
+            t += d * b
+    s.out(name, True, 2.4, .32, .07)
+def lullaby(): tune('lullaby', 72, [(4, 1.5), (2, .5), (2, 1), (4, 1.5), (2, .5), (2, 1), (4, 1), (7, 1), (6, 1), (5, 2), (4, 1), (1, 1.5), (2, .5), (3, 1), (1, 1.5), (2, .5), (3, 1), (1, 1), (3, 1), (2, 1), (0, 3), (5, 1.5), (5, .5), (6, 1), (7, 2), (5, 1), (4, 1.5), (3, .5), (2, 1), (4, 3), (1, 1.5), (3, .5), (5, 1), (4, 2), (2, 1), (1, 1), (2, 1), (1, 1), (0, 3)], ['F', 'F', 'Dm', 'Bb', 'Gm', 'Gm', 'C', 'F', 'Bb', 'Dm', 'F/A', 'C', 'Gm', 'F', 'C', 'F'], 16, True, True)
+def waltz(): tune('waltz', 96, [(2, 3), (4, 2), (7, 1), (6, 3), (4, 3), (3, 3), (5, 2), (8, 1), (7, 3), (5, 3), (9, 2), (8, 1), (7, 2), (5, 1), (6, 2), (5, 1), (4, 3), (3, 2), (2, 1), (1, 2), (4, 1), (0, 6), (2, 3), (4, 2), (7, 1), (9, 3), (8, 3), (7, 3), (5, 2), (3, 1), (4, 6), (3, 2), (5, 1), (4, 2), (2, 1), (1, 2), (2, 1), (1, 3), (0, 6)], ['F', 'Dm', 'C', 'C', 'Bb', 'Gm', 'Dm', 'Bb', 'F', 'Bb', 'C', 'F/A', 'Bb', 'C', 'F', 'F', 'F', 'Dm', 'F', 'C', 'Bb', 'Gm', 'F', 'F', 'Bb', 'F/A', 'Gm', 'C', 'F', 'F'], 30, True, False)
+def rowing(): tune('rowing', 80, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), (2, 2), (1, 1.5), (2, .5), (3, 1), (1, 1), (0, 4), (4, 1.5), (5, .5), (7, 2), (6, 1), (5, 1), (4, 2), (5, 1.5), (4, .5), (3, 1), (2, 1), (1, 4), (7, 1.5), (7, .5), (5, 1), (4, 1), (5, 1.5), (4, .5), (2, 2), (3, 1), (4, 1), (5, 1), (3, 1), (4, 4), (0, 1.5), (2, .5), (4, 2), (3, 1), (1, 1), (0, 2), (0, 4)], ['F', 'Bb', 'Gm', 'F', 'Dm', 'F/A', 'Bb', 'C', 'Dm', 'Bb', 'Gm', 'F', 'F', 'C', 'F'], 15, False, False)
 for c in sys.argv[2:]: globals()[c]()

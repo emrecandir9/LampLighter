@@ -16,6 +16,7 @@ const M = {
   jupiter: [['The approach'], ['Along the cloud tops', at('j4')], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['The drinking depth', at('j7')], ['Up on the engine', at('j9')], ['Out into the black', at('j10')], ['The white moon', at('j11')]],
   europa: [['The white moon'], ['On the ice', (G) => G.ch.mode === 'ice'], ['Down the wire', (G) => G.ch.mode === 'shaft'], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['The chimneys', at('u8')], ['Copy the pattern', at('u9')], ['They answer', at('u11')], ['The old one', at('u12')], ['A lamp by the door', at('u13')]],
   rings: [['Saturn'], ['Down to the sheet', at('g3')], ['The river of ice', at('g4')], ['Tank full', (G) => (G.ch.ctl && (G.ch.fuel = 1), G.now === 'g7')], ['Daphnis', at('g8')]],
+  titan: [['The orange moon'], ['Wings out', at('h2')], ['Controls are yours', at('h3')], ['The porch light', at('h5')], ['Inside the library', (G) => G.ch.mode === 'hall'], ['Choose a song', at('h9')], ['Emre knows the song', at('h10')], ['Up again', at('h11')]],
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');
