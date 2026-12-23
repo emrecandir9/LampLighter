@@ -238,4 +238,26 @@ def far():  # Neptune and the listening place: almost nothing, very wide
         for q, (n, o) in enumerate([(4, 0), (3, 12), (2, 12)]): s.piano(c[n] + o, t + (1 + q * 3.5) * b, 6, .24 - q * .04, (q - 1) * .3)
         i % 2 and s.glass(c[3] + 24, t + 6 * b, .07, .5)
     s.out('far', True, 7., .8, .055)
+def build():  # the shield: work, done well
+    s = Mix(100, 84, seed=36); b = s.b; seq = ['F', 'C', 'Dm', 'Bb', 'F/A', 'Gm', 'C', 'F', 'Dm', 'Am', 'Bb', 'C', 'F', 'Bb', 'Gm', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b * .95, .55); [s.strings(m, t, 8 * b, .24, att=1.8, bright=.4) for m in c[1:5]]
+        for q in range(8): s.pluck(c[[1, 2, 4, 2, 3, 2, 4, 3][q]] + (12 if q == 4 else 0), t + q * b, .17, (-1) ** q * .4, send=.6)
+        i % 2 == 0 and s.piano(c[4] + 12, t + 2 * b, 5, .24, .2); i > 7 and s.choir(c[2] + 12, t, 8 * b, .16)
+    s.out('build', True, 4.5, .55, .06)
+def storm():  # the front arrives
+    s = Mix(88, 120, seed=37); b = s.b; seq = ['Dm', 'Dm', 'Bb', 'C', 'Dm', 'F', 'Gm', 'Am', 'Bb', 'Bb', 'C', 'C', 'Dm', 'F', 'Bb', 'C', 'Gm', 'Bb', 'C', 'Am', 'Dm', 'Dm']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b * .95, .75); [s.strings(m, t, 8 * b, .32, att=.7, bright=.7) for m in c[1:5]]; s.choir(c[3] + 12, t, 8 * b, .24)
+        for q in range(16): s.strings(c[[1, 2, 3, 2][q % 4]], t + q * .5 * b, .42 * b, .20, (-1) ** q * .3, att=.02, bright=.8)
+        for q, a in enumerate([.6, .22, .3, .5, .22, .45, .25, .3]): s.drum(t + q * b, a, 42, .8, (-1) ** q * .25)
+        i % 4 == 3 and s.swell(t + 4 * b, 4 * b, .22, 200, 4000)
+    s.out('storm', True, 3.6, .42, .07)
+def aurora():  # it goes round
+    s = Mix(98, 60, seed=38); b = s.b; seq = ['F', 'C', 'Bb', 'F/A', 'Gm', 'Dm', 'Bb', 'C', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 10 * b; s.sub(c[0], t, 10 * b, .6); [s.strings(m + 12, t, 10 * b, .26, att=3, bright=.5) for m in c[1:5]]; [s.choir(m + 12, t, 10 * b, .22) for m in c[2:4]]
+        for q in range(5): s.glass(c[1 + q % 4] + 24, t + (1 + q * 1.8) * b, .10, (q - 2) * .3)
+        s.piano(c[4], t + 2 * b, 6, .26); s.piano(c[3] + 12, t + 5 * b, 6, .22)
+    s.out('aurora', True, 6.5, .75, .06)
 for c in sys.argv[2:]: globals()[c]()

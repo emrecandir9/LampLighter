@@ -14,7 +14,7 @@ function hill(stone) { // one soft tuff ridge, cut by rain, higher at the back
     P.setXYZ(i, x * n * 27, Math.sign(y) * Math.abs(y) ** .62 * top * 17, z * n * 21); const band = Math.sin(y * 34 + Math.sin(a * 2) * 1.5) * .5 + Math.sin(y * 80) * .25, c = .82 + .10 * band + .20 * (rill - .6); C[i * 3] = c; C[i * 3 + 1] = c * .94; C[i * 3 + 2] = c * .84; }
   g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, stone); m.castShadow = m.receiveShadow = true; return m;
 }
-function person(p, h, lamp) { // a long hooded coat, seen from far off
+export function person(p, h, lamp) { // a long hooded coat, seen from far off
   p.add('coat', Geo.lathe([[.30, 0], [.27, .35], [.22, .8], [.235, 1.12], [.21, 1.32], [.09, 1.42]], 14), [0, 0, 0], [0, 0, 0], [h, h, h * .8]).add('coat', Geo.sph(.15, 12, 9), [0, 1.52 * h, -.01], [0, 0, 0], [1, 1.12, 1.05]).add('skin', Geo.sph(.105, 10, 8), [0, 1.52 * h, .075]);
   for (const s of [-1, 1]) { const up = lamp && s > 0; p.bar('coat', [s * .20, 1.26 * h, 0], up ? [.34, 1.02 * h, .24] : [s * .27, .74 * h, .06], .062); if (up) p.bar('dark', [.36, 1.02 * h, .28], [.36, .90 * h, .28], .012).add('lamp', Geo.cyl(.05, .06, .13, 8), [.36, .82 * h, .28]); }
 }
