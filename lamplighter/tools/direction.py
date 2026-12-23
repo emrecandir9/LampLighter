@@ -125,5 +125,8 @@ FEEL = {
  'z9': "Whispered surprise.", 'z10': "Overwhelmed, slow realisation.", 'z11': "Low and hushed from the first word, slow, working something out, moved. Never bright.", 'z12': "Simple, certain, full of feeling.",
  'z13': "Hushed wonder, unhurried.", 'z14': "Gentle, careful, as if the language is old to her. Proud and warm on the last sentence.", 'z15': "Barely a whisper, smiling through tears.",
  'g9c': "Dry, reassuring.", 'q17': "Very soft, dry, moved.",
+ 'y1': "Still a little stunned, then brisk and practical, ready to go.", 'y3': "Softly proud, slow, genuinely moved on 'We did that'.", 'y5': "Dry and light, then quiet and touched on the last sentence.",
+ 'y6': "Explains simply and patiently, showing something precious. Counts the parts off one by one.", 'y7': "Goes on counting, unhurried, a small smile.", 'y8': "Takes a breath at the size of it, dry, then decided on 'Iron first'.", 'y9': "Warm and grateful, a promise. Steady on the last sentence.",
+ 'y10': "Satisfied, ticking off a list, then dry about Venus.", 'y11': "Cheerful, dry, planning a very long shopping trip.", 'y12': "Relaxed and fond, then practical.", 'y13': "Brisk, amused.", 'y14': "Dry and tired in a good way, deadpan on 'Naturally'.", 'y15': "Quietly amazed, slow, then deeply happy on 'We're going home'.",
  's16': "Quiet surprise, tender, then warmly decided.",
 }

@@ -2,7 +2,7 @@
 import sys, re, json, subprocess, os, numpy as np, soundfile as sf, mlx.core as mx; from mlx_audio.tts.utils import load_model
 M, O, N, only = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:]; os.makedirs(O, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); m = load_model(M); a, sr = sf.read(f'{H}/cast/E.wav', dtype='float32')
 L = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import {LINES} from './lamplighter/src/script.js'; console.log(JSON.stringify(LINES))"]))
-SOFT = {'p4', 'p5', 'p6', 'a4', 'f1', 'f3', 'f5', 'l5', 's10', 'b2', 'u13', 'g2', 'q16', 'h10', 'q14', 'z2', 'z4'}  # the tender ones get a little more feeling
+SOFT = {'p4', 'p5', 'p6', 'a4', 'f1', 'f3', 'f5', 'l5', 's10', 'b2', 'u13', 'g2', 'q16', 'h10', 'q14', 'z2', 'z4', 'y2', 'y4'}  # the tender ones get a little more feeling
 SLOW = {'z2'}  # said one sentence at a time, with a breath between
 for id, v in L.items():
     if v[0] != 'E' or only and id not in only: continue
