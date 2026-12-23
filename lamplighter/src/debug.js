@@ -23,13 +23,13 @@ const M = {
   centre: [['Goodbye'], ['Almost as fast as light', at('z5')], ['Sagittarius A*', at('z7')], ['Round the edge', at('z8')], ['Lamps', at('z10')], ['The question', at('z11')], ['Yes', at('z12')], ['Earth, much later', at('z14')]],
 };
 export function debug(G, { names, open, close, wake }) {
-  const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');
+  const box = document.getElementById('debug'), list = document.getElementById('moments');
   list.innerHTML = Object.keys(M).map((k) => `<div><h3>${names[k]}</h3>${M[k].map(([n], i) => `<button data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div>`).join('');
-  async function jump(k, i) {
+  async function jump(k, i, text = 'Playing ahead to that moment') {
     if (G.manual) return; const [, when] = M[k][i], A = G.audio, on = A.on; wake(); close(); G.start(k); if (!when) return;
-    msg.hidden = false; G.manual = true; A.on = false; window.__ct = 0; window.__stuck = null; G.now = null; let n = 0, ok = false; const frame = () => new Promise((r) => setTimeout(r)); await frame(); await frame();
+    G.note(text); G.manual = true; A.on = false; window.__ct = 0; window.__stuck = null; G.now = null; let n = 0, ok = false; const frame = () => new Promise((r) => setTimeout(r)); await frame(); await frame();
     while (!ok && G.key === k && n < 15000) { const t = performance.now(); while (!ok && G.key === k && n++ < 15000 && performance.now() - t < 60) { window.__bot(); G.tick(1 / 30); ok = when(G); } await frame(); }
-    G.input.fake = null; A.on = on || !!A.c; G.manual = false; msg.hidden = true; const w = A.want; A.want = null; if (w) A.play(w, 1); if (G.isBusy()) A.say(G.now); if (!ok) console.warn('debug: moment not reached', k, i);
+    G.input.fake = null; A.on = on || !!A.c; G.manual = false; G.note(); const w = A.want; A.want = null; if (w) A.play(w, 1); if (G.isBusy()) A.say(G.now); if (!ok) console.warn('debug: moment not reached', k, i);
   }
   list.onclick = (e) => { const b = e.target.closest('button'); if (b) jump(b.dataset.k, +b.dataset.i); }; G.jump = jump; G.moments = M;
   document.getElementById('bdbg').onclick = document.getElementById('bdbg2').onclick = open; document.getElementById('bdclose').onclick = () => close(true);
