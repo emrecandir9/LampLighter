@@ -41,5 +41,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;c
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 .quiet #tools{opacity:0}.quiet #tools:focus-within,.quiet #tools:hover{opacity:1}
 #pause,#sets,#partsp{z-index:3}
-@media (max-width:720px) and (min-height:561px),(max-width:500px){#plan{left:20px;right:20px;width:auto;top:64px;transform:none;display:flex;gap:16px;align-items:center}#plan svg{width:116px;height:116px;flex:none;margin:0}#plan>div{flex:1}#plan h3{font-size:16px;line-height:20px;margin:0 0 2px}#plan ol{font-size:13px;line-height:18px}}
-@media (max-height:560px){#plan{width:200px;top:46%}#plan svg{width:104px;height:104px}#plan h3{font-size:15px;line-height:20px;margin:4px 0 0}#plan ol{font-size:12px;line-height:16px}}
+@media (max-width:720px) and (min-height:561px),(max-width:500px){#plan{left:20px;right:20px;width:auto;top:140px;transform:none;display:flex;gap:16px;align-items:center}#plan svg{width:116px;height:116px;flex:none;margin:0}#plan>div{flex:1}#plan h3{font-size:16px;line-height:20px;margin:0 0 2px}#plan ol{font-size:13px;line-height:18px}}
+@media (max-height:560px){#plan{width:150px;top:46%}#plan i{display:none}#plan svg{width:104px;height:104px}#plan h3{font-size:15px;line-height:20px;margin:4px 0 0}#plan ol{font-size:12px;line-height:16px}}
