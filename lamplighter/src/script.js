@@ -188,7 +188,7 @@ export const LINES = {
   j11: ['W', 'One more stop. That white moon has a sea under its ice. Twice the water of Earth, and nobody has ever been in.'],
 
   u1: ['W', 'Europa. Twenty kilometres of ice. Under it, a sea that has never seen a light.'],
-  u2: ['W', "The drill is through. I'm going down on a wire, so do be careful with me."],
+  u2: ['W', "The ring under me runs hot. The ice melts, I sink, and the wire brings me home. So do be careful with the wire."],
   u3: ['W', "It's dark. Properly dark. Four billion years of it."],
   u4: ['W', "Flash the lamp, once. Let's see how big the room is."],
   u5: ['W', "Did you see that? That wasn't us. Something flashed back."],
