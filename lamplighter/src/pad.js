@@ -14,9 +14,14 @@ function hill(stone) { // one soft tuff ridge, cut by rain, higher at the back
     P.setXYZ(i, x * n * 27, Math.sign(y) * Math.abs(y) ** .62 * top * 17, z * n * 21); const band = Math.sin(y * 34 + Math.sin(a * 2) * 1.5) * .5 + Math.sin(y * 80) * .25, c = .82 + .10 * band + .20 * (rill - .6); C[i * 3] = c; C[i * 3 + 1] = c * .94; C[i * 3 + 2] = c * .84; }
   g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, stone); m.castShadow = m.receiveShadow = true; return m;
 }
-export function person(p, h, lamp) { // a long hooded coat, seen from far off
-  p.add('coat', Geo.lathe([[.30, 0], [.27, .35], [.22, .8], [.235, 1.12], [.21, 1.32], [.09, 1.42]], 14), [0, 0, 0], [0, 0, 0], [h, h, h * .8]).add('coat', Geo.sph(.15, 12, 9), [0, 1.52 * h, -.01], [0, 0, 0], [1, 1.12, 1.05]).add('skin', Geo.sph(.105, 10, 8), [0, 1.52 * h, .075]);
-  for (const s of [-1, 1]) { const up = lamp && s > 0; p.bar('coat', [s * .20, 1.26 * h, 0], up ? [.34, 1.02 * h, .24] : [s * .27, .74 * h, .06], .062); if (up) p.bar('dark', [.36, 1.02 * h, .28], [.36, .90 * h, .28], .012).add('lamp', Geo.cyl(.05, .06, .13, 8), [.36, .82 * h, .28]); }
+// someone in a winter coat: boots, trousers, a coat to the knee, a scarf, a cap or a hood, arms that bend. A child is not a small grown-up: bigger head, shorter legs
+export function person(p, h, lamp, k = Math.round(h * 100)) {
+  const kid = h < .85, H = 1.6 * h, leg = (kid ? .42 : .48) * H, sh = (kid ? .80 : .82) * H, w = (kid ? .115 : .135) * H, hr = (kid ? .082 : .064) * H, st = (k % 3 - 1) * .03, fat = 1 + (k % 4) * .05;
+  for (const s of [-1, 1]) { const z = s * st; p.bar('dark', [s * w * .52, .05, z], [s * w * .58, leg + .06, 0], .062 * h).add('dark', Geo.box(.10 * h, .09, .24 * h), [s * w * .52, .045, z + .05 * h]); }
+  p.add('coat', Geo.lathe([[w * 1.12, leg * .72], [w * 1.02, leg], [w * .86, leg + (sh - leg) * .30], [w * .98, leg + (sh - leg) * .68], [w * 1.02, sh - .08 * h], [w * .72, sh], [w * .32, sh + .035 * h]], 20), [0, 0, 0], [0, 0, 0], [fat, 1, .72 * fat]).add('dark', Geo.tor(w * .87, .012, 6, 28), [0, leg + (sh - leg) * .30, 0], [PI / 2, 0, 0], [fat, .74 * fat, 1]);
+  p.add(k % 2 ? 'orange' : 'tarp', Geo.tor(.062 * h, .034 * h, 8, 18), [0, sh + .045 * h, .008], [PI / 2 + .12, 0, 0]);
+  const y = sh + .075 * h + hr; p.add('skin', Geo.sph(hr, 16, 12), [0, y, .012], [0, 0, 0], [.86, 1.1, .96]).add('skin', Geo.sph(hr * .2, 8, 6), [0, y - hr * .1, hr * .98]); if (k % 5 < 2) p.add('coat', Geo.sph(hr * 1.24, 14, 10), [0, y + .008, -hr * .20], [0, 0, 0], [.95, 1.08, 1]); else p.add('dark', Geo.sph(hr * 1.07, 14, 8), [0, y + hr * .30, -hr * .10], [0, 0, 0], [.92, .95, 1.02]);
+  for (const s of [-1, 1]) { const up = lamp && s > 0, a = [s * w * .92, sh - .055 * h, 0], e = up ? [s * w * 1.5, sh - .30 * h, .10 * h] : [s * w * 1.28, sh - .32 * h, -.03 * h], q = up ? [s * w * 1.45, sh - .20 * h, .33 * h] : [s * w * (k % 2 ? 1.12 : .75), sh - (k % 2 ? .57 : .40) * h, k % 2 ? .09 * h : .16 * h]; p.bar('coat', a, e, .052 * h).add('coat', Geo.sph(.054 * h, 8, 6), e).bar('coat', e, q, .045 * h).add('skin', Geo.sph(.042 * h, 8, 6), q); if (up) p.bar('dark', q, [q[0], q[1] - .12, q[2]], .010).add('dark', Geo.cyl(.058, .058, .02, 10), [q[0], q[1] - .12, q[2]]).add('lamp', Geo.cyl(.045, .05, .12, 10), [q[0], q[1] - .19, q[2]]).add('dark', Geo.cyl(.06, .06, .02, 10), [q[0], q[1] - .26, q[2]]); }
 }
 export class Yard {
   constructor(ground, gy) {

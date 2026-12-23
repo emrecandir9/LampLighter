@@ -7,7 +7,7 @@ export const BODY = {
   mercury: { r: 2439.7, pole: [281.01, 61.41], map: 'mercury', tint: [1.0, .94, .86] }, venus: { r: 6051.8, pole: [272.76, 67.16], map: 'venus', air: [6, 100, 1.4, .7], sc: '#e8cf96', fw: '#fff0cc', ex: [.6, .8, 1.5], soft: 1 },
   jupiter: { r: 69911, pole: [268.06, 64.5], map: 'jupiter', flat: .0649, gas: 1, gain: .62, tint: [1.06, .98, .88], air: [120, 900, .30, .6], sc: '#b9b2a8', fw: '#d9c8b0', ex: [.7, .9, 1.4] }, saturn: { r: 58232, pole: [40.59, 83.54], map: 'saturn', flat: .098, gas: 1, air: [200, 1200, .30, .6], sc: '#d8c79a', fw: '#e9d9b0', ex: [.7, .9, 1.4], ring: [74500, 140220] },
   uranus: { r: 25362, pole: [257.31, -15.18], map: 'uranus', flat: .0229, gas: .3, air: [110, 700, .5, .5], sc: '#9fd6dc', fw: '#c8eef0', ex: [1.5, .9, .7] }, neptune: { r: 24622, pole: [299.36, 43.46], map: 'neptune', flat: .0171, gas: 1, air: [80, 600, .5, .5], sc: '#5c86d8', fw: '#9cc0ff', ex: [1.6, .9, .6] },
-  io: { r: 1821.6, map: 'io', tint: [1.05, 1, .9] }, europa: { r: 1560.8, map: 'europa', tint: [1.05, .99, .9], gray: 1, gain: 1.35 }, titan: { r: 2574.7, map: 'titan', gray: 1, tint: [1., .66, .34], air: [44, 420, 2.4, .5], sc: '#d98a35', fw: '#ffbf6a', ex: [.55, 1., 2.1], soft: 1 }, triton: { r: 1353.4, map: 'triton', gray: 1, tint: [1.08, .97, .90], gain: 1.2 },
+  io: { r: 1821.6, map: 'io', tint: [1.05, 1, .9] }, europa: { r: 1560.8, map: 'europa', tint: [1.03, 1., .94], gray: 2, gain: 1.35 }, titan: { r: 2574.7, map: 'titan', gray: 1, tint: [1., .66, .34], air: [44, 420, 2.4, .5], sc: '#d98a35', fw: '#ffbf6a', ex: [.55, 1., 2.1], soft: 1 }, triton: { r: 1353.4, map: 'triton', gray: 1, tint: [1.08, .97, .90], gain: 1.2 },
 };
 const F = RNOISE + /* glsl */`
 varying vec3 vR; uniform vec3 uSun,uC,uSc,uFw,uEx,uTint,uP; uniform mat3 uM; uniform float uR,uAlt,uFlat,uNk,uSunI,uSunA,uTime,uGas,uGray,uSoft,uGain,uDust,uRingK,uRingN,uFill; uniform vec4 uAir,uVeil; uniform vec2 uRing; uniform sampler2D tMap,tNrm,tRing; uniform vec4 uB[NB]; uniform mat3 uBM[NB]; uniform vec4 uBT[NB]; uniform sampler2D tB[NB];
@@ -15,6 +15,8 @@ vec2 ll(vec3 q){ return vec2(atan(-q.z,q.x)/6.2831853+.5, asin(clamp(q.y,-1.,1.)
 vec4 tx(sampler2D s,vec2 uv){ vec2 a=dFdx(uv),b=dFdy(uv); a.x-=round(a.x); b.x-=round(b.x); return textureGrad(s,uv,a,b); }
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
+// Europa: the map is a mosaic of pictures with different light, so only its fine relief is kept. Colour and the long rust-brown cracks are drawn here
+vec3 ice(vec3 q,float l){ float b=lin(textureLod(tMap,ll(q),5.).rgb).r, k=clamp(l/max(b,.02),.45,1.7); float m=fbm(q*2.3+7.,5), sp=smoothstep(.12,.42,fbm(q*9.+3.,5)+m*.5), r=0.; vec3 w=q+.045*vec3(gn(q*3.1),gn(q*3.1+9.),gn(q*3.1+17.))+.010*vec3(gn(q*13.),gn(q*13.+5.),gn(q*13.+11.)); for(int i=0;i<30;i++){ float f=float(i); vec3 a=normalize(fract(sin(vec3(f*12.7+1.3,f*31.1+4.7,f*7.9+2.1))*43758.5)-.5); float d=abs(dot(w,a)-.25*(fract(f*.618)-.5)), z=.0014+.0034*fract(f*.37), on=smoothstep(-.05,.25,gn(q*1.4+f*3.7)); r=max(r,on*(exp(-pow(d/z,2.))*.95-.35*exp(-pow(d/(z*.28),2.))+.22*exp(-pow(d/(z*4.),2.)))); } vec3 c=mix(vec3(.60,.58,.53),vec3(.72,.73,.72),smoothstep(-.3,.3,m)); c=mix(c,vec3(.40,.27,.17),sp*.55); c=mix(c,vec3(.27,.135,.07),clamp(r,0.,1.)*.85); return c*mix(1.,k,.9)*.37; }
 // Sun seen through the air from height h (km) with elevation sine mu
 vec3 sunT(float h,float mu){ if(uAir.x<=0.) return vec3(smoothstep(-.004,.004,mu)); float r=uR+max(0.,h), mh=-sqrt(max(0.,1.-(uR/r)*(uR/r))); float am=exp(-max(0.,h)/uAir.x)/max(.035,mu+.12*exp(-9.*max(0.,mu))+.02); return exp(-uEx*uAir.z*(1.+uDust)*am*step(-.3,mu))*smoothstep(-.012,.012,mu-mh); }
 vec2 hit(vec3 o,vec3 d,float R2h){ float b=dot(o,d), c=R2h, q=dot(d,d), D=b*b-q*c; if(D<0.) return vec2(1e12,-1e12); D=sqrt(D); return vec2(-b-D,-b+D)/q; }
@@ -40,7 +42,7 @@ void main(){
     // the big world's shadow falls on its moons
     vec3 w=rd*h.x-uC; float b=dot(w,uSun); if(b<0.) cB*=smoothstep(uR*.99,uR*1.01,length(w-uSun*b)); } }
   if(tB0<1e11){ col=cB; vis=0.; near=tB0; } 
-  if(hs&&g.x<=near){ vec3 p=o+d*g.x, n=normalize(p); vec3 q=uM*n; vec3 c=uGas>0.?gasMap(q):lin(tx(tMap,ll(q)).rgb); if(uSoft>0.&&uGray<.5) streaks(q); if(uGray>0.) c=vec3(c.r); c*=uTint*uGain; vec3 m=n;
+  if(hs&&g.x<=near){ vec3 p=o+d*g.x, n=normalize(p); vec3 q=uM*n; vec3 c=uGas>0.?gasMap(q):lin(tx(tMap,ll(q)).rgb); if(uSoft>0.&&uGray<.5) streaks(q); if(uGray>1.5) c=ice(q,c.r); else if(uGray>0.) c=vec3(c.r); c*=uTint*uGain; vec3 m=n;
     if(uNk>0.){ vec2 e=tx(tNrm,ll(q)).rg*2.-1.; vec2 s=e/sqrt(max(vec2(.02),1.-e*e))/6.; vec3 ea=normalize(cross(vec3(0,1,0),q)), no=cross(q,ea); m=normalize(q+(ea*s.x+no*s.y)*uNk*1.6)*uM; }
     float mu=dot(n,uSun), m0=max(0.,dot(m,uSun)), v=max(.03,dot(n,-rd)); vec3 T=sunT(0.,mu); float lam=mix(m0*2./(m0+v+.05)*.62,m0,step(.001,uAir.x)); if(uSoft>0.) lam=smoothstep(-.12,1.,mu); float sh=1.;
     if(uRing.y>0.){ float t=-dot(p,uP)/dot(uSun,uP); if(t>0.) sh-=.85*ringA(length(p+uSun*t)); }
