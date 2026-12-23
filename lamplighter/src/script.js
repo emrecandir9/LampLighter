@@ -141,9 +141,11 @@ export const LINES = {
   c8: ['W', "Oh, that's better."],
   c8c: ['W', "That was the wheels melting. We'll call it a rehearsal."],
   c9: ['W', "Look at the size of that mirror. Fifty-one years of sunshine, and nobody to catch it for."],
+  c9b: ['W', "And it's looking the wrong way. Turn it to the Sun. It'll do the rest."],
   c10: ['W', 'The ring needs three pieces. Tilt the pot and keep the pour steady. Too little and it freezes. Too much and it spills.'],
   c11: ['W', 'One. Look at it glow.'],
   c12: ['W', "And three. A ring wide enough to sail through. It only has to stop a star."],
+  c12b: ['W', "Three pieces, still warm. Bring them in slowly."],
   c13: ['W', "There it is. The one that did it. From here you can see it never holds still."],
   c14: ['W', "It isn't angry, Emre. It's only very close.", "It isn't angry, Emray. It's only very close."],
 
