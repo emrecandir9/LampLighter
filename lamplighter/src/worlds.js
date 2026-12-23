@@ -5,7 +5,7 @@ const V3 = THREE.Vector3, D = Math.PI / 180;
 export const BODY = {
   mars: { r: 3389.5, gain: 1.5, pole: [317.68, 52.89], map: 'mars', nrm: 'mars_n', nk: 1.3, air: [11, 90, .42, .76], sc: '#c98d5e', fw: '#5f97e6', ex: [.92, 1.0, 1.16] },
   mercury: { r: 2439.7, pole: [281.01, 61.41], map: 'mercury', tint: [1.0, .94, .86] }, venus: { r: 6051.8, pole: [272.76, 67.16], map: 'venus', air: [6, 100, 1.4, .7], sc: '#e8cf96', fw: '#fff0cc', ex: [.6, .8, 1.5], soft: 1 },
-  jupiter: { r: 69911, pole: [268.06, 64.5], map: 'jupiter', flat: .0649, gas: 1, air: [120, 900, .30, .6], sc: '#b9b2a8', fw: '#d9c8b0', ex: [.7, .9, 1.4] }, saturn: { r: 58232, pole: [40.59, 83.54], map: 'saturn', flat: .098, gas: 1, air: [200, 1200, .30, .6], sc: '#d8c79a', fw: '#e9d9b0', ex: [.7, .9, 1.4], ring: [74500, 140220] },
+  jupiter: { r: 69911, pole: [268.06, 64.5], map: 'jupiter', flat: .0649, gas: 1, gain: .62, tint: [1.06, .98, .88], air: [120, 900, .30, .6], sc: '#b9b2a8', fw: '#d9c8b0', ex: [.7, .9, 1.4] }, saturn: { r: 58232, pole: [40.59, 83.54], map: 'saturn', flat: .098, gas: 1, air: [200, 1200, .30, .6], sc: '#d8c79a', fw: '#e9d9b0', ex: [.7, .9, 1.4], ring: [74500, 140220] },
   uranus: { r: 25362, pole: [257.31, -15.18], map: 'uranus', flat: .0229, gas: .3, air: [110, 700, .5, .5], sc: '#9fd6dc', fw: '#c8eef0', ex: [1.5, .9, .7] }, neptune: { r: 24622, pole: [299.36, 43.46], map: 'neptune', flat: .0171, gas: 1, air: [80, 600, .5, .5], sc: '#5c86d8', fw: '#9cc0ff', ex: [1.6, .9, .6] },
   io: { r: 1821.6, map: 'io', tint: [1.05, 1, .9] }, europa: { r: 1560.8, map: 'europa', tint: [1.05, .99, .9], gray: 1, gain: 1.35 }, titan: { r: 2574.7, map: 'titan', gray: 1, tint: [1., .66, .34], air: [44, 420, 2.4, .5], sc: '#d98a35', fw: '#ffbf6a', ex: [.55, 1., 2.1], soft: 1 }, triton: { r: 1353.4, map: 'triton', gray: 1, tint: [1.08, .97, .90], gain: 1.2 },
 };
@@ -42,6 +42,7 @@ void main(){
     if(uNk>0.){ vec2 e=tx(tNrm,ll(q)).rg*2.-1.; vec2 s=e/sqrt(max(vec2(.02),1.-e*e))/6.; vec3 ea=normalize(cross(vec3(0,1,0),q)), no=cross(q,ea); m=normalize(q+(ea*s.x+no*s.y)*uNk*1.6)*uM; }
     float mu=dot(n,uSun), m0=max(0.,dot(m,uSun)), v=max(.03,dot(n,-rd)); vec3 T=sunT(0.,mu); float lam=mix(m0*2./(m0+v+.05)*.62,m0,step(.001,uAir.x)); if(uSoft>0.) lam=smoothstep(-.12,1.,mu); float sh=1.;
     if(uRing.y>0.){ float t=-dot(p,uP)/dot(uSun,uP); if(t>0.) sh-=.85*ringA(length(p+uSun*t)); }
+    for(int i=0;i<NB;i++) if(uB[i].w>0.){ vec3 w=uB[i].xyz-rd*g.x; float b=dot(w,uSun); if(b>0.) sh*=smoothstep(uB[i].w*.7,uB[i].w*1.2,length(w-uSun*b)); }
     col=c*(T*lam*sh*uSunI*.42+uSc*uSc*uFill*uSunI*smoothstep(-.1,.4,mu)); vis=0.; }
   // rings: lit side bright, far side glows through the thin parts
   if(uRing.y>0.){ float t=dot(uC,uP)/dot(rd,uP); if(t>0.&&t<near){ vec3 p=rd*t-uC; float rr=length(p); if(rr>uRing.x&&rr<uRing.y){ vec4 c=texture2D(tRing,vec2((rr-uRing.x)/(uRing.y-uRing.x),.5)); float det=.88+.24*gn(vec3(rr*.012,0.,3.))+.16*gn(vec3(rr*.06,2.,0.)); vec3 cc=lin(c.rgb)*1.5*det; float same=step(0.,dot(uSun,uP)*-dot(rd,uP)); float lit=mix(.35*(1.-c.a)+.05,1.,same); float b=dot(p,uSun), s=1.; if(b<0.) s=smoothstep(uR*.985,uR*1.005,length(p-uSun*b)); float a=c.a*uRingK; col=mix(col,cc*uSunI*.55*lit*(s*.985+.015),a); vis*=1.-a; } } }

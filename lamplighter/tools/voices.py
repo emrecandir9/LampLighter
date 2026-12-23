@@ -6,7 +6,7 @@ from mlx_audio.tts.utils import load_model; from mlx_audio.tts.models.chatterbox
 M, K, O = sys.argv[1:4]; pick = dict((a.split('=') + [None])[:2] for a in sys.argv[4:]); os.makedirs(O, exist_ok=True); SR = 24000; HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "import {LINES} from './lamplighter/src/script.js'; console.log(JSON.stringify(LINES))"]))
 BEST = {'s14': 0}  # chosen by ear
-PITCH = {'A': (140, 240), 'N': (120, 215), 'E': (80, 140), 'W': (170, 260), 'O': (125, 195)}
+PITCH = {'A': (140, 240), 'B': (75, 150), 'X': (165, 280), 'N': (120, 215), 'E': (80, 140), 'W': (170, 260), 'O': (125, 195)}
 bp = lambda x, lo, hi, n=2: sosfilt(butter(n, [lo, hi], 'band', fs=SR, output='sos'), x)
 def comp(x, th=.12, r=3.):  # simple levelling so quiet words survive engine noise
     e = np.sqrt(sosfilt(butter(1, 12, fs=SR, output='sos'), x * x).clip(1e-9)); return x * np.where(e > th, (th / e) ** (1 - 1 / r), 1)
@@ -22,7 +22,7 @@ def fx(who, id, x, rng):
     x = x / (np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)) + 1e-9) * .12
     if id == 'a2': x = x[:int(len(x) - .02 * SR)]; n = int(.55 * SR); x[-n:] *= np.where(np.sin(np.arange(n) / SR * 2 * np.pi * 13) > -.3, 1, .12)
     x = np.concatenate([np.zeros(int(.03 * SR)), x, np.zeros(int(.18 * SR))])
-    if who in 'ENA':
+    if who in 'ENABX':
         y = comp(bp(x, 230, 3900)); y = np.tanh(y * 3.2) * .34 + .5 * y; y += bp(rng.standard_normal(len(x)), 500, 3600) * .005; n = int(.035 * SR); y[-n:] += bp(rng.standard_normal(n), 900, 5000) * .06 * np.linspace(1, .2, n)
         if id == 'a2': y = np.concatenate([y[:-int(.2 * SR)], static(int(.7 * SR), rng) * np.linspace(1, 0, int(.7 * SR)) ** .5])
         if id == 'a4': n = int(.9 * SR); y = np.concatenate([static(n, rng) * .8, y]); q = int(1.0 * SR); y[n:n + q] += static(q, rng) * np.linspace(.7, 0, q)

@@ -165,4 +165,26 @@ def deep():  # the bottom of an ocean of air: pressure, very low, one bell from 
     for i, k in enumerate(seq):
         c = ch(k); t = i * 8 * b; s.sub(c[0], t, 8 * b, .85); [s.strings(m - 12, t, 8 * b, .40, att=3., bright=.08) for m in c[1:4]]; s.drum(t, .55, 34, 2.6); s.drum(t + 4.5 * b, .28, 36, 2.2); s.glass(c[2] + 12, t + 2 * b, .16, .1); s.glass(c[1] + 12, t + 5 * b, .10, -.2); s.swell(t + 3 * b, 5 * b, .16, 90, 420)
     s.out('deep', True, 5.2, .75, .05)
+def storms():  # Jupiter: heavy brass weight, a turning wheel underneath
+    s = Mix(84, 88, seed=28); b = s.b; seq = ['Dm', 'Bb', 'Gm', 'Am', 'Dm', 'F', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 14 * b; s.sub(c[0], t, 14 * b * .97, .9); [s.strings(m, t, 13 * b, .30, att=1.6, bright=.7) for m in c[0:3]]; [s.strings(m, t, 14 * b, .30, att=2.2, bright=.3) for m in c[2:5]]
+        for q in range(14): s.drum(t + q * b, [.62, .14, .28, .14, .40, .16, .24][q % 7], [36, 55, 43, 55, 38, 55, 43][q % 7], 1.1 if q % 7 == 0 else .5); s.pluck(c[[1, 3, 4, 2, 3, 4, 3][q % 7]], t + q * b, .15, (-1) ** q * .5, send=.6)
+        s.choir(c[4] + 12, t + 7 * b, 7 * b, .20); s.swell(t + 9 * b, 5 * b, .16, 160, 1400)
+    s.out('storms', True, 4.6, .55, .05)
+def under():  # Europa: nearly nothing. Drops, a held breath
+    s = Mix(88, 48, seed=29); b = s.b; seq = ['Dm', 'Bbm9', 'F/A', 'Gm', 'Dm', 'Bb', 'Gm', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 8.5 * b; s.sub(c[0], t, 8 * b, .5); [s.strings(m, t, 8.5 * b, .20, att=3.6, bright=.10) for m in c[1:4]]; s.choir(c[2] + 12, t + 2 * b, 6 * b, .14)
+        for q, g in ((0, .14), (.5, .12), (1, .16)): s.glass(c[4] + 12 + (5 if q == 1 else 0), t + (3 + q) * b, g, .4 - q * .7)
+        s.glass(c[3] + 24, t + 6.4 * b, .06, -.6)
+    s.out('under', True, 6., .85, .05)
+def answer():  # they answer: the three notes spread through the whole sea
+    s = Mix(62, 60, seed=30); b = s.b; seq = ['Dm', 'Bbm9', 'F', 'C', 'Dm', 'Bb', 'F/A', 'C', 'F', 'Bb', 'F', 'F', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 4.4 * b; g = min(1., .25 + i * .11) * (1 if i < 11 else .55); s.sub(c[0], t, 4.4 * b, .6 * g + .1); [s.strings(m, t, 4.4 * b, .55 * g, att=1.2, bright=.2 + .6 * g) for m in c[1:5]]; [s.choir(m + 12, t, 4.4 * b, .40 * g) for m in c[2:5]]
+        for r in range(2):
+            for q, h in ((0, 0), (.5, 0), (1, 7)): s.glass(c[3 + r % 2] + 12 + h, t + (r * 2.2 + q) * b, .20 * g + .05, (-1) ** r * .6 * (1 - q))
+        s.pluck(c[1], t, .25 * g, 0, send=.8); i > 3 and s.drum(t, .5 * g, 36, 1.8)
+    s.out('answer', fade=6, rev=5.)
 for c in sys.argv[2:]: globals()[c]()
