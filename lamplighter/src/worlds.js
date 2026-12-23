@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { RNOISE, N3 } from './glsl.js'; import *
 const V3 = THREE.Vector3, D = Math.PI / 180;
 // pole: right ascension and declination of the north pole. air: scale height km, top km, optical depth looking straight up, forward scatter
 export const BODY = {
-  mars: { r: 3389.5, gain: 1.5, pole: [317.68, 52.89], map: 'mars', nrm: 'mars_n', nk: 1.3, air: [11, 90, .42, .76], sc: '#c98d5e', fw: '#5f97e6', ex: [.92, 1.0, 1.16] },
+  mars: { r: 3389.5, gain: 1.5, pole: [317.68, 52.89], map: 'mars', nrm: 'mars_n', nk: 1.3, air: [11, 90, .42, .87], sc: '#cf935c', fw: '#4b8cff', ex: [.92, 1.0, 1.16] },
   mercury: { r: 2439.7, pole: [281.01, 61.41], map: 'mercury', tint: [1.0, .94, .86] }, venus: { r: 6051.8, pole: [272.76, 67.16], map: 'venus', air: [6, 100, 1.4, .7], sc: '#e8cf96', fw: '#fff0cc', ex: [.6, .8, 1.5], soft: 1 },
   jupiter: { r: 69911, pole: [268.06, 64.5], map: 'jupiter', flat: .0649, gas: 1, gain: .62, tint: [1.06, .98, .88], air: [120, 900, .30, .6], sc: '#b9b2a8', fw: '#d9c8b0', ex: [.7, .9, 1.4] }, saturn: { r: 58232, pole: [40.59, 83.54], map: 'saturn', flat: .098, gas: 1, air: [110, 640, .20, .5], sc: '#d8c79a', fw: '#e9d9b0', ex: [.7, .9, 1.4], gain: .80, ring: [74500, 140220] },
   uranus: { r: 25362, pole: [257.31, -15.18], map: 'uranus', flat: .0229, gas: .3, air: [110, 700, .5, .5], sc: '#9fd6dc', fw: '#c8eef0', ex: [1.5, .9, .7] }, neptune: { r: 24622, pole: [299.36, 43.46], map: 'neptune', flat: .0171, gas: 1, air: [80, 600, .5, .5], sc: '#5c86d8', fw: '#9cc0ff', ex: [1.6, .9, .6] },

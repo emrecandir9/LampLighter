@@ -1,5 +1,5 @@
 // Debug mode: pick any moment and the game plays itself up to it, unseen and as fast as it can, with the same auto-player the tests use. Key J, or the Debug button.
-import '../tools/bot.js';
+import '../tools/bot.js'; import { tr } from './lang.js';
 const at = (id) => (G) => G.now === id, ctl = (G) => G.ch.ctl && !G.filming;
 const M = {
   prologue: [['Cities at night'], ['The storm arrives', at('p2')], ['Lights go out', at('p3')], ['The sky burns', at('p4')], ['Down into Derinkuyu', at('p5')], ['The lamp tunnel', at('p7')], ['The map and the mission', at('p9')]],
@@ -24,7 +24,7 @@ const M = {
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments');
-  list.innerHTML = Object.keys(M).map((k) => `<div><h3>${names[k]}</h3>${M[k].map(([n], i) => `<button data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div>`).join('');
+  const fill = G.fillMoments = () => list.innerHTML = Object.keys(M).map((k) => `<div><h3>${tr(names[k])}</h3>${M[k].map(([n], i) => `<button data-k="${k}" data-i="${i}">${tr(n)}</button>`).join('')}</div>`).join(''); fill();
   async function jump(k, i, text = 'Playing ahead to that moment') {
     if (G.manual) return; const [, when] = M[k][i], A = G.audio; wake(); close(); G.start(k); if (!when) return;
     while (G.waiting === k || G.key === k && G.mode === 'pause') await new Promise((r) => setTimeout(r, 50)); if (G.key !== k || G.manual) return; const on = A.on; // its maps may still be on their way
