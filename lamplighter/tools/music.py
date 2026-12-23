@@ -45,12 +45,12 @@ class Mix:
     def oud(s, m, t, dur=2., v=.4, pan=0., send=.5):  # short neck, plucked hard, a wooden body
         f = hz(m); L = int(2.6 * SR); tt = np.arange(L) / SR; x = sum(np.sin(2 * np.pi * f * k * (1 + .0002 * k * k) * tt + k) * np.exp(-tt * (1.1 + .55 * k)) * abs(np.sin(k * .55)) / k ** .7 for k in range(1, 22) if f * k < 7000); x = x + sosfilt(butter(2, [150, 900], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * np.exp(-tt / .012) * .5; s.put(x * np.minimum(1, tt / .0015), t + s.r.normal(0, .008), pan, send, .30 * v)
     def flute(s, m, t, dur, v=.4, pan=0., send=.7):
-        f = hz(m); L = int((dur + .8) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / .16) * np.where(tt > dur, np.exp(-(tt - dur) / .16), 1); vib = .005 * np.sin(2 * np.pi * 4.9 * tt) * np.clip((tt - .35) / .7, 0, 1); ph = 2 * np.pi * np.cumsum(f * (1 + vib)) / SR; x = np.sin(ph) + .22 * np.sin(2 * ph) + .08 * np.sin(3 * ph) + sosfilt(butter(2, [f * .9, min(9000, f * 2.6)], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * .16; s.put(x * env, t, pan, send, .20 * v)
+        f = hz(m); L = int((dur + .8) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / .16) * np.where(tt > dur, np.exp(-(tt - dur) / .16), 1); vib = .005 * np.sin(2 * np.pi * 4.9 * tt) * np.clip((tt - .35) / .7, 0, 1); ph = 2 * np.pi * np.cumsum(f * (1 + vib)) / SR; x = np.sin(ph) + .22 * np.sin(2 * ph) + .08 * np.sin(3 * ph) + sosfilt(butter(2, [f * .9, min(9000, f * 2.6)], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * .16; s.put(x * env, t, pan, send, .42 * v)
     def horn(s, m, t, dur, v=.4, pan=0., send=.7):
         f = hz(m); L = int((dur + 1.4) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / .22) ** 1.3 * np.where(tt > dur, np.exp(-(tt - dur) / .3), 1)
-        for p in (-1, 0, 1): ph = 2 * np.pi * f * 2 ** (p * 4 / 1200) * tt + p; x = sum(np.sin(k * ph) * np.exp(-(k - 1) * (.95 - .45 * env * v)) for k in range(1, 12) if f * k < 5000); s.put(x * env, t + abs(p) * .03, pan + p * .15, send, .13 * v)
+        for p in (-1, 0, 1): ph = 2 * np.pi * f * 2 ** (p * 4 / 1200) * tt + p; x = sum(np.sin(k * ph) * np.exp(-(k - 1) * (.95 - .45 * env * v)) for k in range(1, 12) if f * k < 5000); s.put(x * env, t + abs(p) * .03, pan + p * .15, send, .34 * v)
     def fiddle(s, m, t, dur, v=.4, pan=0., trem=0.):
-        f = hz(m); L = int((dur + 1.) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / .5) * np.where(tt > dur, np.exp(-(tt - dur) / .3), 1) * (1 - trem * (.5 + .5 * np.sin(2 * np.pi * 7.5 * tt))); ph = 2 * np.pi * np.cumsum(f * (1 + .006 * np.sin(2 * np.pi * 5.4 * tt) * np.clip(tt / 1.2, 0, 1))) / SR; x = sum(np.sin(k * ph + k * k) / k ** 1.1 * (1 + .8 * np.exp(-((f * k - 1100) / 500) ** 2)) for k in range(1, 16) if f * k < 8500); s.put(x * env, t, pan, .8, .11 * v)
+        f = hz(m); L = int((dur + 1.) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / .5) * np.where(tt > dur, np.exp(-(tt - dur) / .3), 1) * (1 - trem * (.5 + .5 * np.sin(2 * np.pi * 7.5 * tt))); ph = 2 * np.pi * np.cumsum(f * (1 + .006 * np.sin(2 * np.pi * 5.4 * tt) * np.clip(tt / 1.2, 0, 1))) / SR; x = sum(np.sin(k * ph + k * k) / k ** 1.1 * (1 + .8 * np.exp(-((f * k - 1100) / 500) ** 2)) for k in range(1, 16) if f * k < 8500); s.put(x * env, t, pan, .8, .30 * v)
     def bell(s, m, t, dur=2., v=.4, pan=0.):  # struck iron
         f = hz(m); L = int(5 * SR); tt = np.arange(L) / SR; x = sum(a * np.sin(2 * np.pi * f * q * tt + q) * np.exp(-tt / d) for q, a, d in ((1, 1, 1.6), (2.76, .55, .9), (5.4, .30, .45), (8.93, .16, .2))); s.put(x * np.minimum(1, tt / .001), t, pan, .7, .16 * v)
     # the lamp's own signal, short, short, long: the same three notes everywhere, each place with its own voice
@@ -243,16 +243,16 @@ def lullaby(): tune('lullaby', 72, [(4, 1.5), (2, .5), (2, 1), (4, 1.5), (2, .5)
 def waltz(): tune('waltz', 96, [(2, 3), (4, 2), (7, 1), (6, 3), (4, 3), (3, 3), (5, 2), (8, 1), (7, 3), (5, 3), (9, 2), (8, 1), (7, 2), (5, 1), (6, 2), (5, 1), (4, 3), (3, 2), (2, 1), (1, 2), (4, 1), (0, 6), (2, 3), (4, 2), (7, 1), (9, 3), (8, 3), (7, 3), (5, 2), (3, 1), (4, 6), (3, 2), (5, 1), (4, 2), (2, 1), (1, 2), (2, 1), (1, 3), (0, 6)], ['F', 'Dm', 'C', 'C', 'Bb', 'Gm', 'Dm', 'Bb', 'F', 'Bb', 'C', 'F/A', 'Bb', 'C', 'F', 'F', 'F', 'Dm', 'F', 'C', 'Bb', 'Gm', 'F', 'F', 'Bb', 'F/A', 'Gm', 'C', 'F', 'F'], 30, True, False)
 def rowing(): tune('rowing', 80, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), (2, 2), (1, 1.5), (2, .5), (3, 1), (1, 1), (0, 4), (4, 1.5), (5, .5), (7, 2), (6, 1), (5, 1), (4, 2), (5, 1.5), (4, .5), (3, 1), (2, 1), (1, 4), (7, 1.5), (7, .5), (5, 1), (4, 1), (5, 1.5), (4, .5), (2, 2), (3, 1), (4, 1), (5, 1), (3, 1), (4, 4), (0, 1.5), (2, .5), (4, 2), (3, 1), (1, 1), (0, 2), (0, 4)], ['F', 'Bb', 'Gm', 'F', 'Dm', 'F/A', 'Bb', 'C', 'Dm', 'Bb', 'Gm', 'F', 'F', 'C', 'F'], 15, False, False)
 def cliff():  # Miranda: a long, long way down. High and thin, the floor far below
-    s = Mix(94, 60, seed=33); b = s.b; seq = ['Dm', 'Am', 'Bbm9', 'F', 'Gm', 'Dm', 'Bb', 'C']
+    s = Mix(94, 60, seed=33); b = s.b; seq = ['Dm', 'Bbm9', 'Gm', 'Dm', 'Am', 'Bbm9', 'Gm', 'A']
     for i, k in enumerate(seq):
-        c = ch(k); t = i * 11.5 * b; s.sub(c[0], t, 11 * b, .55); [s.strings(m + 12, t, 11.5 * b, .20, att=3.4, bright=.45) for m in c[2:5]]; s.choir(c[3] + 12, t + 3 * b, 8 * b, .18)
+        c = ch(k); t = i * 11.5 * b; s.sub(c[0], t, 11 * b, .55); [s.strings(m + 12, t, 11.5 * b, .10, att=3.4, bright=.30) for m in c[2:5]]; s.choir(c[3] + 12, t + 3 * b, 8 * b, .07)
         for q in range(6): s.pluck(c[4 - q % 4] + 12 - (q // 4) * 12, t + q * 1.75 * b, .15, .7 - q * .28, send=.9)
         s.glass(c[2] + 24, t + 5.5 * b, .08, .5); s.glass(c[1] + 24, t + 8.5 * b, .06, -.5)
     [s.lamp(s.fiddle, i * 11.5 * b + 4 * b, .40, 12, 1.4) for i in (2, 6)]
     for i, k in enumerate(seq):
         c = ch(k); t = i * 11.5 * b; s.fiddle(c[3] + 24, t + b, 9 * b, .20, .35, .7); s.fiddle(c[3] + 25, t + 7.5 * b, 3.4 * b, .15, .5, .8); q = 0.; step = 2.
-        while q < 11: s.drum(t + q * b, .20 + .025 * q, 40, .35); s.drum(t + (q + .28) * b, .10 + .015 * q, 38, .3); q += step; step = max(.8, step * .86)
-        s.strings(c[0] + 1, t + 8 * b, 3.2 * b, .24, att=2., bright=.12); s.swell(t + 7 * b, 4.4 * b, .14, 200, 2600)
+        while q < 11: s.drum(t + q * b, .42 + .045 * q, 40, .35); s.drum(t + (q + .28) * b, .22 + .03 * q, 38, .3); q += step; step = max(.8, step * .86)
+        s.strings(c[0] + 1, t + 8 * b, 3.4 * b, .50, att=1.6, bright=.30); s.swell(t + 7 * b, 4.4 * b, .26, 200, 2600)
     s.out('cliff', True, 6., .75, .055)
 def geyser():  # Triton: quick, cold, bright
     s = Mix(90, 104, seed=34); b = s.b; seq = ['Dm', 'Dm', 'Bb', 'F', 'Gm', 'Gm', 'C', 'Am', 'Dm', 'F', 'Bb', 'C', 'Gm', 'Bb', 'C', 'C', 'Dm', 'Bb', 'F']
