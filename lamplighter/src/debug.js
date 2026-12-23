@@ -1,0 +1,24 @@
+// Debug mode: pick any moment and the game plays itself up to it, unseen and as fast as it can, with the same auto-player the tests use. Key J, or the Debug button.
+import '../tools/bot.js';
+const at = (id) => (G) => G.now === id, ctl = (G) => G.ch.ctl && !G.filming;
+const M = {
+  prologue: [['Cities at night'], ['The storm arrives', at('p2')], ['Lights go out', at('p3')], ['The sky burns', at('p4')], ['Down into Derinkuyu', at('p5')], ['The lamp tunnel', at('p7')], ['The map and the mission', at('p9')]],
+  launch: [['Sunset at the pad'], ['Controls are yours', ctl], ['Just off the ground', (G) => G.ch.p.y - G.ch.y0 > 40], ['Halfway up the rings', (G) => G.ch.next > 3], ['Into the clouds', at('l8')], ['Above the clouds', at('l9')], ['Northern Lights', at('l10')], ['Engine off', at('l11')]],
+  orbit: [['Sunrise in orbit'], ['Controls are yours', ctl], ['At the station', at('o4')], ['Pod on board', at('o5')], ['Burn for the Moon', at('o7')]],
+  crossing: [['Leaving Earth'], ['Emre talks about the Moon', at('t2')], ['The question', (G) => document.getElementById('choice').classList.contains('in')], ['Turning around', at('a1')], ['Behind the Moon', at('a2')], ['Earth comes back', at('a4')]],
+  landing: [['Braking over the crater'], ['Controls are yours', ctl], ['Two hundred metres', at('d4')], ['Fifty metres', at('d5')], ['Touchdown', (G) => G.ch.down]],
+  surface: [['Ramp and rover'], ['Driving', (G) => G.ch.mode === 'drive' && !G.filming], ['First mirror', (G) => G.ch.mode === 'aim'], ['The Well', at('s8')], ['Ice turns to steam', at('s9')], ['The pump', at('s11')], ['Last mirror', at('s13')], ['Station lights up', at('s14')], ['Airlock', at('s15')], ['Something green', at('b1')]],
+  finale: [['Signal to Earth'], ['One light', at('f2')], ['More lights', at('f4')], ['Mars answered', at('k4')]],
+};
+export function debug(G, { names, open, close, wake }) {
+  const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');
+  list.innerHTML = Object.keys(M).map((k) => `<div><h3>${names[k]}</h3>${M[k].map(([n], i) => `<button data-k="${k}" data-i="${i}">${n}</button>`).join('')}</div>`).join('');
+  async function jump(k, i) {
+    if (G.manual) return; const [, when] = M[k][i], A = G.audio, on = A.on; wake(); close(); G.start(k); if (!when) return;
+    msg.hidden = false; G.manual = true; A.on = false; window.__ct = 0; window.__stuck = null; G.now = null; let n = 0, ok = false; const frame = () => new Promise((r) => setTimeout(r)); await frame(); await frame();
+    while (!ok && G.key === k && n < 15000) { const t = performance.now(); while (!ok && G.key === k && n++ < 15000 && performance.now() - t < 60) { window.__bot(); G.tick(1 / 30); ok = when(G); } await frame(); }
+    G.input.fake = null; A.on = on || !!A.c; G.manual = false; msg.hidden = true; const w = A.want; A.want = null; if (w) A.play(w, 1); if (G.isBusy()) A.say(G.now); if (!ok) console.warn('debug: moment not reached', k, i);
+  }
+  list.onclick = (e) => { const b = e.target.closest('button'); if (b) jump(b.dataset.k, +b.dataset.i); }; G.jump = jump; G.moments = M;
+  document.getElementById('bdbg').onclick = document.getElementById('bdbg2').onclick = open; document.getElementById('bdclose').onclick = () => close(true);
+}

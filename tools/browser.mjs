@@ -1,0 +1,3 @@
+import { chromium } from 'playwright'; import fs from 'node:fs'; import os from 'node:os';
+// Reuse whichever Chromium Playwright already has on this machine.
+export const launch = (args = []) => { const d = os.homedir() + '/Library/Caches/ms-playwright', v = fs.existsSync(d) && fs.readdirSync(d).filter((x) => /^chromium-\d+$/.test(x)).sort().pop(); const e = v && `${d}/${v}/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`; return chromium.launch({ executablePath: e && fs.existsSync(e) ? e : undefined, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', ...args] }); };

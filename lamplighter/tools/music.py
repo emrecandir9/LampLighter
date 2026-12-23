@@ -1,0 +1,128 @@
+# music.py <out dir> [cue ...]: composes and renders the score. One six-note theme, nine settings.
+import sys, os, subprocess, numpy as np, soundfile as sf
+from scipy.signal import fftconvolve, butter, sosfilt
+SR = 44100; O = sys.argv[1]; os.makedirs(O, exist_ok=True); hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+N = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+def n(s): # 'Bb3'
+    k = N[s[0]]; i = 1
+    while s[i] in '#b': k += 1 if s[i] == '#' else -1; i += 1
+    return k + 12 * (int(s[i:]) + 1)
+class Mix:
+    def __init__(s, dur, bpm, tail=6, seed=1): s.d = dur; s.b = 60 / bpm; s.n = int((dur + tail) * SR); s.dry = np.zeros((s.n, 2)); s.wet = np.zeros((s.n, 2)); s.r = np.random.default_rng(seed)
+    def put(s, x, t, pan=0., send=.4, g=1.):
+        i = int(max(0, t) * SR); x = x[:s.n - i]
+        if len(x) <= 0: return
+        l, r = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4); st = np.column_stack([x * l, x * r]) * g * 1.3; s.dry[i:i + len(x)] += st; s.wet[i:i + len(x)] += st * send
+    def piano(s, m, t, dur=3., v=.5, pan=None, send=.5):
+        f = hz(m); L = int(min(9, dur + 3.5) * SR); tt = np.arange(L) / SR; x = np.zeros(L); B = 3.5e-4 * (f / 260) ** .8
+        for k in range(1, 15):
+            fk = f * k * np.sqrt(1 + B * k * k)
+            if fk > 9000: break
+            a = v ** (1 + .10 * k) * np.exp(-.42 * (k - 1) * (1.25 - .6 * v)) * (1 if k != 7 else .3); d = 3.6 * (220 / f) ** .45 / (1 + .32 * (k - 1)); ph = s.r.random() * 6.28
+            x += a * (np.sin(2 * np.pi * fk * 1.00035 * tt + ph) * .6 + np.sin(2 * np.pi * fk * .9996 * tt + ph) * .5) * (.7 * np.exp(-tt / d) + .3 * np.exp(-tt / (d * 3)))
+        nz = sosfilt(butter(2, [180, 1400 + 1500 * v], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * np.exp(-tt / .018) * .16 * v; x = (x + nz) * np.minimum(1, tt / .004); rel = np.where(tt > dur, np.exp(-(tt - dur) / .5), 1); s.put(x * rel, t + s.r.normal(0, .009), (m - 62) / 40 if pan is None else pan, send, .24)
+    def strings(s, m, t, dur, v=.4, pan=None, att=1.2, bright=1., send=.5, players=5):
+        f = hz(m); L = int((dur + 2.2) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / att) ** 1.4 * np.where(tt > dur, np.exp(-(tt - dur) / .7), 1); base = (m - 60) / 34 if pan is None else pan
+        for p in range(players):
+            det = 2 ** (s.r.normal(0, 7) / 1200); vib = .0028 * np.sin(2 * np.pi * (4.7 + s.r.random()) * tt + s.r.random() * 6.28) * np.minimum(1, tt / 1.5); ph = 2 * np.pi * np.cumsum(f * det * (1 + vib)) / SR + s.r.random() * 6.28; x = np.zeros(L); K = min(18, int(7500 / f))
+            for k in range(1, K + 1): fk = f * k; x += np.sin(k * ph + k) / k * np.exp(-(fk / (900 + 1700 * bright)) ** 1.1 * .7) * (1 + .5 * np.exp(-((fk - 520) / 200) ** 2))
+            s.put(x * env * (1 + .06 * np.sin(2 * np.pi * .3 * tt + p)), t + s.r.random() * .04, np.clip(base + (p - 2) * .16, -.9, .9), send, .085 * v)
+    def choir(s, m, t, dur, v=.4, send=.7):
+        f = hz(m); L = int((dur + 3) * SR); tt = np.arange(L) / SR; env = np.minimum(1, tt / 1.8) ** 1.5 * np.where(tt > dur, np.exp(-(tt - dur) / 1.), 1)
+        for p in range(5):
+            vib = .005 * np.sin(2 * np.pi * (5 + .7 * s.r.random()) * tt + s.r.random() * 6) * np.minimum(1, tt / 2); ph = 2 * np.pi * np.cumsum(f * 2 ** (s.r.normal(0, 9) / 1200) * (1 + vib)) / SR; x = np.zeros(L)
+            for k in range(1, min(22, int(5200 / f)) + 1):
+                fk = f * k; a = sum(g * np.exp(-((fk - c) / w) ** 2) for c, w, g in ((650, 130, 1), (1080, 130, .55), (2650, 260, .16), (3300, 300, .08))) + .25 * (k == 1); x += a * np.sin(k * ph + s.r.random() * 6) / k ** .35
+            s.put(x * env, t + s.r.random() * .08, (p - 2) * .35, send, .10 * v)
+    def pluck(s, m, t, v=.4, pan=0., send=.6, d=1.3):
+        f = hz(m); L = int(3 * SR); tt = np.arange(L) / SR; x = sum(np.sin(2 * np.pi * f * k * (1 + .0004 * k * k) * tt) * np.exp(-tt * (k ** .8) / d) / k ** 1.3 * (1 if k % 3 else .4) for k in range(1, 10) if f * k < 9000); s.put(x * np.minimum(1, tt / .002), t + s.r.normal(0, .006), pan, send, .17 * v)
+    def glass(s, m, t, v=.3, pan=0.):
+        f = hz(m); L = int(6 * SR); tt = np.arange(L) / SR; x = sum(a * np.sin(2 * np.pi * f * r * tt + r) * np.exp(-tt / d) for r, a, d in ((1, 1, 2.4), (2.01, .35, 1.5), (3.03, .13, .8), (5.1, .05, .3))); s.put(x * np.minimum(1, tt / .012), t, pan, .9, .13 * v)
+    def sub(s, m, t, dur, v=.5): f = hz(m); L = int((dur + 1.5) * SR); tt = np.arange(L) / SR; s.put((np.sin(2 * np.pi * f * tt) + .25 * np.sin(4 * np.pi * f * tt) + .08 * np.sin(6 * np.pi * f * tt)) * np.minimum(1, tt / .9) * np.where(tt > dur, np.exp(-(tt - dur) / .45), 1), t, 0, .08, .20 * v)
+    def drum(s, t, v=.5, f0=58, d=.5, pan=0.): L = int(2.2 * SR); tt = np.arange(L) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + 1.1 * np.exp(-tt / .028))) / SR; x = np.sin(ph) * np.exp(-tt / d) + sosfilt(butter(2, [90, 1100], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * np.exp(-tt / .05) * .45; s.put(x * np.minimum(1, tt / .002), t, pan, .45, .5 * v)
+    def swell(s, t, dur, v=.3, lo=300, hi=5000): L = int((dur + 1) * SR); tt = np.arange(L) / SR; e = np.where(tt < dur, (tt / dur) ** 2.6, np.exp(-(tt - dur) / .25)); s.put(sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), s.r.standard_normal(L)) * e, t, 0, .7, .12 * v)
+    def out(s, name, loop=False, rev=3.4, wet=.55, level=.085, fade=None):
+        L = int(rev * 1.9 * SR); tt = np.arange(L) / SR; ir = []
+        for c in range(2): z = s.r.standard_normal(L); a = sosfilt(butter(1, 1600, fs=SR, output='sos'), z) * np.exp(-tt * 6.9 / rev) * 1.6 + sosfilt(butter(1, 1600, 'high', fs=SR, output='sos'), z) * np.exp(-tt * 6.9 / (rev * .45)) * .5; ir.append(a * np.minimum(1, tt / .022))
+        w = np.column_stack([fftconvolve(s.wet[:, c], ir[c])[:s.n] for c in range(2)]); w = sosfilt(butter(2, 130, 'high', fs=SR, output='sos'), w, axis=0); y = s.dry + w * wet * .06; e = int(s.d * SR)
+        if loop: tail = y[e:].copy(); y = y[:e].copy(); k = min(len(tail), e); y[:k] += tail[:k]; ov = int(2 * SR); y = np.vstack([y, y[:ov]])
+        elif fade: k = int(fade * SR); y[-k:] *= np.linspace(1, 0, k)[:, None] ** 2
+        act = np.sqrt((y ** 2).mean(1)); y *= level / np.sqrt(np.mean(y[act > .02 * act.max()] ** 2)); y = np.tanh(y * 1.15) / 1.15; y = np.clip(y, -.97, .97); sf.write(f'{O}/{name}.wav', y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{O}/{name}.wav', '-b:a', '112k', f'{O}/{name}.mp3'], check=True); os.remove(f'{O}/{name}.wav'); print(name, round(len(y) / SR, 1), 's', flush=True)
+# theme in D minor / F major:  A  D' | E' F' E' C' | A ... answer  G A Bb | C' A F
+TH = [(0, 'A4', 1.5), (1.5, 'D5', .5), (2, 'E5', 1), (3, 'F5', 1.5), (4.5, 'E5', .5), (5, 'C5', 1), (6, 'A4', 2), (8, 'G4', 1.5), (9.5, 'A4', .5), (10, 'Bb4', 1), (11, 'D5', 1), (12, 'C5', 1.5), (13.5, 'A4', .5), (14, 'F4', 2)]
+TH2 = [(0, 'A4', 1.5), (1.5, 'D5', .5), (2, 'E5', 1), (3, 'F5', 1), (4, 'A5', 2), (6, 'G5', 1), (7, 'E5', 1), (8, 'F5', 1.5), (9.5, 'E5', .5), (10, 'D5', 1), (11, 'C5', 1), (12, 'D5', 4)]
+CH = {'Dm': 'D2 A2 D3 F3 A3 E4', 'Bb': 'Bb1 F2 D3 F3 A3 D4', 'F': 'F2 C3 F3 A3 C4 G4', 'C': 'C2 G2 E3 G3 C4 D4', 'Gm': 'G1 D2 Bb2 D3 G3 A3', 'Am': 'A1 E2 A2 C3 E3 G3', 'F/A': 'A1 F2 C3 F3 A3 C4', 'C/E': 'E2 G2 C3 E3 G3 D4', 'Bbm9': 'Bb1 F2 C3 D3 F3 A3', 'A': 'A1 E2 A2 C#3 E3 A3', 'D': 'D2 A2 D3 F#3 A3 E4', 'G': 'G1 D2 G2 B2 D3 A3'}
+ch = lambda k: [n(x) for x in CH[k].split()]
+def title():
+    s = Mix(16 * 4 * 60 / 66, 66, seed=3); b = s.b
+    for i, k in enumerate(['Dm', 'Bb', 'F', 'C/E'] * 2 + ['Gm', 'Dm', 'Bb', 'C'] + ['Dm', 'Bb', 'F/A', 'C']):
+        c = ch(k); t = i * 4 * b; s.sub(c[0], t, 4 * b, .5); [s.strings(m, t, 4 * b, .34, att=1.8, bright=.35) for m in c[1:5]]; [s.piano(c[j] + (12 if j < 2 else 0), t + q * b, 2, .22 + .05 * (q == 0)) for q, j in ((0, 1), (1, 3), (2, 4), (3, 5))]
+    for r, th in ((0, TH), (4, TH), (12, TH2)): [s.piano(n(m), (r * 4 + t) * b, d * b * 1.2, .5) for t, m, d in th]
+    for i in range(8): s.glass(n(['A5', 'E6', 'D6', 'G5'][i % 4]), (32 + i * 2 + 1) * b, .22, (-1) ** i * .5)
+    s.out('title', True)
+def prologue():
+    s = Mix(43, 60, seed=5)
+    for t, k in ((0, 'Dm'), (8, 'Bb'), (15, 'Gm'), (22, 'A'), (30, 'Bb'), (36, 'F')): c = ch(k); s.sub(c[0], t, 7.5, .7); [s.strings(m, t, 7, .32 + .012 * t, att=2.5, bright=.15 + t * .012) for m in c[1:4]]
+    for t, m, d in ((3, 'A3', 3), (6, 'F3', 2), (8, 'D4', 4), (12, 'C4', 2.5), (15, 'Bb3', 4), (19, 'G3', 3), (22, 'C#4', 6)): s.strings(n(m), t, d, .9, att=.9, bright=.6, players=3)
+    s.swell(4.5, 4.5, .9, 60, 900); s.drum(9, .8, 40, 1.2); [s.drum(9 + i * 1.6, .32, 44, .6) for i in range(1, 9)]; s.swell(24, 6, .5)
+    for t, m in ((30.5, 'A4'), (32, 'D5'), (32.8, 'E5'), (34, 'F5'), (36, 'E5'), (37, 'C5'), (38.5, 'A4')): s.piano(n(m), t, 3, .42)
+    s.out('prologue', fade=3)
+def launch():
+    s = Mix(64 * 60 / 104, 104, seed=6); b = s.b
+    for i, k in enumerate(['Dm', 'Dm', 'Bb', 'Bb', 'F', 'F', 'C', 'C', 'Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'A', 'A']):
+        c = ch(k); t = i * 4 * b; g = .55 + .45 * i / 15; s.sub(c[0], t, 3.8 * b, .7); [s.strings(m, t, 3.8 * b, .30 * g, att=.5, bright=.6) for m in c[2:5]]
+        for q in range(16): m = [c[2], c[4], c[3], c[4], c[5], c[4], c[3], c[4]][q % 8]; s.strings(m + 12 * (q % 8 == 4), t + q * b / 4, .09, (.5 + .35 * (q % 4 == 0)) * g, pan=(-1) ** q * .35, att=.02, bright=.8, players=2, send=.25)
+        for q, v in ((0, .75), (1.5, .35), (2, .5), (3, .3), (3.5, .42)): s.drum(t + q * b, v * g, 52 if q else 46, .4, (q - 1.5) * .2)
+    for r in (4, 12): [s.strings(n(m) - 12, (r * 4 + t) * b, d * b, 1.0, att=.18, bright=.9, players=4) for t, m, d in TH if r * 4 + t < 64]
+    s.out('launch', True, 2.6, .45)
+def dawn():
+    s = Mix(38, 60, seed=7); s.swell(0, 2.6, .7)
+    for t, k, d in ((2.6, 'F', 7), (9.6, 'C/E', 5), (14.6, 'Dm', 6), (20.6, 'Bb', 6), (26.6, 'F', 10)): c = ch(k); s.sub(c[0], t, d, .8); [s.strings(m, t, d, .55, att=1.0, bright=.8) for m in c[1:]]; [s.choir(m + 12, t, d, .45) for m in c[2:5]]
+    for t, m, d in ((2.6, 'A4', 1.8), (4.4, 'D5', .8), (5.2, 'E5', 1.2), (6.4, 'F5', 2), (8.4, 'E5', 1), (9.6, 'C5', 2), (12, 'D5', 2.4), (14.6, 'F5', 2), (16.6, 'A5', 3.6), (20.6, 'G5', 2), (22.6, 'F5', 3), (26.6, 'C5', 8)): s.strings(n(m), t, d, 1.0, att=.35, bright=1.1); s.piano(n(m), t, d, .5)
+    s.drum(2.6, .8, 42, 1.3); s.out('dawn', fade=5, rev=4.4)
+def orbit():
+    s = Mix(24 * 3 * 60 / 72, 72, seed=8); b = s.b
+    for i, k in enumerate(['F', 'C/E', 'Dm', 'Bb', 'F/A', 'Gm', 'Bb', 'C'] * 3):
+        c = ch(k); t = i * 3 * b; s.sub(c[0], t, 3 * b, .35); [s.strings(m + 12, t, 3 * b, .24, att=1.6, bright=.3) for m in c[2:5]]
+        for q, j in enumerate((1, 3, 5, 4, 5, 3)): s.pluck(c[j] + 12, t + q * b / 2, .36 + .12 * (q == 0), (-1) ** q * .45)
+        if i >= 8: s.glass(c[4] + 24, t + b * 1.5, .3, (-1) ** i * .6)
+    for t, m, d in ((24, 'C5', 2), (26, 'F5', 1), (27, 'G5', 2), (29, 'E5', 1), (30, 'F5', 3), (33, 'D5', 3), (36, 'C5', 2), (38, 'A5', 1), (39, 'G5', 2), (41, 'D5', 1), (42, 'F5', 3), (45, 'E5', 3), (48, 'C5', 2), (50, 'F5', 1), (51, 'G5', 2), (53, 'E5', 1), (54, 'A5', 3), (57, 'F5', 3)): s.piano(n(m), t * b, d * b, .4)
+    s.out('orbit', True, 4.2, .6)
+def crossing():
+    s = Mix(16 * 4 * 60 / 76, 76, seed=9); b = s.b
+    for i, k in enumerate(['Bb', 'F/A', 'Gm', 'Dm', 'Bb', 'F', 'C/E', 'C'] * 2):
+        c = ch(k); t = i * 4 * b; s.sub(c[0], t, 4 * b, .45); [s.strings(m, t, 4 * b, .32, att=1.5, bright=.4) for m in c[1:4]]
+        for q in range(8): s.piano([c[1], c[3], c[4], c[5], c[4] + 12, c[5], c[4], c[3]][q] + (12 if q < 2 else 0), t + q * b / 2, 1.2, .26 + .06 * (q == 0), send=.6)
+    [s.strings(n(m), (32 + t) * b, d * b, .75, att=.5, bright=.5, players=4) for t, m, d in TH]; [s.strings(n(m), (48 + t) * b, d * b, .8, att=.5, bright=.6, players=4) for t, m, d in TH2]; s.out('crossing', True, 3.8)
+def descent():
+    s = Mix(48 * 60 / 84, 84, seed=10); b = s.b
+    for i, k in enumerate(['Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'Am', 'Am', 'Dm', 'Bb', 'Gm', 'A']):
+        c = ch(k); t = i * 4 * b; s.sub(c[0], t, 4 * b, .8); s.strings(c[2], t, 4 * b, .5, att=1.2, bright=.25); s.strings(c[3], t, 4 * b, .4, att=1.8, bright=.2)
+        for q in range(8): s.pluck(c[[0, 2, 1, 2, 0, 2, 3, 2][q]] + 12, t + q * b / 2, .42 if q % 4 == 0 else .24, (-1) ** q * .3, .35, .5)
+        s.drum(t, .45, 44, .7); s.drum(t + 2.5 * b, .22, 48, .4)
+        if i % 2: s.glass(n('A5') if k != 'Bb' else n('F5'), t + 3 * b, .2, .5)
+    s.out('descent', True, 3.)
+def moon():
+    s = Mix(80, 60, seed=11)
+    for i, k in enumerate(['Dm', 'Bbm9', 'F', 'C/E', 'Gm', 'Dm', 'Bbm9', 'Am']): c = ch(k); t = i * 10; s.sub(c[0], t, 9.5, .5); [s.strings(m, t, 9, .26, att=3.5, bright=.12) for m in c[1:4]]; [s.piano(m, t + a, 4, v, send=.9) for a, m, v in ((.3, c[4] + 12, .34), (2.9, c[5], .26), (5.6, c[3] + 12, .24))]
+    for t, m in ((21, 'A4'), (23, 'D5'), (24, 'E5'), (26, 'F5'), (61, 'A4'), (63, 'D5'), (64, 'E5'), (66.5, 'C5')): s.piano(n(m), t, 4, .36, send=1.)
+    for i in range(9): s.glass(n(['A5', 'D6', 'E6', 'G5', 'C6'][i % 5]), 6 + i * 8.3, .16, (-1) ** i * .7)
+    s.out('moon', True, 5.5, .8, .06)
+def bloom():
+    s = Mix(74, 72, seed=12); b = s.b; seq = ['Bb', 'F/A', 'Gm', 'C', 'F', 'C/E', 'Dm', 'Bb', 'F', 'C/E', 'Dm', 'Bb', 'F/A', 'Gm', 'Bb', 'C', 'F', 'F']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 4 * b; g = min(1, .28 + i * .07) if i < 15 else .75; s.sub(c[0], t, 4 * b, .7 * g + .1); [s.strings(m, t, 4 * b, .62 * g, att=.9, bright=.3 + .7 * g) for m in c[1:]]
+        if i >= 4: [s.choir(m + 12, t, 4 * b, .6 * g) for m in c[2:5]]
+        for q in range(8): s.pluck([c[1], c[3], c[4], c[5], c[3] + 12, c[5], c[4], c[3]][q] + 12, t + q * b / 2, .38 * g + .1, (-1) ** q * .5)
+        if 8 <= i < 16: s.drum(t, .55, 44, .9); s.drum(t + 2 * b, .3, 50, .5)
+    for r, th in ((0, [(8, 'C5', 2), (10, 'D5', 2), (12, 'E5', 4)]), (4, TH), (8, TH2), (12, TH)):
+        for t, m, d in th: s.piano(n(m), (r * 4 + t) * b, d * b, .5); (r >= 8) and s.strings(n(m) + (12 if r == 12 else 0), (r * 4 + t) * b, d * b, 1.05, att=.3, bright=1.1)
+    s.piano(n('F5'), 64 * b, 6, .5); s.piano(n('C6'), 66 * b, 6, .35); s.out('bloom', fade=5, rev=4.6)
+def finale():
+    s = Mix(78, 63, seed=13); b = s.b; seq = ['Dm', 'Bb', 'F', 'C/E', 'Bb', 'F/A', 'Gm', 'C', 'F', 'C/E', 'Dm', 'Bb', 'F/A', 'Bb', 'C', 'F', 'Dm', 'Dm', 'Bbm9']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 4 * b; g = [.3, .3, .35, .4, .5, .6, .7, .8, .95, 1, 1, .95, .85, .7, .6, .5, .35, .3, .25][i]; s.sub(c[0], t, 4 * b, .6 * g + .15); [s.strings(m, t, 4 * b, .6 * g, att=1.2, bright=.25 + .6 * g) for m in c[1:5]]; 7 <= i < 13 and [s.choir(m + 12, t, 4 * b, .5 * g) for m in c[2:5]]; [s.piano(c[j] + 12, t + q * b, 2, .26) for q, j in ((0, 1), (1, 3), (2, 4), (3, 5))]
+    for r, th in ((0, TH), (4, TH), (8, TH2)): [(s.piano(n(m), (r * 4 + t) * b, d * b * 1.2, .5), r >= 8 and s.strings(n(m), (r * 4 + t) * b, d * b, .9, att=.35, bright=.9)) for t, m, d in th]
+    for t, m in ((64, 'A4'), (66, 'D5'), (68, 'E5'), (71, 'A5')): s.piano(n(m), t * b, 5, .4)
+    s.out('finale', fade=6, rev=4.6)
+for c in sys.argv[2:]: globals()[c]()

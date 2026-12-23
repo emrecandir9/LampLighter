@@ -1,0 +1,17 @@
+// WASD / arrows move, Space engine, E use, mouse looks. Pointer lock when the browser allows it; otherwise dragging looks around. Touch gets a stick and two buttons.
+export class Input {
+  constructor(el) {
+    this.k = {}; this.look = { x: 0, y: 0 }; this.locked = false; this.edge = {}; this.stick = { x: 0, y: 0 }; this.idleLook = 9; this.fake = null; this.el = el; const on = (t, e, f, o) => t.addEventListener(e, f, o); let drag = null;
+    const M = { ArrowUp: 'KeyW', ArrowDown: 'KeyS', ArrowLeft: 'KeyA', ArrowRight: 'KeyD', ShiftRight: 'ShiftLeft', KeyF: 'KeyE', Enter: 'KeyE' };
+    on(window, 'keydown', (e) => { if (e.metaKey || e.ctrlKey || e.target.closest?.('button') && (e.code === 'Space' || e.code === 'Enter')) return; const c = M[e.code] || e.code; if (/Space|Arrow/.test(e.code)) e.preventDefault(); if (!e.repeat) { this.k[c] = true; this.edge[c] = true; } }); on(window, 'keyup', (e) => { this.k[M[e.code] || e.code] = false; }); on(window, 'blur', () => { this.k = {}; });
+    on(document, 'pointerlockchange', () => { this.locked = document.pointerLockElement === el; if (!this.locked) this.onUnlock?.(); });
+    on(el, 'pointerdown', (e) => { if (e.pointerType === 'touch') { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; } if (this.want && !this.locked && !this.noLock) { try { el.requestPointerLock()?.catch?.(() => { this.noLock = true; }); } catch { this.noLock = true; } } drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+    on(window, 'pointermove', (e) => { if (this.locked) this.turn(e.movementX, e.movementY); else if (drag && drag.id === e.pointerId) { this.turn((e.clientX - drag.x) * 1.6, (e.clientY - drag.y) * 1.6); drag.x = e.clientX; drag.y = e.clientY; } }); on(window, 'pointerup', () => { drag = null; }); on(window, 'pointercancel', () => { drag = null; });
+    this.touch = matchMedia('(pointer:coarse)').matches; if (this.touch) this.touchUI();
+  }
+  turn(x, y) { this.look.x += Math.max(-200, Math.min(200, x)); this.look.y += Math.max(-200, Math.min(200, y)); this.idleLook = 0; }
+  touchUI() { document.body.classList.add('touch'); const p = document.getElementById('pad'), n = p.firstElementChild; p.hidden = false; document.getElementById('tbtn').hidden = false; let id = null; const mv = (e) => { const r = p.getBoundingClientRect(); let x = (e.clientX - r.x) / r.width * 2 - 1, y = (e.clientY - r.y) / r.height * 2 - 1; const l = Math.max(1, Math.hypot(x, y)); this.stick = { x: x / l, y: y / l }; n.style.transform = `translate(${x / l * 36}px,${y / l * 36}px)`; }; p.onpointerdown = (e) => { id = e.pointerId; p.setPointerCapture(id); mv(e); }; p.onpointermove = (e) => { if (e.pointerId === id) mv(e); }; p.onpointerup = p.onpointercancel = () => { id = null; this.stick = { x: 0, y: 0 }; n.style.transform = ''; }; for (const b of document.querySelectorAll('#tbtn button')) { b.onpointerdown = () => { this.k[b.dataset.k] = this.edge[b.dataset.k] = true; }; b.onpointerup = b.onpointercancel = () => { this.k[b.dataset.k] = false; }; } }
+  axis() { if (this.fake?.axis) return this.fake.axis; const k = this.k, x = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) + this.stick.x, y = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0) - this.stick.y, l = Math.max(1, Math.hypot(x, y)); return { x: x / l, y: y / l }; }
+  down(c) { return this.fake?.[c] ?? !!this.k[c]; } hit(c) { if (this.fake?.hit === c) { this.fake.hit = null; return true; } return !!this.edge[c]; }
+  end(dt) { this.edge = {}; this.look.x = this.look.y = 0; this.idleLook += dt; }
+}
