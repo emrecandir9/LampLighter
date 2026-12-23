@@ -187,4 +187,11 @@ def answer():  # they answer: the three notes spread through the whole sea
             for q, h in ((0, 0), (.5, 0), (1, 7)): s.glass(c[3 + r % 2] + 12 + h, t + (r * 2.2 + q) * b, .20 * g + .05, (-1) ** r * .6 * (1 - q))
         s.pluck(c[1], t, .25 * g, 0, send=.8); i > 3 and s.drum(t, .5 * g, 36, 1.8)
     s.out('answer', fade=6, rev=5.)
+def rings():  # Saturn: a slow waltz made of ice
+    s = Mix(96, 92, seed=31); b = s.b; seq = ['F', 'C', 'Dm', 'Bb', 'F/A', 'Gm', 'Bb', 'C', 'Dm', 'Am', 'Bb', 'F', 'Gm', 'Dm', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 9 * b; s.sub(c[0], t, 9 * b * .97, .5); [s.strings(m, t, 9 * b, .24 + .06 * (i % 8 > 3), att=2.2, bright=.5) for m in c[1:5]]; i % 4 > 1 and s.choir(c[3] + 12, t, 9 * b, .20)
+        for q in range(9): q % 3 and s.pluck(c[2 + q % 3] + 12, t + q * b, .13, (-1) ** q * .5, send=.7)
+        for q, n in enumerate([4, 3, 2, 4, 3, 1][:4 + i % 3]): s.glass(c[n] + (24 if q % 2 else 12), t + (q * 1.5) * b, .10, .6 - q * .24)
+    s.out('rings', True, 5., .7, .06)
 for c in sys.argv[2:]: globals()[c]()

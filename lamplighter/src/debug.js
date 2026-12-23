@@ -15,6 +15,7 @@ const M = {
   venus: [['The bright one'], ['The balloon opens', at('v3')], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['Under the clouds', at('v6')], ['The last kilometres', (G) => G.ch.mode === 'deep' && G.ch.ctl], ['Aphrodite', at('v8')], ['Caught', at('v10')], ['The last entry', at('v11')], ['Above the clouds', at('v13')]],
   jupiter: [['The approach'], ['Along the cloud tops', at('j4')], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['The drinking depth', at('j7')], ['Up on the engine', at('j9')], ['Out into the black', at('j10')], ['The white moon', at('j11')]],
   europa: [['The white moon'], ['On the ice', (G) => G.ch.mode === 'ice'], ['Down the wire', (G) => G.ch.mode === 'shaft'], ['Controls are yours', (G) => G.ch.ctl && !G.filming], ['The chimneys', at('u8')], ['Copy the pattern', at('u9')], ['They answer', at('u11')], ['The old one', at('u12')], ['A lamp by the door', at('u13')]],
+  rings: [['Saturn'], ['Down to the sheet', at('g3')], ['The river of ice', at('g4')], ['Tank full', (G) => (G.ch.ctl && (G.ch.fuel = 1), G.now === 'g7')], ['Daphnis', at('g8')]],
 };
 export function debug(G, { names, open, close, wake }) {
   const box = document.getElementById('debug'), list = document.getElementById('moments'), msg = document.getElementById('jumping');
