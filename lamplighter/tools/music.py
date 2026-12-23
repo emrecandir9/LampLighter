@@ -231,4 +231,11 @@ def geyser():  # Triton: quick, cold, bright
         for q in range(0, 8, 2): s.drum(t + q * b, .34 if q % 4 == 0 else .2, 46, .5)
         i % 2 and s.glass(c[4] + 12, t + 3 * b, .14, .4); i % 4 == 3 and s.swell(t + 5 * b, 3 * b, .14, 300, 3000)
     s.out('geyser', True, 4., .5, .06)
+def far():  # Neptune and the listening place: almost nothing, very wide
+    s = Mix(108, 54, seed=35); b = s.b; seq = ['Dm', 'Bb', 'F', 'Am', 'Gm', 'Dm', 'Bb', 'C']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 12 * b; s.sub(c[0], t, 12 * b, .6); [s.strings(m, t, 12 * b, .24, att=4, bright=.28) for m in c[1:4]]; s.choir(c[2] + 12, t + 2 * b, 10 * b, .16)
+        for q, (n, o) in enumerate([(4, 0), (3, 12), (2, 12)]): s.piano(c[n] + o, t + (1 + q * 3.5) * b, 6, .24 - q * .04, (q - 1) * .3)
+        i % 2 and s.glass(c[3] + 24, t + 6 * b, .07, .5)
+    s.out('far', True, 7., .8, .055)
 for c in sys.argv[2:]: globals()[c]()
