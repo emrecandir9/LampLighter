@@ -142,4 +142,15 @@ def bluesun():  # blue sunset
     for i, k in enumerate(seq): c = ch(k); t = i * 4 * b; g = [.4, .5, .6, .75, .9, .9, .7, .5, .3][i]; s.sub(c[0], t, 4 * b, .6 * g + .1); [s.strings(m, t, 4 * b, .6 * g, att=1.6, bright=.2 + .6 * g) for m in c[1:5]]; [s.choir(m + 12, t, 4 * b, .42 * g) for m in c[2:4]]; [s.glass(c[j] + 24, t + q * b, .10, (-1) ** q * .7) for q, j in ((1, 3), (3, 4))]
     [s.piano(n(m), (8 + t) * b, d * b * 1.3, .5) for t, m, d in TH]
     s.out('bluesun', fade=6, rev=5.)
+def forge():  # Mercury: slow iron pulse, heat shimmer, a figure that climbs from shade to shade
+    s = Mix(80, 72, seed=24); b = s.b; seq = ['Dm', 'Dm', 'Bb', 'C', 'Dm', 'F/A', 'Gm', 'Am']
+    for i, k in enumerate(seq):
+        c = ch(k); t = i * 12 * b; s.sub(c[0], t, 12 * b * .95, .6); [s.strings(m - 12 * (j == 0), t, 11.5 * b, .30, att=2.2, bright=.16) for j, m in enumerate(c[1:4])]
+        for q in range(12): s.drum(t + q * b, .30 if q % 4 == 0 else .10, 46 if q % 4 == 0 else 62, .5); q % 3 != 2 and s.pluck([c[1], c[2], c[3], c[4], c[3], c[2]][q % 6] + (12 if q > 7 else 0), t + q * b, .20, (-1) ** q * .5, send=.7)
+        s.glass(c[4] + 24, t + 6 * b, .07, .6); s.swell(t + 8 * b, 4 * b, .08, 300, 2200)
+    s.out('forge', True, 4.4, .7, .05)
+def corona():  # the Sun up close: a huge quiet chord that never stands still
+    s = Mix(34, 60, seed=25); b = s.b; seq = ['Dm', 'Bbm9', 'F/A', 'Gm', 'Bb', 'C', 'F', 'F']
+    for i, k in enumerate(seq): c = ch(k); t = i * 4 * b; g = [.35, .5, .6, .7, .9, 1., .8, .4][i]; s.sub(c[0], t, 4 * b, .7 * g + .1); [s.strings(m, t, 4 * b, .62 * g, att=1.4, bright=.2 + .7 * g) for m in c[1:5]]; [s.choir(m + 12, t, 4 * b, .5 * g) for m in c[1:4]]; s.drum(t, .5 * g, 36, 1.8)
+    s.out('corona', fade=5, rev=5.)
 for c in sys.argv[2:]: globals()[c]()
