@@ -88,6 +88,11 @@ export const LINES = {
   f4: ['W', "Eleven. Forty. I've stopped counting."],
   k4: ['O', 'One more thing, for the record. Last night I called every station we ever built. Mars answered.'],
   f5: ['E', 'Wick... did she say Mars?'],
+  y1: ['W', "She did. So. The seeds are planted, the rover's aboard, and the engine's warm."],
+  y2: ['E', "Fifty-one years, and somebody out there might still be waiting by the phone. Go and see. And look back once, for me."],
+  y3: ['W', "I'm looking back. One green window on the whole Moon. We did that."],
+  y4: ['E', "We can see your flame from the roof. Everybody's up here. They're waving, Wick. I know you can't see it."],
+  y5: ['W', 'Next stop, Mars. Six months, if the beans behave. Wave back for me.'],
 
   m1: ['W', "Day one hundred and ninety. Earth is the brighter of those two dots. I've stopped pointing it out."],
   m2: ['E', "Lantern, it's Emre. This takes eighteen minutes to reach you, so don't answer. Just listen. There were four hundred lights last night. I count them now. It's my favourite part of the day.", "Lantern, it's Emreh. This takes eighteen minutes to reach you, so don't answer. Just listen. There were four hundred lights last night. I count them now. It's my favourite part of the day."],
@@ -119,6 +124,10 @@ export const LINES = {
   r13b: ['N', 'Nine years. We drew up a shield for it. A ring of magnets, between the Sun and the Earth. We never had a ship to build it.'],
   r14: ['W', 'You do now.'],
   r15: ['N', "Then take this. It's the heart of the ring. The rest, you'll have to collect along the way."],
+  y6: ['N', "This is the ring. It needs an iron frame, from Mercury. Coils, wound by the machine on Venus. And fuel, out of Jupiter."],
+  y7: ['N', "Then further out. A blanket from Titan. A dish from Uranus, so it can hear a storm coming. And ice from Neptune's moon, to keep it cold."],
+  y8: ['W', "Round the whole Solar System, and home in nine years. Right. Iron first."],
+  y9: ['N', "And your seven lamps stay lit. With them we can walk to the big antenna again. I'll watch the Sun for you, and I'll call if it stirs."],
   r16: ['N', 'The wind is dropping. Stay a minute. Our sunsets are blue.'],
   r17: ['W', 'So they are.'],
 
@@ -138,6 +147,7 @@ export const LINES = {
   c13: ['W', "There it is. The one that did it. From here you can see it never holds still."],
   c14: ['W', "It isn't angry, Emre. It's only very close.", "It isn't angry, Emray. It's only very close."],
 
+  y10: ['W', "That's the frame. Next on Noor's list, the coils. The only machine that can wind them is on Venus. Under Venus, by now."],
   v1: ['W', 'Venus. The bright one. People used to make wishes on it.'],
   v2: ['W', "They built a city in the clouds here, where the air is as warm as a spring day. It isn't in the clouds any more."],
   v3: ['W', 'The clouds are acid, and the wind goes round the world in four days. Otherwise, lovely.'],
@@ -155,6 +165,7 @@ export const LINES = {
   v14: ['W', 'He waved.'],
   v15: ['W', "That was the hull giving in. Once more, with less of that."],
 
+  y11: ['W', "Frame, coils. But a magnet this size gets hungry, and there's only one larder big enough. Out past Mars again, to Jupiter."],
   j1: ['W', "Day one thousand one hundred and four. I've read every book aboard. Both of them."],
   j2: ['W', "Jupiter. You could drop every other planet in there, and it wouldn't notice."],
   j3: ['E', "Lantern, it's Emre. This takes nearly an hour to reach you now. There are eleven thousand lights. I can't count them any more, so the school does it."],
@@ -184,6 +195,7 @@ export const LINES = {
   u13: ['E', 'Lantern... I played your message to the whole town. Nobody said anything for a long time. Then a little girl asked if they have names.'],
   u14: ['W', 'We left a small lamp burning, down by the door. It seemed polite.'],
 
+  y12: ['W', "Fuel's aboard, and we've made some friends. Now Saturn. Ice for the engine, and a blanket for the ring."],
   g1: ['W', "Day one thousand nine hundred and sixty. Saturn. I had a joke ready. I've put it away."],
   g2: ['E', 'Lantern. The bakery opened again. There was cake. Real cake. I put a slice on the table for you. Then I ate it for you.'],
   g3: ['W', 'The rings are nearly as wide as the road to the Moon, and thinner than a house. We go in from the side.'],
@@ -207,6 +219,7 @@ export const LINES = {
   h10: ['E', "Wick... my mother used to hum that. I didn't know it was a real song. Leave it on a while."],
   h11: ['W', "I'm sending all of it home. It will take four years. I started with the songs."],
 
+  y13: ['W', "Blanket, done. Now it needs ears. There's an old dish out at Uranus that could hear the Sun clear its throat."],
   i1: ['W', 'Day two thousand seven hundred. Uranus goes round the Sun lying on its side. I respect that.'],
   i2: ['W', 'And that patchwork is Miranda. It has the tallest cliff we know of. Twenty kilometres, straight down.'],
   i3: ['W', "The last relay is at the bottom. Nobody has heard from it in fifty-eight years. The ring needs its dish."],
@@ -220,6 +233,7 @@ export const LINES = {
   i10: ['W', "The relay kept listening, all alone. There's something in its memory. It isn't from Earth."],
   i11: ['W', 'Short, short, long. I know that one.'],
 
+  y14: ['W', "Dish, done. One thing left on the list, and it's the furthest one. Naturally."],
   n1: ['W', 'Neptune. The end of the road. The Sun is only a bright star from here.'],
   n2: ['E', 'Lantern. This takes four hours to reach you. I have grey hair now. They stopped counting the lights, there are too many. Noor says the Sun is restless. Come home soon.'],
   n3: ['W', 'Triton. It goes round the wrong way, and its ground blows up. We need what comes out. Nitrogen, to keep the magnets cold.', 'Tryton. It goes round the wrong way, and its ground blows up. We need what comes out. Nitrogen, to keep the magnets cold.'],
@@ -231,6 +245,7 @@ export const LINES = {
   n8: ['W', 'Listen. The dish has found where it comes from. The middle of the galaxy. Somebody has been asking for twenty-six thousand years.'],
   n9: ['W', 'But home first. We have a star to stop.'],
 
+  y15: ['W', "Everything on the list. Every piece of it. Turn her round. We're going home."],
   q1: ['W', 'Day three thousand four hundred and sixty. A million and a half kilometres from home, straight toward the Sun. This is where the ring goes.'],
   q2: ['E', "Wick? Can you hear me? I can hear you! It's only five seconds. Nine years, and it's only five seconds."],
   q3: ['W', 'Hello, Emre. You sound older.', 'Hello, Emray. You sound older.'],
