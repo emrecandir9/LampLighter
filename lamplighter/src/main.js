@@ -73,7 +73,8 @@ let scale = 1, slow = 0, wait = 6, tried = -99, W = 0, H = 0; G.resize = () => {
 G.fade = 1; let lastF = -1; const sh = new V3();
 G.tick = (dt) => { dt = Math.max(dt, 1e-4); G.t += dt; const play = G.mode === 'play' || G.mode === 'title' || G.mode === 'end'; if (G.mode === 'chart') G.chart.update(dt); else if (play) { G.flow.tick(dt); G.bg.tick(dt); if (!G.riding) G.ch?.update(dt); if (G.mode === 'play' && !G.warm && !G.riding) G.oldTick(); G.shotF?.(dt); if (G.gl) glide(dt); }
   if (G.mode === 'play' && G.ch && !G.waiting && !G.manual && !G.warm && G.ready) { const n = G.reached(G.key, G.cp); if (n > G.cp) { G.cp = n; const s = load(); if (s.at === G.key && !(s.cp >= n)) { s.cp = n; put(s); } } }
-  if (G.flash > 0 && G.ch.s?.lampG) { G.flash = Math.max(0, G.flash - dt * 1.4); const s = G.ch.s; s.lampG.scale.setScalar(3.2 * (1 + 1.4 * G.flash)); s.lampG.material.opacity = 1; }
+  // the ship's lamp is Wick's face: its light swells and sinks with every word
+  if (G.ch.s?.lampG) { const s = G.ch.s, l = busy && LINES[G.now]?.[0] === 'W' ? G.audio.loud() : 0; G.wick = damp(G.wick || 0, l < 0 ? .4 + .3 * Math.sin(G.t * 7) * Math.sin(G.t * 2.3) : l, 14, dt); if (G.flash > 0) { G.flash = Math.max(0, G.flash - dt * 1.4); s.lampG.material.opacity = 1; } s.lampG.scale.setScalar((s.lampK ?? 3.2) * (1 + 1.4 * (G.flash || 0) + .55 * G.wick)); }
   if (G.input.touch && G.mode === 'play' && G.ch) G.input.fit(G.key, G.ch);
   if (hk > 0) { hk = Math.max(0, hk - dt / hd); hold.style.opacity = ease(hk); if (!hk) hold.hidden = true; }
   if (G.shake > .001 && play) { const s = G.shake * (G.calm ? .15 : 1); sh.set(Math.sin(G.t * 47) + Math.sin(G.t * 71.3), Math.sin(G.t * 53.7) + Math.sin(G.t * 81), 0).multiplyScalar(s * .5); cam.position.add(sh.applyQuaternion(cam.quaternion)); G.shake = damp(G.shake, 0, 3.2, dt); } cam.updateProjectionMatrix(); cam.updateMatrixWorld(); G.after?.(dt);
