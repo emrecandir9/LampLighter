@@ -273,7 +273,7 @@ export const LINES = {
   qa3: ['W', "The machine from Venus winds the coils. Put a current through them, and the whole ring is one magnet."],
   qa4: ['W', "Titan's blanket keeps the heat out. Triton's nitrogen keeps the cold in."],
   qa5: ['W', "Jupiter's fuel to run it. The dish from Miranda to listen for storms. And Noor's heart, to hold it all steady."],
-  qa6: ['W', "Here's the trick. Sunlight goes straight through. A storm is made of charged dust, and a magnet can push that aside. So it flows around us, and around the Earth."],
+  qa6: ['W', "Here's the trick. Sunlight goes straight through. A storm is made of charged particles, and a magnet can push those aside. So it flows around us, and around the Earth."],
   q5: ['W', 'Three pieces, and they have to meet like a handshake. Line them up. Slowly.'],
   q6: ['W', 'One.'],
   q6b: ['W', 'Two. Oh, this is going to work.'],

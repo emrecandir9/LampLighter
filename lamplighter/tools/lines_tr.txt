@@ -141,7 +141,7 @@ c12|Ve üç. Küçük duruyor, biliyorum. Çevresindeki alan bir dünyadan geni�
 c12b|Üç parça, hâlâ sıcaklar. Yavaşça içeri al.
 c13|İşte orada. Bunu yapan o. Buradan bakınca hiç yerinde durmadığını görüyorsun.
 c14|Kızgın değil, Emre. Sadece çok yakın.
-y10|İskelet tamam. Noor'un listesinde sıra bobinlerde. Onları sarabilecek tek makine Venüs'te. Artık Venüs'ün dibinde.|İskelet tamam. Nur'un listesinde sıra bobinlerde. Onları sarabilecek tek makine Venüs'te. Artık Venüs'ün dibinde.
+y10|İskelet tamam. Noor'un listesinde sıra bobinlerde. Onları sarabilecek tek makine Venüs'te. Şimdiye çoktan dibe batmıştır.|İskelet tamam. Nur'un listesinde sıra bobinlerde. Onları sarabilecek tek makine Venüs'te. Şimdiye çoktan dibe batmıştır.
 v1|Venüs. Şu parlak olan. İnsanlar ona bakıp dilek tutarmış.
 v2|Burada, bulutların içine bir şehir kurmuşlardı. Hava orada bir bahar günü kadar ılık. Şehir artık bulutlarda değil.
 v3|Bulutlar asit, rüzgâr da dünyayı dört günde dolaşıyor. Onun dışında çok hoş bir yer.
@@ -245,7 +245,7 @@ n9|Ama önce eve. Durduracak bir yıldızımız var.
 y15|Listedeki her şey. Her bir parçası. Çevir gemiyi. Eve dönüyoruz.
 q1|Üç bin dört yüz altmışıncı gün. Evden bir buçuk milyon kilometre ötede, Güneş'e doğru. Halkanın yeri burası.
 q2|Wick? Beni duyuyor musun? Ben seni duyuyorum! Sadece beş saniye. Dokuz yıl, ve şimdi sadece beş saniye.
-q3|Merhaba, Emre. Sesin büyümüş.
+q3|Merhaba, Emre. Sesin olgunlaşmış.
 q4|Seninki hiç değişmemiş.
 qa1|Aç ambarı. Dokuz yıldır taşıdığımız her şey bugün tek bir şeye dönüşüyor.
 qa2|Merkür'ün demiri iskelet oluyor. Katlayıp taşıdık. Burada açılacak yeri var.|Merkürün demiri, iskelet oluyor. Katlayıp taşıdık. Burada açılacak yeri var.
