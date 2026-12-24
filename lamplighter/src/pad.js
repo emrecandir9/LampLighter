@@ -1,5 +1,5 @@
 // The launch site on the plateau above Derinkuyu: a carved rock village with its round stone door, the service tower, fuel, tools, and the people who came up to say goodbye.
-import * as THREE from 'three'; import { materials, Parts, G as Geo, seed, rnd } from './kit.js'; import { clamp, lerp, ease } from './flow.js';
+import * as THREE from 'three'; import { materials, Parts, G as Geo, seed, rnd } from './kit.js'; import { clamp, lerp, ease } from './flow.js'; import { Human, VILLAGE } from './body.js';
 const v = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, HILL = [-40, -42], DOOR_R = 2.1;
 const cloth = (color) => new THREE.MeshStandardMaterial({ color, roughness: 1, side: THREE.DoubleSide }), glowing = (r, g, b) => new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.DoubleSide });
 const hang = (a, b, sag, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return a.clone().lerp(b, t).add(v(0, -sag * 4 * t * (1 - t), 0)); });
@@ -13,15 +13,6 @@ function hill(stone) { // one soft tuff ridge, cut by rain, higher at the back
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = Math.atan2(z, x), low = clamp(1 - y), rill = Math.abs(Math.sin(a * 11 + Math.sin(y * 6 + a * 3) * .8)) ** .5, lump = .88 + .09 * Math.sin(a * 3 + 1.7) + .07 * Math.sin(a * 5 + y * 4), n = lump + .07 * low * rill, top = 1 + .20 * Math.sin(x * 4.1 + 1) * Math.cos(z * 3.3) + .12 * Math.sin(x * 9 + z * 5);
     P.setXYZ(i, x * n * 27, Math.sign(y) * Math.abs(y) ** .62 * top * 17, z * n * 21); const band = Math.sin(y * 34 + Math.sin(a * 2) * 1.5) * .5 + Math.sin(y * 80) * .25, c = .82 + .10 * band + .20 * (rill - .6); C[i * 3] = c; C[i * 3 + 1] = c * .94; C[i * 3 + 2] = c * .84; }
   g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.computeVertexNormals(); const m = new THREE.Mesh(g, stone); m.castShadow = m.receiveShadow = true; return m;
-}
-// someone in a winter coat: boots, trousers, a coat to the knee, a scarf, a cap or a hood, arms that bend. A child is not a small grown-up: bigger head, shorter legs
-export function person(p, h, lamp, k = Math.round(h * 100)) {
-  const kid = h < .85, H = 1.6 * h, leg = (kid ? .42 : .48) * H, sh = (kid ? .80 : .82) * H, w = (kid ? .115 : .135) * H, hr = (kid ? .082 : .064) * H, st = (k % 3 - 1) * .03, fat = 1 + (k % 4) * .05;
-  for (const s of [-1, 1]) { const z = s * st; p.bar('dark', [s * w * .52, .05, z], [s * w * .58, leg + .06, 0], .062 * h).add('dark', Geo.box(.10 * h, .09, .24 * h), [s * w * .52, .045, z + .05 * h]); }
-  p.add('coat', Geo.lathe([[w * 1.12, leg * .72], [w * 1.02, leg], [w * .86, leg + (sh - leg) * .30], [w * .98, leg + (sh - leg) * .68], [w * 1.02, sh - .08 * h], [w * .72, sh], [w * .32, sh + .035 * h]], 20), [0, 0, 0], [0, 0, 0], [fat, 1, .72 * fat]).add('dark', Geo.tor(w * .87, .012, 6, 28), [0, leg + (sh - leg) * .30, 0], [PI / 2, 0, 0], [fat, .74 * fat, 1]);
-  p.add(k % 2 ? 'orange' : 'tarp', Geo.tor(.062 * h, .034 * h, 8, 18), [0, sh + .045 * h, .008], [PI / 2 + .12, 0, 0]);
-  const y = sh + .075 * h + hr; p.add('skin', Geo.sph(hr, 16, 12), [0, y, .012], [0, 0, 0], [.86, 1.1, .96]).add('skin', Geo.sph(hr * .2, 8, 6), [0, y - hr * .1, hr * .98]); if (k % 5 < 2) p.add('coat', Geo.sph(hr * 1.24, 14, 10), [0, y + .008, -hr * .20], [0, 0, 0], [.95, 1.08, 1]); else p.add('dark', Geo.sph(hr * 1.07, 14, 8), [0, y + hr * .30, -hr * .10], [0, 0, 0], [.92, .95, 1.02]);
-  for (const s of [-1, 1]) { const up = lamp && s > 0, a = [s * w * .92, sh - .055 * h, 0], e = up ? [s * w * 1.5, sh - .30 * h, .10 * h] : [s * w * 1.28, sh - .32 * h, -.03 * h], q = up ? [s * w * 1.45, sh - .20 * h, .33 * h] : [s * w * (k % 2 ? 1.12 : .75), sh - (k % 2 ? .57 : .40) * h, k % 2 ? .09 * h : .16 * h]; p.bar('coat', a, e, .052 * h).add('coat', Geo.sph(.054 * h, 8, 6), e).bar('coat', e, q, .045 * h).add('skin', Geo.sph(.042 * h, 8, 6), q); if (up) p.bar('dark', q, [q[0], q[1] - .12, q[2]], .010).add('dark', Geo.cyl(.058, .058, .02, 10), [q[0], q[1] - .12, q[2]]).add('lamp', Geo.cyl(.045, .05, .12, 10), [q[0], q[1] - .19, q[2]]).add('dark', Geo.cyl(.06, .06, .02, 10), [q[0], q[1] - .26, q[2]]); }
 }
 export class Yard {
   constructor(ground, gy, old = null) { // old: the same hill on the night of the storm, before anyone built a launch site: {lamp, glow} are its materials
@@ -63,11 +54,12 @@ export class Yard {
     const dry = scatter(blade, cloth('#ffffff'), 5200, (q) => { const s = rnd(.7, 1.9); q.scale.set(s, s * rnd(.7, 1.3), s); q.rotation.x = rnd(-.15, .15); }), col = new THREE.Color(); for (let i = 0; i < 5200; i++) dry.setColorAt(i, col.set('#8f7440').lerp(new THREE.Color('#5d5230'), rnd()));
     const peb = new THREE.IcosahedronGeometry(1, 1), PP = peb.attributes.position; for (let i = 0; i < PP.count; i++) { const n = 1 + .18 * Math.sin(PP.getX(i) * 4 + PP.getY(i) * 3) + .1 * Math.sin(PP.getZ(i) * 7); PP.setXYZ(i, PP.getX(i) * n, PP.getY(i) * n * .62, PP.getZ(i) * n); } peb.computeVertexNormals(); scatter(peb, new THREE.MeshStandardMaterial({ color: '#8d755c', roughness: 1 }), 900, (q) => { const s = rnd() ** 3 * .75 + .06; q.scale.set(s, s, s * rnd(.7, 1.3)); });
     // seven people with lamps, who walk home and roll the door shut before the engine lights
-    this.folk = [[.0, -1.5, 1.16, 1], [.02, -.3, 1.2, 0], [.03, 1.4, 1.1, 1], [.10, -.9, 1.05, 0], [.105, -.1, .72, 0], [.16, 1.3, 1.17, 1], [.20, -1.2, 1.12, 0]].map(([t, s, k, lamp], i) => { const q = new Parts(); person(q, k, lamp); const g = q.build(over); g.t = t; g.s = s; g.i = i; g.yaw = null; o.add(g); return g; });
+    this.folk = VILLAGE.map(([n, look, k, lamp], i) => { const f = new Human(n, look, i); f.scale.setScalar(k); if (lamp) f.give(.2); [f.t, f.s] = [[.0, -1.5], [.02, -.3], [.03, 1.4], [.10, -.9], [.105, -.1], [.16, 1.3], [.20, -1.2]][i]; o.add(f); return f; }); this.look = v(0, 6, 0); this.H = H;
   }
   // walk: 0 while they watch, 1 when the last one is inside
   tick(t, walk, free) {
-    for (const f of this.folk) { const k = clamp(walk * 1.35 - f.i % 4 * .07 - f.t * .2), e = lerp(f.t, 1.03, k), q = this.path(e, f.s * (1 - k * .7)); const mv = k > 0 && k < 1; f.visible = k < 1; f.position.copy(q); f.position.y += mv ? .045 * Math.abs(Math.sin(t * 5 + f.i)) : 0; const n = this.path(e + .02, f.s * (1 - k * .7)), home = Math.atan2(n.x - q.x, n.z - q.z), ship = Math.atan2(-q.x, -q.z); f.rotation.y = ship + Math.atan2(Math.sin(home - ship), Math.cos(home - ship)) * ease(clamp(k * 14)); f.rotation.z = mv ? .03 * Math.sin(t * 5 + f.i) : .012 * Math.sin(t * .8 + f.i * 2); }
+    const dt = clamp(t - (this.last ?? t), 0, .05); this.last = t;
+    for (const f of this.folk) { let k = clamp(walk * 1.35 - f.i % 4 * .07 - f.t * .2), w = k; k = k < .06 ? k * k / .12 : k - .03; const go = this.march != null, e = go ? f.t + this.march : lerp(f.t, 1.03, k / .97), s = f.s * (1 - (go ? clamp(e) : k) * .7), q = this.path(e, s), n = this.path(e + .02, s), home = Math.atan2(n.x - q.x, n.z - q.z), ship = Math.atan2(-q.x, -q.z); f.visible = go ? e < 1.03 : w < 1; f.eye = go || k > 0 ? null : this.look; if (f.visible) f.step(t, dt, q, go ? home : ship + Math.atan2(Math.sin(home - ship), Math.cos(home - ship)) * ease(clamp(k * 14)), this.H); }
     const s = ease(clamp((walk - 1) / .28)), x = 4.9 * (1 - s); this.wheel.position.copy(this.wheelAt).addScaledVector(this.sd, x); this.wheel.rotation.z = -x / DOOR_R; this.light.intensity = 90 * (1 - .8 * s); if (this.arm) this.arm.rotation.y = this.ty + 1.35 * ease(free);
   }
 }
