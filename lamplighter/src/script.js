@@ -315,7 +315,7 @@ export const LINES = {
   z28: ['W', "The storm left a little current in these wires. I only need to borrow it."],
   z29: ['W', "She's eight. One day she'll tap this on a kitchen table, and a boy will hear it."],
   z30: ['W', "All this way to find out who was calling us. It was me."],
-  z31: ['W', "The lamp's still lit. Let's see how far it goes."],
+  z31: ['W', "The lamp's still lit. It shines on every day at once. The sea under the ice, the old dish on Miranda. They learned it from me. Let's see how far it goes."],
   z14: ['X', 'Lantern, this is Earth. Nobody here remembers the old words very well. But there is a lamp in Cappadocia that has never been allowed to go out. We call it Emre.', 'Lantern, this is Earth. Nobody here remembers the old words very well. But there is a lamp in Cappadocia that has never been allowed to go out. We call it Emray.'],
   z15: ['W', 'Leave it on.'],
 };
