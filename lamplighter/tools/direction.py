@@ -119,7 +119,7 @@ FEEL = {
  'n6': "Alert.", 'n7': "Quiet triumph.", 'n8': "Hushed awe.", 'n9': "Gentle, then resolute.",
  'q1': "Steady, serious.", 'q3': "Very tender under the dryness.", 'q5': "Careful, focused.", 'q6': "Quiet satisfaction.",
  'q6b': "Surprised hope.", 'q7': "Amazed laugh in the voice.", 'q8': "Grave, urgent, controlled fear, sorry.", 'q8c': "Refusing to accept it, dry.",
- 'q9': "Counting off, then quietly brave.", 'q10': "Low, tense.", 'q12': "Strained, urgent.", 'q13': "Disbelief turning into joy.",
+ 'qa1': "Proud, quietly excited, a big day.", 'qa2': "Warm, explaining, pleased.", 'qa3': "Fascinated, explaining clearly.", 'qa4': "Light, neat, satisfied.", 'qa5': "Counting the last things, tender on the last one.", 'qa6': "Explaining clearly and simply, a little proud.", 'z0b': "Soft, hushed, curious.", 'z0d': "Gentle, honest, already decided.", 'q9': "Counting off, then quietly brave.", 'q10': "Low, tense.", 'q12': "Strained, urgent.", 'q13': "Disbelief turning into joy.",
  'q15': "Very soft, warm, a smile.", 'z1': "Shy, thoughtful, inviting.", 'z3': "Tender, steady.", 'z5': "Focused, amazed.",
  'z6': "Quiet grief, then a small brave joke.", 'z7': "Awed, slow.", 'z8': "Focused instruction.", 'z8c': "Deadpan, shaken.",
  'z9': "Whispered surprise.", 'z10': "Overwhelmed, slow realisation.", 'z11': "Low and hushed from the first word, slow, working something out, moved. Never bright.", 'z12': "Simple, certain, full of feeling.",

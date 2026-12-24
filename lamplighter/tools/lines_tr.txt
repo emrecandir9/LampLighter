@@ -255,6 +255,10 @@ q14|Üstüme bir şey düşüyor. Bu... Wick, yağmur yağıyor. Yağmur yağıy
 q15|Seveceğini söylemiştin.
 q16|Dokuz yıl boyunca bunu prova ettim. Hepsini unuttum. Yağmurda kalma, gel içeri.
 q17|İkimizi de çağırıyor.
+z0|Bütün şehirler yine ışıl ışıl. Halka artık kendi kendine çalışıyor. Gökyüzüne bakıp duruyorum, her seferinde de yerinde.
+z0b|O zaman şunu dinle. Kısa, kısa, uzun. Hâlâ geliyor, galaksinin tam ortasından.
+z0c|Telsizle cevap versek olmaz mı?
+z0d|Yolda sönüp gider. Birinin gitmesi gerek. Ben yaşlanmıyorum, bir de gemim var.
 z1|Evet. Çok uzun zaman önce, her şeyin ortasından biri bir soru sormuş. Cevap vermek isterim. Sen de istersen.
 z1b|Kal demeyi prova ettim. Demeyeceğim. Birinin onlara cevap vermesi lazım.
 z2|Geminin saati birkaç yıl diyecek. Burada yirmi altı bin yıl geçecek. Yani bu bir veda. Kapı açık, koca bir yaz geçirdik. Işık için teşekkür ederim.

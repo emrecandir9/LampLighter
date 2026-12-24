@@ -48,6 +48,7 @@ EMRE = {
  'q11': ('awe', 'amazed, voice climbing, shouting with joy on the last sentence'),
  'q14': ('awe', 'confused at first, then stunned, whispering, laughing through tears, trembling'),
  'q16': ('soft', 'shy, laughing at himself, overflowing with warmth, the last sentence tender'),
+ 'z0': ('soft', 'relaxed, warm, happy and a little amazed, a summer evening at home'), 'z0c': ('soft', 'hopeful, quiet, already guessing the answer'),
  'z1b': ('soft', 'brave, quiet, holding himself together, voice almost gives way'),
  'z2': ('soft', 'slow and very tender, a farewell without self pity, a long breath before the last sentence, which is almost a whisper'),
  'z4': ('awe', 'one word, a promise, whispered, warm'),

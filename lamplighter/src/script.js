@@ -277,6 +277,10 @@ export const LINES = {
   q16: ['E', "Nine years I practised this. I've forgotten all of it. Come in out of the rain."],
   q17: ['W', 'That means both of us.'],
 
+  z0: ['E', "Every city is lit again. The ring runs by itself now. I keep checking the sky, and it keeps being fine."],
+  z0b: ['W', "Then listen to this. Short, short, long. It's still coming, from the middle of the galaxy."],
+  z0c: ['E', "Can't we just answer by radio?"],
+  z0d: ['W', "It would fade to nothing on the way. Somebody has to go. I don't get old, and I have a ship."],
   z1: ['W', "So. Somebody asked a question, a long time ago, from the middle of everything. I'd like to answer it. If you would."],
   z1b: ['E', "I practised asking you to stay. I'm not going to. Somebody should answer them."],
   z2: ['E', "The ship's clock will say a few years. Down here it will be twenty-six thousand. So this is goodbye. We had one whole summer, with the door open. Thank you for the light."],
