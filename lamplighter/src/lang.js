@@ -6,6 +6,8 @@ export function tr(s) {
   if (lang === 'en' || !s) return s; if (TR[s]) return TR[s]; const N = [], k = s.replace(/\d+(?:[.,]\d+)*/g, (n) => (N.push(num(n)), '#')), v = TR[k];
   if (!v && /\p{L}{3}/u.test(k)) missed.add(k); let i = 0; return (v || k).replace(/\$(\d)|#/g, (_, j) => N[j ? j - 1 : i++]);
 }
+// who a voice belongs to, next to the name for the first few lines
+export const role = (w) => ({ E: tr('on the radio in Derinkuyu'), W: tr("the ship's computer") })[w];
 export const words = (id) => lang === 'tr' && LT[id] || LINES[id][1], who = (w) => lang === 'tr' ? WHO_TR[w] : WHO[w], voice = (id) => `voice/${lang === 'tr' ? 'tr/' : ''}${id}.mp3`;
 // the words that are in the page from the start keep their English next to them
 const page = [], attr = []; export function setLang(l) {

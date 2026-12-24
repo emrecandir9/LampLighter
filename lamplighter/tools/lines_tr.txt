@@ -12,11 +12,14 @@ p10|Bu, Fener. Elimizdeki tek gemi. Ve bu gece senin.
 l1|Fener, burası Derinkuyu. Ben Emre, telsizdeyim. Beni duyuyor musun?
 l2|Seni duyuyoruz. Ben Wick. Gemiyi ben yönetirim. Tehlikeyi sen göğüslersin.
 l3|Wick'e aldırma. Motoru açık tut, sakin sakin, rampadan yüksel.
+l3b|Yine yerdeyiz. Motoru açık tut. Bu sefer bırakma.
 l4|Motor çalıştı. Henüz bir yerimiz düşmedi.
 l5|İşte oradasın! Işıkların içinde kal. Yukarıda hava berbat.
 l6|Halkaların içinden geç. Sakin havayı gösteriyorlar.
 l7|Güzel. Şimdi bunu birkaç kere daha yap.
 l7b|Kaçtı. Sıradaki daha affedici. Ben değilim.
+l7d|Son halkaydı. Yağ gibi geçtik. Başın dönmesin sakın.
+l7e|Son halkaydı. Birkaçını kaçırdık, fırtınanın hepsini bulduk.
 l8|Buluta giriyoruz. Manzarayı anlatırdım ama manzara yok.
 l9|Ne gördüğünü anlat bana. Lütfen. Ben hiç yukarısını görmedim.
 l10|Yıldızlar. Bir de yeşil bir ışık, gökyüzünü boydan boya kaplıyor. Kıpırdıyor. Ben... buna bir şaka bulamadım.
@@ -27,16 +30,16 @@ o1|Önünde bir istasyon olmalı. Halcyon. Eskiden tohum deposuydu.|Önünde bir
 o2|On bir bin tür, donmuş hâlde. Onları almaya kimse geri gelmedi.
 o3|Yönü sen ver, freni ben yaparım. Her şeyi bırakırsan dururuz.
 o4|Kapsül şu, ışığı yanıp sönen. Yaklaş ve yakala.
-o5|Aldık. Cam bölmeye yüklüyorum. Fasulyelere dikkat.
+o5|Aldık. Kapsül dışarıda kalıyor, tohumları cam bölmeye çekiyorum. Fasulyelere dikkat.
 o6|Aldınız mı? Hepsini mi? Tamam. Tamam. Çok güzel.
 o7|Şimdi burnunu Ay'a çevir.
 t1|Üç yüz seksen bin kilometre. Motoru açık tut ve başka hiçbir şeye dokunma.
 t2|Büyükannem, nereye bakacağını bilirsen Ay'da ışıkları görürsün derdi. Bir zamanlar orada insanlar yaşarmış.
-t3|Shackleton İstasyonu. Güney kutbu, dokuz kişilik ekip. Sizinle aynı gece sustu.|Şekılton İstasyonu. Güney kutbu, dokuz kişilik ekip. Sizinle aynı gece sustu.
+t3|Shackleton İstasyonu. Güney kutbu, dokuz kişilik ekip. O geceden beri kimse sesini duymamış.|Şekılton İstasyonu. Güney kutbu, dokuz kişilik ekip. O geceden beri kimse sesini duymamış.
 t4|Eğer anteni hâlâ çalışıyorsa, Dünya'daki bütün sığınaklara aynı anda ulaşabiliriz. Tek bir sinyal. Uyanın.
 t5|Eğer. En sevdiğim kelime.
-ta|Yalnızca fotoğraflarda gördüğün bir şeyi özleyemezsin sanıyorum. Belki yağmuru. Yağmuru severdim herhâlde.
-tb|Bu iş olmazsa, dokuz bin yıl boyunca çok güzel bir manzaram olacak. O yüzden olsun.
+ta|İnsan yalnızca fotoğraflarda gördüğü bir şeyi özler mi, bilmiyorum. Yağmuru belki. Yağmuru severdim herhâlde.
+tb|Başaramazsak dokuz bin yıl burada döner dururuz. Manzara güzel. Ama başaralım.
 a1|Gemiyi çeviriyorum. Burada bizi yavaşlatacak hava yok, o yüzden motor önde ineceğiz.
 a2|Birazdan Ay'ın arkasına geçiyorsunuz. Bir süre telsiz kesilecek. Ne olursa olsun, biz burada olac...
 a3|Telsiz yok. Dünya yok. Karanlıkta yalnız ikimiz. Bir şarkı mırıldanabilirim.
@@ -50,6 +53,7 @@ d5|Elli metre. Toz kaldırıyoruz.
 d6|Temas. Motor kapalı. Bu... bayağı iyiydi.
 d6b|Temas. Motor kapalı. Biraz sert oldu diyelim.
 d6c|Buna iniş denmez, çakılma denir. Geri saralım.
+d6e|Güzel iniş, ama yanlış yere. Halkanın içine, lütfen. Geri saralım.
 d7|Elli bir yıldır oraya kimse inmedi. Biraz dur, tadını çıkar. Ben olsam öyle yapardım.
 s1|Sen kabinden sür, orası sıcak. Ben araca geçtim. Artık tekerleklerim var. Haklarında söyleyeceklerim de var.
 s2|İstasyon, ilerideki şu karanlık şekil. Hadi kapıyı çalalım.
@@ -58,12 +62,12 @@ s4|Eski ekipler ayna kullanırmış. Sırtın tepesinde, kocaman aynalar. Güne�
 s5|O zaman bize o aynalar lazım. Elli bir yıldır kendi hâllerine kalmışlar. İşareti takip et.
 s6|Motorları hâlâ dönüyor. Kolu tut ve ışığı şu ikinci aynaya düşür.
 s7|Şuna bak. Elli bir yıl geçmiş, tek ihtiyacı onu çevirecek biriymiş.
-s8|Bu ayna Kuyu'ya bakıyor. İçinde iki milyar yıldır Güneş görmemiş buz var.
+s8|Bu ayna Kuyu'ya bakıyor, şu kapkara kratere. İçinde iki milyar yıldır Güneş görmemiş buz var.
 s9|Buharlaşıyor. Buz, erimeden buhara dönüyor.
 s10|Su mu? Orada su mu var diyorsun?
 s11|Biri pompayı çalıştırırsa olacak. Karanlıkta eksi iki yüz on derece. Lambayı açık tut.
 s12|Pompa çalışıyor. Dakikada iki litre, bir de görmezden gelmeyi seçtiğim bir uyarı ışığı.
-s13|Bir ayna kaldı. Onu da istasyona çevir.
+s13|Tohumların suyu tamam. Bir ayna kaldı. Onu da istasyona çevir.
 s14|İstasyona elektrik geldi. Işıklar yanıyor. Ah, ne kadar hoş. Emre'ye hoş dediğimi söyleme.
 s15|Hava kilidi ısındı. Tohumları içeri koy.
 s16|Biri burada bir lamba bırakmış. Karanlıkta elli yıl, meğer sadece bekliyormuş. Bulduklarımızı yakalım.
@@ -80,7 +84,7 @@ f4|On bir. Kırk. Saymayı bıraktım.
 k4|Bir şey daha, kayıtlara geçsin. Dün gece bugüne kadar kurduğumuz bütün istasyonları aradım. Mars cevap verdi.
 f5|Wick... Mars mı dedi o?
 y1|Dedi. Pekâlâ. Tohumlar ekildi, araç gemide, motor sıcak.
-y2|Biri hâlâ telsiz başında bekliyor olabilir. Git, Kandilci. Wick, ona iyi bak. Bir kere de benim için dönüp arkana bak.
+y2|Kalkanın planı Mars'ta çizilmiş. Belki biri hâlâ telsizin başında bekliyordur. Git, Kandilci. Wick, ona iyi bak. Bir kere de benim için dönüp arkana bak.
 y3|Arkama bakıyorum. Koca Ay'da tek bir yeşil pencere. Bunu biz yaptık.
 y4|Alevinizi çatıdan görüyoruz. Herkes burada, yukarıda. El sallıyorlar, Wick. Göremiyorsun, biliyorum.
 y5|Sıradaki durak Mars. Altı ay. Yanıma arkadaşlık etsin diye biraz fasulye ayırdım. Benim için de el salla.
@@ -97,9 +101,9 @@ e6|Hava paraşütle inmek için çok seyrek. Ben söyleyince bırakacağız, sen
 e7|Bekle. Aşağıda bir ışık var. Biri ışığı açık bırakmış.
 e8|Temas. Mars'tayız. Sakin kaldığım kayıtlara geçsin.
 e8c|Fazla sıcak. Kalkanı kaybediyoruz. Geri saralım.
-r1|Burası Candor. Gerçekmişsiniz. Beni dinleyin. Sesime doğru gelmeyin, toz sesi yanıltır. Kabloyu bulun.|Burası Kandor. Gerçekmişsiniz. Beni dinleyin. Sesime doğru gelmeyin, toz sesi yanıltır. Kabloyu bulun.
+r1|Burası Candor. Gerçekmişsiniz. Beni dinleyin. Sinyalime doğru gelmeyin, toz onu saptırıyor. Kabloyu bulun.|Burası Kandor. Gerçekmişsiniz. Beni dinleyin. Sinyalime doğru gelmeyin, toz onu saptırıyor. Kabloyu bulun.
 r2|Toz fırtınası. Otuz metre kadar görebiliyorum. Ama biri yere turuncu bir kablo bırakmış.
-r3|Aramızda yedi lamba var. İlk gece söndüler. Onlar olmadan karşıya geçemiyoruz.
+r3|Aramızda yedi lamba var. İlk gece söndüler. Onlar olmadan yolu bulup size gelemeyiz.
 r4|Bir sıra sönük lamba. Tam bizlik iş.
 r5|Bir. Ah, nasıl yanacağını hâlâ hatırlıyor.
 r6|Görüyorum. Tozun içinden, dışarıda bir ışık görüyorum. Çocuklar, gelin bakın.
@@ -107,14 +111,14 @@ r7|Kabloyu kaybettik. Son lambaya doğru geri dön.
 r8|Olduğunuz yerde kalın. Kapıyı açıyorum.
 r9|Altmış bir kişiyiz. Ay'dan gelen o çağrıyı annem almıştı. Tek bir kelime söyledi. Evet.
 r10|Neye evet?
-r11|Soru şuydu. Orada kimse var mı?
+r11|Soru şuydu. Orada kimse var mı? Sonra bizim anten de sustu, bir daha soran olmadı.
 r12|Ben Güneş'i gözlerim. İşim bu. Bizimle işi bitmedi. İkinci bir fırtına büyüyor, ilkinden de büyük.
 r13|Ne kadar var?
 r13b|Dokuz yıl. O eski plan var ya, kalkan. Onu burada biz çizdik. Güneş'le Dünya'nın arasında duracak bir halka. Ama kuracak bir gemimiz hiç olmadı.
 r14|Artık var.
 r15|Öyleyse bunu alın. Halkanın kalbi bu. Gerisini yol boyunca toplamanız gerekecek.
 y6|Halka bu. Merkür'den demir bir iskelet ister. Venüs'teki makinenin sardığı bobinler. Bir de yakıt, Jüpiter'in içinden.
-y7|Sonra daha uzaklar. Titan'dan bir örtü. Uranüs'ten bir çanak, fırtınanın geldiğini duysun diye. Ve Neptün'ün uydusundan buz, onu soğuk tutsun diye.
+y7|Sonra daha uzaklar. Titan'dan bir örtü. Uranüs'ten bir çanak, fırtınanın geldiğini duysun diye. Ve Neptün'ün uydusundan azot, onu soğuk tutsun diye.
 y8|Bütün Güneş Sistemi'ni dolaş, dokuz yılda eve dön. Peki. Önce demir.
 y9|Yedi lambanız da yanık kalacak. Onlarla büyük antene yeniden yürüyebiliriz. Sizin için Güneş'i gözlerim, kıpırdarsa haber veririm.
 r16|Rüzgâr diniyor. Biraz kalın. Bizim gün batımlarımız mavidir.
@@ -132,7 +136,7 @@ c9|Şu aynanın büyüklüğüne bak. Elli bir yıllık güneş ışığı, ve t
 c9b|Üstelik yanlış yere bakıyor. Onu Güneş'e çevir. Gerisini o halleder.
 c10|Halkaya üç parça gerek. Potayı eğ ve dökümü sabit tut. Az dökersen donar. Çok dökersen taşar.
 c11|Bir. Nasıl parlıyor, baksana.
-c12|Ve üç. İçinden gemi geçecek kadar geniş bir halka. Tek yapacağı, bir yıldızı durdurmak.
+c12|Ve üç. Küçük duruyor, biliyorum. Çevresindeki alan bir dünyadan geniş olacak. Tek yapacağı, bir yıldızı durdurmak.
 c12b|Üç parça, hâlâ sıcaklar. Yavaşça içeri al.
 c13|İşte orada. Bunu yapan o. Buradan bakınca hiç yerinde durmadığını görüyorsun.
 c14|Kızgın değil, Emre. Sadece çok yakın.
@@ -143,9 +147,9 @@ v3|Bulutlar asit, rüzgâr da dünyayı dört günde dolaşıyor. Onun dışınd
 v4|Burada uçmuyoruz. Süzülüyoruz. Balonu ısıtırsan yükseliriz. Gaz bırakırsan alçalırız.
 v5|Hava aşağı çöküyor, biz de içindeyiz. Geçene kadar balonu ısıt.
 v6|Bulutların altındayız. Ah. Bir lambanın içi gibi.
-v7|Dünya'nın doksan katı basınç, kurşunu eritecek kadar da sıcak. Zırh bize birkaç dakika kazandırır. Ben içimden sayarım.
-v8|İşte. Şu Afrodit. Sarma makinesi tam ortasında.
-v8b|Bunun için geldik. Sarma makinesi. Noor'un halkasının bobinlerini o yapacak. Onu yanımızda götürüyoruz.|Bunun için geldik. Sarma makinesi. Nur'un halkasının bobinlerini o yapacak. Onu yanımızda götürüyoruz.
+v7|Dünya'nın doksan katı basınç, kurşunu eritecek kadar da sıcak. Gövde buna birkaç dakika dayanır. Ben içimden sayarım.
+v8|İşte, Afrodit. Işıkları hâlâ yanıyor, dışarıdaki sıcaktan besleniyor. Sarma makinesi tam ortasında.
+v8b|Bunun için geldik. Sarma makinesi. Noor'un halkasının bobinlerini o yapacak. Hadi inip alalım.|Bunun için geldik. Sarma makinesi. Nur'un halkasının bobinlerini o yapacak. Hadi inip alalım.
 v9|Daha aşağı. Kanca ancak tam üstündeyken tutar.
 v9b|Çok hızlı! Isıt, ısıt!
 v10|Yakaladık! Şimdi ısıt, yukarı, hep yukarı.
@@ -155,27 +159,29 @@ v12|Filikaların yeri boş. Hepsi gitmiş. İnsanları çıkarmışlar.
 v13|Fener. Bu akşam Venüs'ü gördüm, el salladım. Komşular kafayı yediğimi düşünüyor.
 v14|El sallamış.
 v15|Gövde buna itiraz etti. Bu sefer yavaşça.
+v15b|Basınç gövdeyi ezdi. Bir daha, bu sefer oyalanmadan, doğru Afrodit'e.
 y11|İskelet, bobinler. Ama bu boyda bir mıknatıs çok yer, onu doyuracak tek bir kiler var. Mars'ı yine geçip Jüpiter'e.
 j1|Bin yüz dördüncü gün. Gemideki bütün kitapları okudum. İkisini de.
-j2|Jüpiter. Diğer bütün gezegenleri içine atsan, fark etmez bile.
-j3|Fener, ben Emre. Sesim size artık bir saatte ulaşıyor. On bir bin ışık var. Peru'da bazı yaşlılar, annelerinin Venüs'ten indiğini söylüyor. Filikalarla.
+j2|Jüpiter. Diğer bütün gezegenleri toplasan, iki katından da ağır.
+j3|Fener, ben Emre. Sesim size artık neredeyse bir saatte ulaşıyor. On bir bin ışık var. Peru'da bazı yaşlılar, annelerinin Venüs'ten indiğini söylüyor. Filikalarla.
 j4|Halkaya yakıt gerek. Helyum üç. Hiçbir gezegende bu kadar yok. Biri de onu toplasın diye aşağıya çoktan bir damıtıcı asmış.
 j5|Burun aşağı, beyazın içine. Kulelerden uzak dur. Şimşekler orada yaşıyor.
 j6|Kahverengi bulutlar. Çürük yumurta gibi kokuyorlarmış. Burnum olmadığına hiç bu kadar sevinmemiştim.
 j7|İşte. Karahindiba. Sıcak hidrojen dolu bir balona asılmış koca bir rafineri. Elli dört yıldır tek başına, ve hâlâ havada.
 j7a|Pist biraz oynuyor. İpe asılı olsan sen de oynardın. Yavaşça in.
-j7b|Şimdi işin sırrı. Önce helyum üç kaynar. Kazanı dört derecenin hemen altında tut, yalnızca iyisi geçsin.
+j7d|Kaçırdık. Motoru basılı tut, ortasına doğru kay.
+j7b|Şimdi işin sırrı. Önce helyum üç kaynar. Kazanı dört kelvinin hemen altında tut, yalnızca iyisi geçsin.
 j8|Fazla soğuk. Hepsi kazanda kalıyor.
 j8b|Fazla sıcak. Bu bildiğimiz helyum. Balon şişirirsin ancak.
 j8c|O kule bize doğru geliyor. Bir dolu depo yeter. Cesaretin varsa, bir yedek de fena olmaz.
 j9|Doldu. Şimdi yukarı, bizi fark eden olmadan.
 j9c|Katlanan şey gövdeydi. İkinci kez görmesem de olur. Baştan.
 j10|İşte gökyüzü. Özlemişim.
-j11|Bir durak daha. Şu beyaz uydunun buzunun altında bir deniz var. Dünya'daki suyun iki katı, ve içine hiç kimse girmemiş.
+j11|Bir durak daha. Noor'un listesinde yok. Ama şu beyaz uydunun buzunun altında bir deniz var. Dünya'daki suyun iki katı. Ve orada kimse var mı diye soran olmamış.|Bir durak daha. Nur'un listesinde yok. Ama şu beyaz uydunun buzunun altında bir deniz var. Dünya'daki suyun iki katı. Ve orada kimse var mı diye soran olmamış.
 u1|Europa. Yirmi kilometre buz. Altında, hiç ışık görmemiş bir deniz.|Öropa. Yirmi kilometre buz. Altında, hiç ışık görmemiş bir deniz.
-u2|Altımdaki halka ısınıyor. Buz eriyor, ben batıyorum, tel de beni eve geri getiriyor. O yüzden tele iyi bak, olur mu?
+u2|Altımdaki ısıtıcı buzu eritiyor, ben batıyorum, tel de beni eve geri getiriyor. O yüzden tele iyi bak, olur mu?
 u3|Karanlık. Gerçekten karanlık. Dört milyar yıllık bir karanlık.
-u4|Lambayı yakıp söndür, bir kere. Bakalım oda ne kadar büyük.
+u4|Lambayı yakıp söndür, bir kere. Bakalım burası ne kadar büyük.
 u5|Gördün mü? O biz değildik. Bir şey ışıkla cevap verdi.
 u6|Bir daha.
 u7|Takip et. Yavaşça. Burada misafiriz.
@@ -185,15 +191,15 @@ u10|Neredeyse oluyordu. Bir kere daha izle.
 u11|Cevap veriyor. Hepsi cevap veriyor.
 u12|Emre. Bunu telsizde nasıl söylerim, bilmiyorum. Tek lamba biz değiliz.
 u13|Fener... Mesajını bütün kasabaya dinlettim. Uzun süre kimse konuşmadı. Sonra küçük bir kız, adları var mı diye sordu.
-u14|Aşağıda, kapının yanında yanan küçük bir lamba bıraktık. Kibarlık olur dedik.
+u14|Buzdaki deliğin başında yanan küçük bir lamba bıraktık. Kibarlık olur dedik.
 y12|Yakıt gemide, birkaç da dost edindik. Şimdi Satürn. Motora buz, halkaya örtü.
 g1|Bin dokuz yüz altmışıncı gün. Satürn. Bir şakam hazırdı. Rafa kaldırdım.
 g2|Fener. Fırın yeniden açıldı. Pasta vardı. Gerçek pasta. Masaya senin için bir dilim koydum. Sonra onu da senin yerine yedim.
 g2b|O küçük kıza söyle, henüz adları yok. O seçebilir.
 g3|Halkalar neredeyse Ay yolu kadar geniş, bir evden de ince. Yandan gireceğiz.
-g4|Hepsi buz. Motorun itmesi için bir ton gerek. Parlak tozun içinden geç, büyüklerin çevresinden dolaş.
+g4|Hepsi buz. Motorun itmesi için bir ton gerek. Burnumuzdaki ağ parlak tozu toplar. Büyüklerin çevresinden dolaş.
 g5|Bu tertemiz su. Okyanuslardan bile yaşlı.
-g6|Dikkat! O, okul binası kadardı.
+g6|Dikkat! O, okul binası kadardı. Küçük delikleri yamarım, o boydakini değil.
 g7|Depo doldu. Şimdi kenardan ne geliyor, ona bak.
 g8|Şu küçük uydu Daphnis. Sekiz kilometrecik, ama bütün bunların içinde dalga yapıyor. Bana umut veriyor.|Şu küçük uydu Dafnis. Sekiz kilometrecik, ama bütün bunların içinde dalga yapıyor. Bana umut veriyor.
 g9c|Bir kaya fazla geldi. Bize daha açık bir yol buldum.
@@ -205,7 +211,7 @@ h5|Bir ışık. Biri kapının lambasını açık bırakmış. İnsanlar ne kada
 h5c|Yetişemedik. Tekrar yukarı.
 h6|İndik. Tüy gibi.
 h7|Soğuk Kütüphane, kapanış notu. Yazdığımız, çizdiğimiz, söylediğimiz her şey bu raflarda. Kim kaldı diye bakmaya, eve gidiyoruz. Lütfen, çekinmeden alın. Gecikme cezası yok.
-h8|Bu raflar, bugüne kadar yapılmış en iyi yalıtımla sarılı. Halkaya bir rulo gerek. Kitaplar bir tanesinden vazgeçebilir.
+h8|Masanın yanındaki şu rulolar, bugüne kadar yapılmış en iyi yalıtım. Halkaya bir tane gerek. Kitaplar birinden vazgeçebilir.
 h9|Şarkılar. Binlercesi. Birini seç, Emre'ye çalalım.
 h10|Wick. Şarkın geldi. Annem onu mırıldanırdı. Bütün gece dinledim.
 h11|Hepsini eve gönderiyorum. Dört yıl sürecek. Şarkılardan başladım.
@@ -220,17 +226,17 @@ i5|Duvardan uzak dur. Göründüğünden yakın.
 i6|Hâlâ düşüyoruz. Elim olsa çay demlerdim.
 i7|Artık hızlıyız. Dibe yakın, tek bir ateşleme. Erken olursa çamaşır gibi asılı kalırız.
 i8|Şimdi. Şimdi ateşle!
-i8c|Zemin hâlâ yenilmedi. Baştan.
+i8c|Yer bizi yine yendi. Baştan.
 i9|Hâlâ açık. Elli sekiz yıl, ve hâlâ açık.
 i10|Röle tek başına dinlemeye devam etmiş. Hafızasında bir şey var. Dünya'dan gelmiyor.
 i11|Kısa, kısa, uzun. Bunu tanıyorum.
 y14|Çanak tamam. Listede tek bir şey kaldı, o da en uzaktaki. Tabii ki.
 n1|Neptün. Yolun sonu. Güneş buradan sadece parlak bir yıldız.
-n2|Fener. Sesim size dört saatte ulaşıyor. Bugün saçımda bir beyaz buldum. Noor senin yüzünden diyor. Işıkları saymayı bıraktılar, artık çok fazla. Güneş huzursuzmuş. Çabuk gelin.|Fener. Sesim size dört saatte ulaşıyor. Bugün saçımda bir beyaz buldum. Nur senin yüzünden diyor. Işıkları saymayı bıraktılar, artık çok fazla. Güneş huzursuzmuş. Çabuk gelin.
-n3|Triton. Ters yöne dönüyor, toprağı da patlıyor. İçinden çıkan şey bize lazım. Azot, mıknatısları soğuk tutmak için.
+n2|Fener. Sesim size dört saatte ulaşıyor. Bugün saçımda bir beyaz buldum. Telsizde Noor'a söyledim, senin yüzünden diyor. Işıkları saymayı bıraktık, artık çok fazla. Güneş huzursuzmuş. Çabuk gelin.|Fener. Sesim size dört saatte ulaşıyor. Bugün saçımda bir beyaz buldum. Telsizde Nur'a söyledim, senin yüzünden diyor. Işıkları saymayı bıraktık, artık çok fazla. Güneş huzursuzmuş. Çabuk gelin.
+n3|Triton. Ters yöne dönüyor, toprağından da gayzerler fışkırıyor. Bize o fışkıran şey lazım. Azot, mıknatısları soğuk tutmak için.
 n3c|Yerle tanıştım. Fazla yakından.
 n4|Gayzerler. Koyu sütunların içinden geç, depolar kendiliğinden dolar.
-n5|Bir oldu. Buz kestim. Harika.
+n5|Bir oldu. Tepeden tırnağa buz tuttum. Harika.
 n6|Yere dikkat et. Tütmeye başladıysa, patlamak üzeredir.
 n7|Bu son depoydu. Noor'un listesindeki her şey tamam.|Bu son depoydu. Nur'un listesindeki her şey tamam.
 n8|Dinle. Çanak, nereden geldiğini buldu. Galaksinin tam ortası. Biri yirmi altı bin yıldır soruyor.
@@ -275,7 +281,7 @@ z4|Her zaman.
 z5|Neredeyse ışık kadar hızlıyız. Yıldızlar öne doğru kayıyor. Bizi ortada tut.
 z6|Tanıdığımız herkes gideli on bin yıl oldu. Tabii gitmedilerse. Hep inatçıydılar.
 z7|İşte orada. Karanlığa sıkışmış dört milyon Güneş. Yakaladığı her şey hâlâ düşüyor.
-z8|Mesaj o kenarın altından geliyor. Oradan hiçbir şey çıkamaz. O zaman biz gireceğiz. Işık ipliğinden ayrılma.
+z8|Mesaj o kenarın altından geliyor. Bildiğimiz hiçbir şey oradan çıkamaz. Bu çıkmış. O zaman biz de gireceğiz. Işık ipliğinden ayrılma.
 z21|Hâlâ buradayız. Bunu beklemiyordum. Bunlar yıldız da değil. Günler bunlar. Yaşadığımız bütün günler, yan yana.
 z22|Yeterince geriye giderse... Fırtına gecesini bul. Belki onları uyarabilirim.
 z23|İşte. Bütün ışıklar yanıyor. Dokuz milyar insan ve dokuz dakika.

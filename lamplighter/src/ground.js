@@ -69,7 +69,7 @@ export class Ground {
   dispose() { this.scene.remove(this.mesh); this.mesh.geometry.dispose(); this.mat.dispose(); this.rk?.forEach((m) => { this.scene.remove(m); m.dispose(); }); for (const k in this.sunM) this.sunM[k].dispose(); for (const t of [this.hI, this.hO, this.nI, this.nO, this.nM, this.sI, this.sO]) t.dispose(); SH.uShOn.value = 0; }
 }
 // ---- the two places ----
-export const MOON = { pad: [-135, 34], station: [0, 0], m1: [-190, -140], m2: [58, -322], m3: [62, -168], pump: [122, -478] };
+export const MOON = { pad: [-135, 34], padR: 34 /* the circle: a landing counts inside it */, station: [0, 0], m1: [-190, -140], m2: [58, -322], m3: [62, -168], pump: [122, -478] };
 export const moonSpots = [[...MOON.pad, 26], [...MOON.station, 34], [...MOON.m1, 9], [...MOON.m2, 9], [...MOON.m3, 9], [...MOON.pump, 14]];
 export const MOON_H = `float hill(vec2 p,vec2 c,vec2 s,float a){ float ca=cos(a),sa=sin(a); p-=c; p=mat2(ca,-sa,sa,ca)*p; return exp(-dot(p/s,p/s)); }
 float H(vec2 p,bool fine){ float d0=length(p); float far=smoothstep(900.,9000.,d0); vec3 q=vec3(p,0.); float h=fbm(q/5200.+3.1,6)*2300.*far+fbm(q/900.+7.,5)*46.*mix(.35,1.,far)+ridged(q/16000.+2.,6)*2600.*smoothstep(6000.,30000.,d0);
