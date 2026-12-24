@@ -14,7 +14,7 @@ FEEL = {
  'l7e': 'Dry, amused, a little rueful.',
  'd6e': 'Mock-polite, gently teasing.',
  'v15b': 'Calm but urgent, a clear warning.',
- 'j7d': 'Quick and dry, a near miss.',
+ 'j7d': 'Quick and dry, a near miss.', 'e7b': 'A clear, firm go signal. Short.', 'z28': 'Quiet, close, quick, a small clever idea.',
  'p1': "Tender and nostalgic, remembering something he only knows from stories. A small smile on 'a light on'.",
  'p2': "Stays in his low chest voice. Starts plainly, then his voice darkens and tightens. Heavy stress on 'worst'.",
  'p3': "Quiet, grave, slow. Stresses 'nine minutes', a long pause, then 'City by city' almost under his breath.",
