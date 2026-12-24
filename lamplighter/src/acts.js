@@ -7,4 +7,6 @@ export function chase(me, dt, rest = .2) { const { G, W, r } = me, R = me.rig; r
 export function sunlitAt(ground, s, x, y, z, far = 900) { let t = 2.5; for (let i = 0; i < 48; i++) { if (ground.h(x + s.x * t, z + s.z * t) > y + s.y * t) return 0; t = t * 1.12 + 1.2; if (t > far) break; } return 1; }
 // Ship and world on the long way in: path(x) gives where the ship is (km from the centre) and where it looks.
 export const put = (G, w, s, p, look) => { w.place(p); w.face(look); G.sunFrom(G.sunL, s.position, 14); };
+// How the camera stands behind Lantern when one film hands her to the next: azimuth from straight behind, height, distance.
+export const CRUISE = { a: -.34, e: .16, d: 24 };
 export { UP, angD };
