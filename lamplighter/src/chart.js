@@ -2,7 +2,7 @@
 import { tr } from './lang.js'; import { OLD } from './oldlamps.js'; import * as THREE from 'three'; import * as Sol from './solar.js'; import { RNOISE, N3 } from './glsl.js'; import { Star } from './star.js'; import { damp } from './flow.js';
 const IDS = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'], V3 = THREE.Vector3, D = Math.PI / 180, E0 = 23.4392911 * D, X = new V3(1, 0, 0), // laid out on the ecliptic
   R = (km) => .00012 * km ** .82, AU = (a) => 26 * a ** .52; // sizes and distances compressed, order and ratios kept monotone
-const MAG = { earth: ['#5f9dff', .9], venus: ['#ffe2a8', .8], mars: ['#e8a070', .35], jupiter: ['#e8d0b0', .5], saturn: ['#f0dcb0', .5], uranus: ['#a8f0f0', .6], neptune: ['#6f98ff', .7] };
+const MAG = { earth: ['#5f9dff', .9], venus: ['#ffe2a8', .8], mars: ['#e8a070', .35], jupiter: ['#e8d0b0', .5], saturn: ['#f0dcb0', .5], uranus: ['#a8f0f0', .6], neptune: ['#8cc4ec', .7] };
 // which world each part of the story happens at
 const AT = { prologue: 'earth', launch: 'earth', orbit: 'earth', crossing: 'moon', landing: 'moon', surface: 'moon', finale: 'moon', entry: 'mars', mars: 'mars', mercury: 'mercury', venus: 'venus', jupiter: 'jupiter', europa: 'jupiter', rings: 'saturn', titan: 'saturn', miranda: 'uranus', triton: 'neptune', shield: 'earth' };
 export class Chart {
