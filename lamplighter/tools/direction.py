@@ -111,7 +111,7 @@ FEEL = {
  'g5': "Pleased, a little amazed.", 'g6': "Startled, sharp, then dry.", 'g7': "Relaxed, inviting.", 'g8': "Fond, wry, warm.",
  'h1': "Delighted explanation, playful on 'So let's'.", 'h2': "Warm storytelling.", 'h3': "Calm flying lesson.", 'h4': "Dreamy, then deadpan.",
  'h5': "Touched, smiling.", 'h5c': "Light, encouraging.", 'h6': "Quiet satisfaction.", 'h7': "Slow, gentle, tired. A smile in the voice on the last sentence.",
- 'h8': "Practical, respectful.", 'h9': "Hushed excitement.", 'h11': "Quiet and proud.", 'i1': "Deadpan.",
+ 'h8': "Practical, respectful.", 'h9': "Hushed excitement.", 'h11': "Quiet and proud.", 'h12': "Charmed, amused, warm.", 'i1': "Deadpan.",
  'i2': "Interested, then a dry gulp.", 'i3': "Matter of fact, then quieter.", 'i4': "Matter of fact, absurdly calm.", 'i5': "Alert.",
  'i6': "Bored, comic.", 'i7': "Focused, dry.", 'i8': "Sharp and urgent.", 'i8c': "Deadpan.",
  'i9': "Moved, almost whispering.", 'i10': "Slowly unsettled, quiet.", 'i11': "Stunned whisper.", 'n1': "Quiet, wide, a little lonely.",

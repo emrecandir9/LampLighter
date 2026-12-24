@@ -227,6 +227,7 @@ export const LINES = {
   h9: ['W', "Songs. Thousands of them. Pick one, and we'll play it for Emre.", "Songs. Thousands of them. Pick one, and we'll play it for Emray."],
   h10: ['E', "Wick. Your song got here. My mother used to hum it. I've played it all night."],
   h11: ['W', "I'm sending all of it home. It will take four years. I started with the songs."],
+  h12: ['W', "A library cart. Of course. One roll of blanket, on loan."],
 
   y13: ['W', "Blanket, done. Now it needs ears. There's an old dish out at Uranus that could hear the Sun clear its throat."],
   i1: ['W', 'Day two thousand seven hundred. Uranus goes round the Sun lying on its side. I respect that.'],
