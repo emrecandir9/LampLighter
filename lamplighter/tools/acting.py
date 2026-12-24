@@ -49,6 +49,7 @@ EMRE = {
  'q14': ('awe', 'confused at first, then stunned, whispering, laughing through tears, trembling'),
  'q16': ('soft', 'shy, laughing at himself, overflowing with warmth, the last sentence tender'),
  'z0': ('soft', 'relaxed, warm, happy and a little amazed, a summer evening at home'), 'z0c': ('soft', 'hopeful, quiet, already guessing the answer'),
+ 'z20': ('soft', 'remembering his mother, warm, slow, a small smile, wondering'),
  'z1b': ('soft', 'brave, quiet, holding himself together, voice almost gives way'),
  'z2': ('soft', 'slow and very tender, a farewell without self pity, a long breath before the last sentence, which is almost a whisper'),
  'z4': ('awe', 'one word, a promise, whispered, warm'),
@@ -57,7 +58,7 @@ EMRE = {
 MORE = {
  'g2b': 'gentle, amused, very tender', 'i1b': 'dry, pretending not to care, then admits it, soft and shy on the last words', 'q8b': 'kind and calm, reassuring a friend, firm at the end',
  'y5': 'light and dry, then quietly warm on the last sentence', 'j4': 'practical, then warm interest at the end', 'j7': 'quiet wonder, slow, a small proud lift at the end', 'j7b': 'conspiratorial, enjoying the trick',
- 'v10b': 'fussy and fond, like a housekeeper greeting a muddy dog', 'v15': 'deadpan, shaken', 'i8c': 'deadpan, defeated', 'n3c': 'rueful, very dry', 'z12': 'simple, quiet, full of feeling',
+ 'v10b': 'fussy and fond, like a housekeeper greeting a muddy dog', 'v15': 'deadpan, shaken', 'i8c': 'deadpan, defeated', 'n3c': 'rueful, very dry', 
  'j1': "Drily bored, flat falling pitch at the end of every sentence, comic timing before 'Both of them'.", 'l10': "All her irony falls away. Breathless awe, slow, searching for words, a pause after 'I'. The last words fall in pitch and end softly, never like a question.", 'j10': "Soft relief, a slow breath out, pitch falling to the end, never like a question.",
 }
 # Second try in Turkish for lines whose first takes were too loud, too flat or wrong: (mood, direction, words to say if the model stumbles on the written ones)
@@ -72,7 +73,7 @@ TR_FIX = {
  'j8c': ('calm', 'uneasy, then a playful dare'), 'u1': ('awe', 'hushed storytelling, slow, mysterious'), 'u4': ('awe', 'quiet instruction, nearly whispering, curious'), 'u8': ('awe', 'whispering, amazed, slow'), 'u10': ('awe', 'kind, patient, whispering'), 'u11': ('awe', 'overwhelmed quiet joy, whispering'),
  'g5': ('awe', 'quiet wonder, slow, low voice'), 'h1': ('calm', 'curious, relaxed, playful idea at the end', 'Titan. Hava öyle yoğun, biz öyle hafifiz ki, kanatlarımızı açıp süzülebiliriz. Hadi öyle yapalım. Motor kapalı.'), 'i1b': ('calm', 'dry, pretending not to care, then shy on the last two words'), 'i3': ('calm', 'practical, quieter and respectful on the second sentence'),
  'n3c': ('calm', 'rueful, very dry'), 'q5': ('calm', 'careful, quiet, slow'), 'q6': ('calm', 'quiet satisfaction, unhurried'),
- 'q10': ('awe', 'low, tense, hushed, controlled fear'), 'q12': ('calm', 'strained, urgent, through gritted teeth, not loud'), 'z5': ('awe', 'steady, focused, quietly amazed'), 'z8c': ('calm', 'deadpan, a little shaken, flat'), 'z10': ('awe', 'slow, overwhelmed, realising it word by word'), 'z12': ('awe', 'simple, very quiet, full of feeling'),
+ 'q10': ('awe', 'low, tense, hushed, controlled fear'), 'q12': ('calm', 'strained, urgent, through gritted teeth, not loud'), 'z5': ('awe', 'steady, focused, quietly amazed'), 
  'r1': ('calm', 'breathless disbelief, quiet, then warm'), 'r12': ('calm', 'serious, level, quiet'), 'y7': ('calm', 'patient, warm, unhurried'), 'q8': ('calm', 'grave, slow, sorry, afraid for them'), 'z14': ('calm', 'slow, gentle, careful, reading words of a very old language, very quiet'), 'v11': ('calm', 'exhausted, calm, slow, almost whispering at the end'),
  # third try
  'c8': ('calm', 'a tired sigh of relief, dry', 'Ohh be, böyle daha iyi.'), 'c8c': ('calm', 'low, tired, deadpan, a long pause between the two sentences'), 'u8': ('awe', 'whispering, amazed, slow', 'Bajalar. Kayanın içinden çıkan sıcak su. Burada yaşayan biri var.'),
@@ -80,6 +81,6 @@ TR_FIX = {
  'r1': ('calm', 'breathless disbelief, quiet, then warm', 'Ghemi, burası Kandor. Gerçekmişsiniz. Beni dinleyin. Sesime doğru gelmeyin, toz sesi yanıltır. Kabloyu bulun.'), 'a1': ('calm', 'calm, slightly tense, unhurried', 'Ghemiyi çeviriyorum. Burada bizi yavaşlatacak hava yok, o yüzden motor önde ineceğiz.'),
  'a4': ('awe', 'frightened, calling out quietly into silence, voice shaking'), 'f3': ('soft', 'voice trembling, close to tears, amazed, long pause after the first sentence'), 'y2': ('soft', 'sad and tender, slowing down, voice nearly breaking at the end'), 'z4': ('soft', 'whispering a promise, very close and quiet'),
  's3': ('calm', 'flat, disappointed, matter of fact'), 'd5': ('calm', 'tense, quick, low'), 'z2': ('soft', 'slow, tender farewell, a long breath before the last sentence, nearly whispering'), 'l12': ('awe', 'overwhelmed, slow, a long shaky breath in the middle'), 'f4': ('soft', 'laughing softly, warm, happy'),
- 'u10': ('calm', 'patient, encouraging, quiet'), 'z12': ('awe', 'simple, very quiet, full of feeling'),
+ 'u10': ('calm', 'patient, encouraging, quiet'), 
  'n3c': ('calm', 'rueful, very dry, slow'), 'q12': ('calm', 'tense, low, holding on with all strength'), 'q6': ('calm', 'quiet satisfaction, warm, counting'), 'r1': ('calm', 'an old woman, breathless disbelief, quiet, then warm'),
 }

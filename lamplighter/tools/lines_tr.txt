@@ -239,6 +239,12 @@ q1|Üç bin dört yüz altmışıncı gün. Evden bir buçuk milyon kilometre ö
 q2|Wick? Beni duyuyor musun? Ben seni duyuyorum! Sadece beş saniye. Dokuz yıl, ve şimdi sadece beş saniye.
 q3|Merhaba, Emre. Sesin büyümüş.
 q4|Seninki hiç değişmemiş.
+qa1|Aç ambarı. Dokuz yıldır taşıdığımız her şey bugün tek bir şeye dönüşüyor.
+qa2|Merkür'ün demiri iskelet oluyor. Katlayıp taşıdık. Burada açılacak yeri var.|Merkürün demiri, iskelet oluyor. Katlayıp taşıdık. Burada açılacak yeri var.
+qa3|Venüs'ün makinesi bobinleri sarıyor. Akımı verince bütün halka tek bir mıknatıs olacak.
+qa4|Titan'ın örtüsü sıcağı dışarıda tutuyor. Triton'un azotu da soğuğu içeride.|Tîtanın örtüsü, sıcağı dışarıda tutuyor. Tiritonun azotu da, soğuğu içeride.
+qa5|Çalıştırmak için Jüpiter'in yakıtı. Fırtınayı duymak için Miranda'nın çanağı. Ve hepsini dengede tutan, Noor'un kalbi.|Çalıştırmak için Jüpiter'in yakıtı. Fırtınayı duymak için Miranda'nın çanağı. Ve hepsini dengede tutan, Nur'un kalbi.
+qa6|İşin sırrı şu. Güneş ışığı dümdüz geçiyor. Fırtına ise elektrik yüklü parçacıklar, mıknatıs onları iter. Yani fırtına bizim de Dünya'nın da çevresinden akıp gidiyor.
 q5|Üç parça, el sıkışır gibi buluşmalı. Hizala. Yavaşça.
 q6|Bir tane tamam.
 q6b|İki. Ah, bu iş olacak.
@@ -257,6 +263,7 @@ q16|Dokuz yıl boyunca bunu prova ettim. Hepsini unuttum. Yağmurda kalma, gel i
 q17|İkimizi de çağırıyor.
 z0|Bütün şehirler yine ışıl ışıl. Halka artık kendi kendine çalışıyor. Gökyüzüne bakıp duruyorum, her seferinde de yerinde.
 z0b|O zaman şunu dinle. Kısa, kısa, uzun. Hâlâ geliyor, galaksinin tam ortasından.
+z20|Annem bunu parmağıyla masaya vururdu. Işıklar söndüğünde sekiz yaşındaymış. Aşağı inen yolu bana bir lamba gösterdi, derdi.
 z0c|Telsizle cevap versek olmaz mı?
 z0d|Yolda sönüp gider. Birinin gitmesi gerek. Ben yaşlanmıyorum, bir de gemim var.
 z1|Evet. Çok uzun zaman önce, her şeyin ortasından biri bir soru sormuş. Cevap vermek isterim. Sen de istersen.
@@ -267,12 +274,16 @@ z4|Her zaman.
 z5|Neredeyse ışık kadar hızlıyız. Yıldızlar öne doğru kayıyor. Bizi ortada tut.
 z6|Tanıdığımız herkes gideli on bin yıl oldu. Tabii gitmedilerse. Hep inatçıydılar.
 z7|İşte orada. Karanlığa sıkışmış dört milyon Güneş. Yakaladığı her şey hâlâ düşüyor.
-z8|Kenarına yaklaşma. Çevresinden dolan, düşüşü kullan.
-z8c|Orası zamanın sonuydu. Gitmeyelim. Biraz geri.
-z9|Bir ışık var. Bir sürü ışık var.
-z10|Bunlar lamba. Hepsi. Biri tek tek hepsini yakmış.
-z11|Kısa, kısa, uzun. Europa da biliyordu. Bence herkes aynı şeyi soruyor. Orada kimse var mı?|Kısa, kısa, uzun. Öropa da biliyordu. Bence herkes aynı şeyi soruyor. Orada kimse var mı?
-z12|Evet.
-z13|Uzun bir tur daha attık, neredeyse ışık hızında. Bizim için bir ay, dışarıda dört yüz yıl. Şimdi telsiz bize yetişiyor.
+z8|Mesaj o kenarın altından geliyor. Oradan hiçbir şey çıkamaz. O zaman biz gireceğiz. Işık ipliğinden ayrılma.
+z21|Hâlâ buradayız. Bunu beklemiyordum. Bunlar yıldız da değil. Günler bunlar. Yaşadığımız bütün günler, yan yana.
+z22|Yeterince geriye giderse... Fırtına gecesini bul. Belki onları uyarabilirim.
+z23|İşte. Bütün ışıklar yanıyor. Dokuz milyar insan ve dokuz dakika.
+z24|Yukarı bakın. Lütfen. Biri yukarı baksın!
+z25|Durduramıyorum. Çoktan olmuş bu.
+z26|Bir dakika. Benim lambam yanınca orada bir lamba titriyor. Ve biri ona bakıyor.
+z27|O tepenin altında eski bir şehir var. Tam üstünde duruyor. Göster ona.
+z29|Sekiz yaşında. Bir gün bunu masaya vuracak, bir çocuk da dinleyecek.
+z30|Bizi kim çağırıyor diye bu kadar yol geldik. Benmişim.
+z31|Lamba hâlâ yanıyor. Bakalım nereye kadar gidiyor.
 z14|Fener, burası Dünya. Eski kelimeleri burada kimse pek iyi hatırlamıyor. Ama Kapadokya'da, sönmesine hiç izin verilmemiş bir lamba var. Ona Emre diyoruz.
 z15|Açık bırakın.
