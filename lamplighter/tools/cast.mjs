@@ -10,7 +10,8 @@ export const PEOPLE = {
   // the girl in other clothes, for choosing
   girlB: { base: 'girl', hair: ['braid01', { below: 1.05 }], coat: { ...kid, scarf: 0, hat: { kind: 'shawl' } } }, girlC: { base: 'girl', hair: ['braid01'], coat: kid }, girlD: { base: 'girl', hair: ['long01', cap], coat: { ...kid, hat: { kind: 'beanie' } } },
   man: { tall: 1.76, skin: 'middleage_caucasian_male', face, shape: { 'caucasian-male-young': .55, 'caucasian-male-old': .45 }, cover: under(), wear: [jeans(.72), ['clothes', 'shoes01', one()], brow(3), lash(1)], coat: { hem: .60, flare: .12, arm: [.066, .057, .050], h: .017, scarf: {}, hat: { kind: 'flat' } } },
-  woman: { tall: 1.65, skin: 'middleage_caucasian_female', face, shape: { 'caucasian-female-young': .6, 'caucasian-female-old': .4 }, cover: under(), wear: [jeans(.60), ['clothes', 'shoes01', one()], brow(2), lash(2)], coat: { hem: .44, flare: .18, belt: 1, arm: [.058, .050, .044], h: .017, hat: { kind: 'shawl' } } },
+  woman: { tall: 1.65, skin: 'middleage_caucasian_female', face, shape: { 'caucasian-female-young': .6, 'caucasian-female-old': .4 }, cover: under(), wear: [jeans(.60), ['clothes', 'shoes01', one()], ['hair', 'ponytail01', one(1024)], brow(2), lash(2)], coat: { hem: .44, flare: .18, belt: 1, arm: [.058, .050, .044], h: .017, scarf: {} } },
+  womanB: { base: 'woman', hair: ['braid01'] },
   elder: { tall: 1.70, skin: 'old_caucasian_male', face, shape: { 'caucasian-male-old': 1 }, cover: under(), wear: [jeans(.72), ['clothes', 'shoes01', one()], brow(3), lash(1)], coat: { hem: .56, flare: .14, arm: [.064, .056, .050], h: .017, scarf: {}, hat: { kind: 'beanie' } } },
   // heads for pressure suits: hair kept short or tied back, nothing below the neck
   suitF: { tall: 1.70, skin: 'young_caucasian_female2', face, shape: { 'caucasian-female-young': 1 }, look: { eye: .07, nose: .16, tip: .14, jaw: -.07, lips: .22, cheek: .5 }, cover: neck, wear: [tied('long01', 1.485), brow(1), lash(2)] },
