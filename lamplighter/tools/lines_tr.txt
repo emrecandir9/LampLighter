@@ -5,8 +5,9 @@ p4|Gökyüzü daha yavaş gitti. Ozon yanıp bitti. Ondan sonra gün ışığı,
 p5|Biz de aşağı indik. Burası Derinkuyu. İnsanlar bu şehri çok eskiden, ordulardan saklanmak için oymuş. Biz Güneş'ten saklanmaya geldik.
 p6|Bu elli bir yıl önceydi. Ben burada, yerin altında doğdum. Sen de öyle.
 p7|Lambalarımızı sen yakıyorsun. O yüzden sana Kandilci diyorlar.
-p8|Artık gökyüzü iyileşiyor. Ama öbür sığınakların haberi yok. Buradan kimse onlara ulaşamıyor.
-p9|İş şu. Yörüngedeki eski istasyondan tohumları al. Ay'da filizlendir. Sonra oradaki anteni uyandır ve herkese söyle, yukarı çıkma vakti geldi.
+p8|Artık gökyüzü iyileşiyor. Ama Güneş bunu bir gün yine yapacak. O zaman saklanmak yetmeyebilir.
+p9|Onu durduracak eski bir plan var. Güneş'le aramıza bir kalkan. Mıknatıslardan yapılmış dev bir halka. Gereken her şey de orada, bütün gezegenlere dağılmış.
+p9b|İş şu. Önce Ay. Orada tohumları filizlendir, eski anteni uyandır ve öbür sığınaklara söyle, yukarı çıkma vakti geldi. Sonra gezegen gezegen dolaş, parçaları topla. Ve bize o kalkanı kur.
 p10|Bu, Fener. Elimizdeki tek gemi. Ve bu gece senin.
 l1|Fener, burası Derinkuyu. Ben Emre, telsizdeyim. Beni duyuyor musun?
 l2|Seni duyuyoruz. Ben Wick. Gemiyi ben yönetirim. Tehlikeyi sen göğüslersin.
@@ -109,7 +110,7 @@ r10|Neye evet?
 r11|Soru şuydu. Orada kimse var mı?
 r12|Ben Güneş'i gözlerim. İşim bu. Bizimle işi bitmedi. İkinci bir fırtına büyüyor, ilkinden de büyük.
 r13|Ne kadar var?
-r13b|Dokuz yıl. Ona karşı bir kalkan çizdik. Güneş'le Dünya'nın arasında, mıknatıslardan bir halka. Onu kuracak bir gemimiz hiç olmadı.
+r13b|Dokuz yıl. O eski plan var ya, kalkan. Onu burada biz çizdik. Güneş'le Dünya'nın arasında duracak bir halka. Ama kuracak bir gemimiz hiç olmadı.
 r14|Artık var.
 r15|Öyleyse bunu alın. Halkanın kalbi bu. Gerisini yol boyunca toplamanız gerekecek.
 y6|Halka bu. Merkür'den demir bir iskelet ister. Venüs'teki makinenin sardığı bobinler. Bir de yakıt, Jüpiter'in içinden.
