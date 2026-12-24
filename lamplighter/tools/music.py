@@ -226,22 +226,26 @@ def glide():  # Titan: long wings, thick air
         for q, (n, o) in enumerate([(1, 0), (2, 0), (4, 0), (3, 12), (2, 12), (4, 0)]): s.piano(c[n] + o, t + q * 1.5 * b, 4, .20 + .05 * (q % 3 == 0), (q - 3) * .16)
     [s.lamp(s.flute, i * 9 * b + 3 * b, .46) for i in (2, 6, 8)]
     s.out('glide', True, 5., .65, .065)
-def tune(name, bpm, notes, chords, bars, waltz, voice):  # a small song from an old record: melody (scale step in F, beats) over plain chords
-    tot = bars * (3 if waltz else 4) * 60 / bpm; s = Mix(tot * 2 + 1, bpm, seed=len(name)); b = s.b; bt = 3 if waltz else 4; sc = [65, 67, 69, 70, 72, 74, 76, 77, 79, 81, 82]
+MAJ, MIN = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17], [0, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17]
+def tune(name, bpm, notes, chords, bars, bt, up, scale, lead, back):  # a small song from an old record: melody (scale step from D or F, beats) over plain chords. Each has its own band: lead plays the melody, back one bar of chords
+    tot = bars * bt * 60 / bpm; s = Mix(tot * 2 + 1, bpm, seed=len(name)); b = s.b; base = (65 if scale is MAJ else 62) + up
     for r in range(2):
-        t0 = r * tot
-        for i in range(bars):
-            c = ch(chords[i % len(chords)]); t = t0 + i * bt * b; s.piano(c[0] if c[0] > 34 else c[0] + 12, t, 3, .34, -.3)
-            for q in range(1, bt): [s.piano(m, t + q * b, 1.4, .17, -.15) for m in c[2:4]]
-            r and [s.strings(m, t, bt * b, .20, att=.8, bright=.3) for m in c[1:4]]
-        t = t0
-        for n, d in notes:
-            if n is not None: (s.piano(sc[n], t, 3.5, .52, .15), voice and s.glass(sc[n] + 12, t, .10, .3), r and s.strings(sc[n], t, d * b, .26, att=.25, bright=.6))
-            t += d * b
+        for i in range(bars): back(s, [m + up for m in ch(chords[i % len(chords)])], r * tot + i * bt * b, b, r, i)
+        t = r * tot
+        for k, d in notes: lead(s, base + scale[k], t, d * b, r); t += d * b
     s.out(name, True, 2.4, .32, .07)
-def lullaby(): tune('lullaby', 72, [(4, 1.5), (2, .5), (2, 1), (4, 1.5), (2, .5), (2, 1), (4, 1), (7, 1), (6, 1), (5, 2), (4, 1), (1, 1.5), (2, .5), (3, 1), (1, 1.5), (2, .5), (3, 1), (1, 1), (3, 1), (2, 1), (0, 3), (5, 1.5), (5, .5), (6, 1), (7, 2), (5, 1), (4, 1.5), (3, .5), (2, 1), (4, 3), (1, 1.5), (3, .5), (5, 1), (4, 2), (2, 1), (1, 1), (2, 1), (1, 1), (0, 3)], ['F', 'F', 'Dm', 'Bb', 'Gm', 'Gm', 'C', 'F', 'Bb', 'Dm', 'F/A', 'C', 'Gm', 'F', 'C', 'F'], 16, True, True)
-def waltz(): tune('waltz', 96, [(2, 3), (4, 2), (7, 1), (6, 3), (4, 3), (3, 3), (5, 2), (8, 1), (7, 3), (5, 3), (9, 2), (8, 1), (7, 2), (5, 1), (6, 2), (5, 1), (4, 3), (3, 2), (2, 1), (1, 2), (4, 1), (0, 6), (2, 3), (4, 2), (7, 1), (9, 3), (8, 3), (7, 3), (5, 2), (3, 1), (4, 6), (3, 2), (5, 1), (4, 2), (2, 1), (1, 2), (2, 1), (1, 3), (0, 6)], ['F', 'Dm', 'C', 'C', 'Bb', 'Gm', 'Dm', 'Bb', 'F', 'Bb', 'C', 'F/A', 'Bb', 'C', 'F', 'F', 'F', 'Dm', 'F', 'C', 'Bb', 'Gm', 'F', 'F', 'Bb', 'F/A', 'Gm', 'C', 'F', 'F'], 30, True, False)
-def rowing(): tune('rowing', 80, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), (2, 2), (1, 1.5), (2, .5), (3, 1), (1, 1), (0, 4), (4, 1.5), (5, .5), (7, 2), (6, 1), (5, 1), (4, 2), (5, 1.5), (4, .5), (3, 1), (2, 1), (1, 4), (7, 1.5), (7, .5), (5, 1), (4, 1), (5, 1.5), (4, .5), (2, 2), (3, 1), (4, 1), (5, 1), (3, 1), (4, 4), (0, 1.5), (2, .5), (4, 2), (3, 1), (1, 1), (0, 2), (0, 4)], ['F', 'Bb', 'Gm', 'F', 'Dm', 'F/A', 'Bb', 'C', 'Dm', 'Bb', 'Gm', 'F', 'F', 'C', 'F'], 15, False, False)
+# a music box, alone in a quiet room
+def box_lead(s, m, t, d, r): s.glass(m + 12, t, .62, .1); s.pluck(m + 24, t, .30, .1, .5, .7); r and s.choir(m, t, d, .16)
+def box_back(s, c, t, b, r, i): [s.pluck(m + 12, t + q * .5 * b, .20, (-1) ** q * .3, .6, .9) for q, m in enumerate([c[1], c[2], c[3], c[4], c[3], c[2]])]
+# a fiddle and a small dance band: one low step, two light ones
+def ball_lead(s, m, t, d, r): s.fiddle(m, t, d * .94, .46, .15); r and s.fiddle(m - 12, t, d * .94, .20, -.35)
+def ball_back(s, c, t, b, r, i): low = c[0] if c[0] > 34 else c[0] + 12; s.pluck(low, t, .95, -.2, .3, .8); s.sub(low, t, b * .8, .35); [s.piano(m + 12, t + q * b, .5, .26, -.3, .3) for q in (1, 2) for m in c[2:5]]
+# rowers: a drum for the stroke, an oud, low voices that join in the second time
+def oar_lead(s, m, t, d, r): s.oud(m, t, d, .62, .1); s.horn(m - 12, t, d * .9, .10 + .16 * r, -.2); r and [s.choir(m - k, t, d, .42) for k in (12, 24)]
+def oar_back(s, c, t, b, r, i): s.drum(t, .62, 50, .6); s.drum(t + 2 * b, .34, 62, .35, .2); s.drum(t + 3.5 * b, .16, 90, .15, -.2); s.sub(c[0], t, 3.6 * b, .5); [s.oud(m, t + q * b, 1, .20, -.35) for q, m in ((1, c[2]), (1.5, c[3]), (3, c[2]))]
+def lullaby(): tune('lullaby', 66, [(4, 1.5), (2, .5), (2, 1), (4, 1.5), (2, .5), (2, 1), (4, 1), (7, 1), (6, 1), (5, 2), (4, 1), (1, 1.5), (2, .5), (3, 1), (1, 1.5), (2, .5), (3, 1), (1, 1), (3, 1), (2, 1), (0, 3), (5, 1.5), (5, .5), (6, 1), (7, 2), (5, 1), (4, 1.5), (3, .5), (2, 1), (4, 3), (1, 1.5), (3, .5), (5, 1), (4, 2), (2, 1), (1, 1), (2, 1), (1, 1), (0, 3)], ['F', 'F', 'Dm', 'Bb', 'Gm', 'Gm', 'C', 'F', 'Bb', 'Dm', 'F/A', 'C', 'Gm', 'F', 'C', 'F'], 16, 3, 0, MAJ, box_lead, box_back)
+def waltz(): tune('waltz', 108, [(2, 3), (4, 2), (7, 1), (6, 3), (4, 3), (3, 3), (5, 2), (8, 1), (7, 3), (5, 3), (9, 2), (8, 1), (7, 2), (5, 1), (6, 2), (5, 1), (4, 3), (3, 2), (2, 1), (1, 2), (4, 1), (0, 6), (2, 3), (4, 2), (7, 1), (9, 3), (8, 3), (7, 3), (5, 2), (3, 1), (4, 6), (3, 2), (5, 1), (4, 2), (2, 1), (1, 2), (2, 1), (1, 3), (0, 6)], ['F', 'Dm', 'C', 'C', 'Bb', 'Gm', 'Dm', 'Bb', 'F', 'Bb', 'C', 'F/A', 'Bb', 'C', 'F', 'F', 'F', 'Dm', 'F', 'C', 'Bb', 'Gm', 'F', 'F', 'Bb', 'F/A', 'Gm', 'C', 'F', 'F'], 30, 3, 2, MAJ, ball_lead, ball_back)
+def rowing(): tune('rowing', 76, [(0, 1.5), (2, .5), (4, 2), (5, 1.5), (4, .5), (2, 2), (1, 1.5), (2, .5), (3, 1), (1, 1), (0, 4), (4, 1.5), (5, .5), (7, 2), (6, 1), (5, 1), (4, 2), (5, 1.5), (4, .5), (3, 1), (2, 1), (1, 4), (7, 1.5), (7, .5), (5, 1), (4, 1), (5, 1.5), (4, .5), (2, 2), (3, 1), (4, 1), (5, 1), (3, 1), (4, 4), (0, 1.5), (2, .5), (4, 2), (3, 1), (1, 1), (0, 2), (0, 4)], ['Dm', 'Gm', 'Gm', 'Dm', 'Bb', 'Dm', 'Gm', 'Am', 'Bb', 'Gm', 'Gm', 'Dm', 'Dm', 'Am', 'Dm'], 15, 4, -2, MIN, oar_lead, oar_back)
 def cliff():  # Miranda: a long, long way down. High and thin, the floor far below
     s = Mix(94, 60, seed=33); b = s.b; seq = ['Dm', 'Bbm9', 'Gm', 'Dm', 'Am', 'Bbm9', 'Gm', 'A']
     for i, k in enumerate(seq):
