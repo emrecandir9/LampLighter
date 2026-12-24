@@ -1,7 +1,7 @@
 // Between the worlds: a small light crosses the real chart of the Solar System, and Noor's drawing of the ring fills in, part by part.
 import * as THREE from 'three'; import { Chart } from './chart.js'; import { clamp, lerp, ease } from './flow.js'; import { tr, lang } from './lang.js';
 const V3 = THREE.Vector3, PI = Math.PI, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), $ = (i) => document.getElementById(i);
-export const PARTS = [['heart', 'The heart', 'Mars'], ['frame', 'An iron frame', 'Mercury'], ['coils', 'Coils', 'Venus'], ['fuel', 'Fuel', 'Jupiter'], ['blanket', 'A blanket', 'Titan'], ['dish', 'A dish to listen with', 'Uranus'], ['ice', 'Nitrogen, to keep it cold', 'Triton']];
+export const PARTS = [['heart', 'The heart', 'Mars'], ['frame', 'An iron frame', 'Mercury'], ['coils', 'Coils', 'Venus'], ['fuel', 'Fuel', 'Jupiter'], ['blanket', 'A blanket', 'Titan'], ['dish', 'A dish to listen with', 'Miranda'], ['ice', 'Nitrogen, to keep it cold', 'Triton']];
 // the chapter that ends: from, to, parts aboard, what Wick says on the way
 export const LEG = { mars: ['mars', 'mercury', 1], mercury: ['mercury', 'venus', 2, 'y10'], venus: ['venus', 'jupiter', 3, 'y11'], europa: ['jupiter', 'saturn', 4, 'y12'], titan: ['saturn', 'uranus', 5, 'y13'], miranda: ['uranus', 'neptune', 6, 'y14'], triton: ['neptune', 'earth', 7, 'y15'] };
 const ROUTE = ['earth', 'mars', 'mercury', 'venus', 'jupiter', 'saturn', 'uranus', 'neptune', 'earth'];
