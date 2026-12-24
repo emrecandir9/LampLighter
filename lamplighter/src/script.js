@@ -39,7 +39,7 @@ export const LINES = {
   o6: ['E', 'You have it? All of it? Okay. Okay. Good.'],
   o7: ['E', 'Now point her at the Moon.'],
 
-  t1: ['W', "Three hundred and eighty thousand kilometres. Hold the engine on, and don't touch anything else."],
+  t1: ['W', "Almost three hundred and seventy thousand kilometres. Hold the engine on, and don't touch anything else."],
   t2: ['E', 'My grandmother used to say you could see lights on the Moon, if you knew where to look. People lived there once.'],
   t3: ['W', "Shackleton Station. South pole, nine crew. Nobody has heard from it since that night."],
   t4: ['E', 'If its antenna still works, we can reach every buried grid on Earth at once. One signal. Wake up.'],

@@ -11,7 +11,7 @@ def static(n, rng): k = n // 1800 + 2; return bp(rng.standard_normal(n), 700, 42
 def fade(x, a=.008, b=.05): p, q = int(a * SR), int(b * SR); x[:p] *= np.linspace(0, 1, p); x[-q:] *= np.linspace(1, 0, q); return x
 def fx(w, i, x, rng):
     x = fade(x / rms(x) * .12)
-    if i == 'a2': n = int(.55 * SR); x[-n:] *= np.where(np.sin(np.arange(n) / SR * 2 * np.pi * 13) > -.3, 1, .12)  # the Moon cuts the signal
+    if i == 'a2': x = x[:-int((.42 if lang == 'tr' else .12) * SR)]; n = int(.55 * SR); x[-n:] *= np.where(np.sin(np.arange(n) / SR * 2 * np.pi * 13) > -.3, 1, .12)  # the Moon cuts the signal
     x = np.concatenate([np.zeros(int(.03 * SR)), x, np.zeros(int(.18 * SR))]); N = rng.standard_normal(len(x))
     if w == 'W':  # in the cabin: a small room, nothing else
         y = comp(bp(x, 95, 14000, 1)); d = np.zeros_like(y)

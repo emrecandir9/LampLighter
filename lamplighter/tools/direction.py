@@ -9,6 +9,12 @@ CAST = {
  'X': "A young woman of about twenty with a clear, light, gentle voice and a neutral, slightly unplaceable accent. Speaks slowly and carefully, as if reading words from a very old language she loves. ",
 }
 FEEL = {
+ 'l3b': 'Dry and amused after a bump, a small teasing smile.',
+ 'l7d': 'Pleased and lightly teasing.',
+ 'l7e': 'Dry, amused, a little rueful.',
+ 'd6e': 'Mock-polite, gently teasing.',
+ 'v15b': 'Calm but urgent, a clear warning.',
+ 'j7d': 'Quick and dry, a near miss.',
  'p1': "Tender and nostalgic, remembering something he only knows from stories. A small smile on 'a light on'.",
  'p2': "Stays in his low chest voice. Starts plainly, then his voice darkens and tightens. Heavy stress on 'worst'.",
  'p3': "Quiet, grave, slow. Stresses 'nine minutes', a long pause, then 'City by city' almost under his breath.",

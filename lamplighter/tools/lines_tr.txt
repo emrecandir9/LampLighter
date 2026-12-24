@@ -33,7 +33,7 @@ o4|Kapsül şu, ışığı yanıp sönen. Yaklaş ve yakala.
 o5|Aldık. Kapsül dışarıda kalıyor, tohumları cam bölmeye çekiyorum. Fasulyelere dikkat.
 o6|Aldınız mı? Hepsini mi? Tamam. Tamam. Çok güzel.
 o7|Şimdi burnunu Ay'a çevir.
-t1|Üç yüz seksen bin kilometre. Motoru açık tut ve başka hiçbir şeye dokunma.
+t1|Neredeyse üç yüz yetmiş bin kilometre. Motoru açık tut ve başka hiçbir şeye dokunma.
 t2|Büyükannem, nereye bakacağını bilirsen Ay'da ışıkları görürsün derdi. Bir zamanlar orada insanlar yaşarmış.
 t3|Shackleton İstasyonu. Güney kutbu, dokuz kişilik ekip. O geceden beri kimse sesini duymamış.|Şekılton İstasyonu. Güney kutbu, dokuz kişilik ekip. O geceden beri kimse sesini duymamış.
 t4|Eğer anteni hâlâ çalışıyorsa, Dünya'daki bütün sığınaklara aynı anda ulaşabiliriz. Tek bir sinyal. Uyanın.
