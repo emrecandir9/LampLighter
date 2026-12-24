@@ -50,7 +50,7 @@ void main(){
       if(!hitE&&el>0.){ vec2 q=vec2(dot(rd,sx),dot(rd,sz))/(el+.09); float w=gn(vec3(q*.5,3.)), d=gn(vec3(q.x*.55+w,q.y*1.9+w*1.4,1.))+.5*gn(vec3(q.x*1.6,q.y*5.+w*2.,7.))+.34*gn(vec3(q.x*4.,q.y*13.+w*3.,2.))+.16*gn(vec3(q.x*9.,q.y*30.,5.)); float c=smoothstep(.12,.95,d)*smoothstep(.015,.10,el)*smoothstep(.75,.25,el)*uRed; S+=c*(vec3(1.,.25,.08)*(.012+.045*gl)+vec3(.30,.12,.16)*.007); T*=1.-.25*c; } }
     col=col*T+S*uSunI*(mix(4.2,1.7,smoothstep(20.,90.,uEh))+3.*smoothstep(2e4,1e5,uEh)); vis*=dot(T,vec3(.333));
   }
-  vec2 au=sph(b,r,R+330.); if(uAur>0.&&au.y>0.&&au.x<1e8){ float t1=hitE?g.x:au.y; vec2 lo=sph(b,r,R+92.); float t0=max(0.,au.x); if(uEh<92.) t0=max(t0,lo.y); if(lo.x>0.&&lo.x<1e8&&uEh>92.) t1=min(t1,lo.x); if(t1>t0&&!(hitM&&m.x-ad<t0)) col+=auroraC(oc,rd,t0,t1,j)*mix(1.,.55,step(uEh,20.)); }
+  vec2 au=sph(b,r,R+330.); if(uAur>0.&&au.y>0.&&au.x<1e8){ float t1=hitE?g.x:au.y; vec2 lo=sph(b,r,R+92.); float t0=max(0.,au.x); if(uEh<92.) t0=max(t0,lo.y); float ak=mix(.55,1.,smoothstep(10.,30.,uEh)); if(lo.x>0.&&lo.x<1e8&&uEh>92.){ /* past the dark layer below it, the far side of the light goes on */ if(!hitE&&au.y>lo.y&&!hitM) col+=auroraC(oc,rd,lo.y,au.y,j)*ak; t1=min(t1,lo.x); } if(t1>t0&&!(hitM&&m.x-ad<t0)) col+=auroraC(oc,rd,t0,t1,j)*ak; }
   #endif
   gl_FragColor=vec4(col,1.-vis); }`;
 export class Space {
