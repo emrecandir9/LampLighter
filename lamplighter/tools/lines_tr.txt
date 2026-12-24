@@ -99,6 +99,7 @@ e4b|Fazla hızlıyız. Kâğıt gibi yırtılır.
 e5|Paraşüt açıldı! Bir şeylerin açılmasını seviyorum.
 e6|Hava paraşütle inmek için çok seyrek. Ben söyleyince bırakacağız, sen de motoru açık tutacaksın.
 e7|Bekle. Aşağıda bir ışık var. Biri ışığı açık bırakmış.
+e7b|Şimdi. Bırak.
 e8|Temas. Mars'tayız. Sakin kaldığım kayıtlara geçsin.
 e8c|Fazla sıcak. Kalkanı kaybediyoruz. Geri saralım.
 r1|Burası Candor. Gerçekmişsiniz. Beni dinleyin. Sinyalime doğru gelmeyin, toz onu saptırıyor. Kabloyu bulun.|Burası Kandor. Gerçekmişsiniz. Beni dinleyin. Sinyalime doğru gelmeyin, toz onu saptırıyor. Kabloyu bulun.
@@ -289,6 +290,7 @@ z24|Yukarı bakın. Lütfen. Biri yukarı baksın!
 z25|Durduramıyorum. Çoktan olmuş bu.
 z26|Bir dakika. Benim lambam yanınca orada bir lamba titriyor. Ve biri ona bakıyor.
 z27|O tepenin altında eski bir şehir var. Tam üstünde duruyor. Göster ona.
+z28|Fırtına bu tellerde biraz akım bırakmış. Ödünç almam yeter.
 z29|Sekiz yaşında. Bir gün bunu masaya vuracak, bir çocuk da dinleyecek.
 z30|Bizi kim çağırıyor diye bu kadar yol geldik. Benmişim.
 z31|Lamba hâlâ yanıyor. Bakalım nereye kadar gidiyor.

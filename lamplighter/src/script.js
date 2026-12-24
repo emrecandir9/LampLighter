@@ -110,6 +110,7 @@ export const LINES = {
   e5: ['W', "Parachute's open! I do like it when things open."],
   e6: ['W', "The air's too thin to land on. When I say so, we let go, and you hold the engine on."],
   e7: ['W', 'Wait. There is a light down there. Somebody left a light on.'],
+  e7b: ['W', "Now. Let go."],
   e8: ['W', "Contact. We're on Mars. I'd like it noted that I stayed calm."],
   e8c: ['W', "Too hot. We're losing the shield. Let's wind that back.", "Too hot. We're losing the shield. Let's wined that back."],
 
@@ -311,6 +312,7 @@ export const LINES = {
   z25: ['W', "I can't stop it. It already happened."],
   z26: ['W', "Wait. One lamp flickers when mine does. And somebody is watching it."],
   z27: ['W', "There's an old city under that hill. She's standing right above it. Show her."],
+  z28: ['W', "The storm left a little current in these wires. I only need to borrow it."],
   z29: ['W', "She's eight. One day she'll tap this on a kitchen table, and a boy will hear it."],
   z30: ['W', "All this way to find out who was calling us. It was me."],
   z31: ['W', "The lamp's still lit. Let's see how far it goes."],
