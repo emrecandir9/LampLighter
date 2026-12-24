@@ -51,7 +51,7 @@ class Prologue { constructor(G, root) { const S = G.space; this.G = G; this.root
       // the way: the Moon first, then planet to planet, and back to the shield
       on('moon', t, T2 + D.p9b * .09); on('go0', t, T2 + D.p9b * .06); for (let i = 1; i < 9; i++) on('go' + i, t, T2 + D.p9b * (.56 + (i - 1) * .045), .9); });
     // 8. the door rolls, and there is the evening
-    G.audio.fx('stone'); const q0 = c.position.clone(); yield* G.shot(6.4, (x, t) => { U.roll(t / 3.6); const z = q0.z - 5.3 * ease(clamp((t - 1.4) / 5.6)); c.position.set(q0.x, q0.y, z); c.fov = lerp(56, 50, ease(t / 6)); c.lookAt(U.dx, lerp(1.0, q0.y + (z - U.dz + 6) * (4 - FIRST[1]) / Math.hypot(FIRST[0], FIRST[2]), ease(t / 3)), U.dz - 6); G.expo = lerp(1.35, .95, ease(t / 4)); U.out.material.uniforms.uA.value = me.evening / G.expo * (1 + .35 * (1 - ease(t / 5))); G.shake = Math.max(G.shake, .012 * (1 - clamp(t / 3.6))); }); G.next({ d: 1.4 }); } }
+    G.audio.fx('stone'); const q0 = c.position.clone(); yield* G.shot(6.4, (x, t) => { U.roll(t / 3.6); const z = q0.z - 5.3 * ease(clamp((t - 1.4) / 5.6)); c.position.set(q0.x, q0.y, z); c.fov = lerp(46, 50, ease(t / 6)); c.lookAt(U.dx, lerp(1.0, q0.y + (z - U.dz + 6) * (4 - FIRST[1]) / Math.hypot(FIRST[0], FIRST[2]), ease(t / 3)), U.dz - 6); G.expo = lerp(1.35, .95, ease(t / 4)); U.out.material.uniforms.uA.value = me.evening / G.expo * (1 + .35 * (1 - ease(t / 5))); G.shake = Math.max(G.shake, .012 * (1 - clamp(t / 3.6))); }); G.next({ d: 1.4 }); } }
 const FIRST = [47.5, 1.8, 13.4]; // where the eye stands as it steps out of the round door
 
 // the climb leans north, with the sunset on the left: how far forward the path is at a given height
