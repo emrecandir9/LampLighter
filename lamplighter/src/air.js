@@ -50,6 +50,8 @@ void main(){ vec2 uv=vC+.5, q=(uv-uJ)*uN, c=floor(q)+.5; vec4 a=texture2D(t,q/uN
   vec4 v=uIP*vec4(vC*2.,1.,1.); vec3 rd=normalize(uVR*(v.xyz/v.w)); vec4 p=uPP*vec4(rd*d*1000.+uDE,1.); vec2 h=p.xy/p.w*.5+.5; if(uNew>.5||p.w<=0.||h.x<0.||h.y<0.||h.x>1.||h.y>1.){ gl_FragColor=a; return; }
   vec2 e=q-c; float w=exp(-dot(e,e)*5.); vec4 m=(hi-lo)*.35, o=clamp(texture2D(tH,h),lo-m,hi+m); gl_FragColor=mix(o,mix(a,av,.5),.07+.06*w); }`;
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+// the way out through the air: the same sky, thinner with every kilometre, until the world is a globe
+export const leave = (W) => { const m = new THREE.Matrix3().copy(W.w.u.uL2W.value), z = new THREE.Vector3(); return (d, h) => { W.tick(1 / 60, h * 1000, z); W.air.alpha.value = 1 - Math.min(1, Math.max(0, Math.log(h / 110) / 1.6)); if (h > 550) { W.air.mesh.visible = false; W.G.scene.fog = null; } W.w.place(d.clone().applyMatrix3(m).multiplyScalar(W.w.b.r + h), h); }; };
 export class Air {
   // stops: [height m, colour, haze per metre, share of sunlight that still arrives] from low to high; layers: [base, top, cover 0..1, size of a cloud in m, density per metre, colour]
   constructor(G, { stops, layers = [], far = 60000, floor = -1e9, sun = '#ffffff', glow = 2, top = 1e9, crisp = false }) { this.G = G; const c = (h) => new THREE.Color(h); this.stops = stops.map(([h, k, z, s]) => ({ h, c: c(k), z, s })); const L = layers, z4 = () => new V4(0, 0, 0, 0);
