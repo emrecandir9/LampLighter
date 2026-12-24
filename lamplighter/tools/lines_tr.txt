@@ -195,7 +195,7 @@ u14|Buzdaki deliğin başında yanan küçük bir lamba bıraktık. Kibarlık ol
 y12|Yakıt gemide, birkaç da dost edindik. Şimdi Satürn. Motora buz, halkaya örtü.
 g1|Bin dokuz yüz altmışıncı gün. Satürn. Bir şakam hazırdı. Rafa kaldırdım.
 g2|Fener. Fırın yeniden açıldı. Pasta vardı. Gerçek pasta. Masaya senin için bir dilim koydum. Sonra onu da senin yerine yedim.
-g2b|O küçük kıza söyle, henüz adları yok. O seçebilir.
+g2b|Küçük kıza söyle, buzun altındaki ışıkların henüz adı yok. O seçebilir.
 g3|Halkalar neredeyse Ay yolu kadar geniş, bir evden de ince. Yandan gireceğiz.
 g4|Hepsi buz. Motorun itmesi için bir ton gerek. Burnumuzdaki ağ parlak tozu toplar. Büyüklerin çevresinden dolaş.
 g5|Bu tertemiz su. Okyanuslardan bile yaşlı.

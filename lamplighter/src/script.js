@@ -212,7 +212,7 @@ export const LINES = {
   y12: ['W', "Fuel's aboard, and we've made some friends. Now Saturn. Ice for the engine, and a blanket for the ring."],
   g1: ['W', "Day one thousand nine hundred and sixty. Saturn. I had a joke ready. I've put it away."],
   g2: ['E', 'Lantern. The bakery opened again. There was cake. Real cake. I put a slice on the table for you. Then I ate it for you.'],
-  g2b: ['W', "Tell the little girl they don't have names yet. She can choose."],
+  g2b: ['W', "Tell the little girl the lights under the ice don't have names yet. She can choose."],
   g3: ['W', 'The rings are nearly as wide as the road to the Moon, and thinner than a house. We go in from the side.'],
   g4: ['W', "It's all ice. The engine needs a tonne of it to push with. The net on our nose will catch the bright dust. Go round the big ones."],
   g5: ['W', "That's clean water. It's older than the oceans."],
