@@ -1,4 +1,4 @@
 node_modules/
-.DS_Store
-tools/out/
+lamplighter/dist/
 __pycache__/
+.DS_Store
