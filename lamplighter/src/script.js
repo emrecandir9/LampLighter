@@ -319,3 +319,8 @@ export const LINES = {
   z14: ['X', 'Lantern, this is Earth. Nobody here remembers the old words very well. But there is a lamp in Cappadocia that has never been allowed to go out. We call it Emre.', 'Lantern, this is Earth. Nobody here remembers the old words very well. But there is a lamp in Cappadocia that has never been allowed to go out. We call it Emray.'],
   z15: ['W', 'Leave it on.'],
 };
+// What a line does to the faces that hear or say it (keys of FEEL in body.js); [first, seconds, then] when it turns half way.
+export const FACE = {
+  z20: ['warm', 3.2, 'sad'], z1: ['worry'], z0c: ['worry'], z0d: ['sad'], z1b: ['moved'], z2: ['sad', 8.5, 'moved'], q13: ['awe'], q14: ['awe', 2.5, 'joy'], q15: ['joy'],
+  r8: ['warm'], r9: ['moved'], r10: ['calm'], r11: ['sad'], r12: ['firm'], r13: ['worry'], r13b: ['worry', 6, 'moved'], r14: ['awe'], r15: ['moved', 3.5, 'warm'], y6: ['firm', 2, 'warm'], y7: ['warm'], y8: ['joy'],
+};

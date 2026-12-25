@@ -1,5 +1,6 @@
 // Who they are: shape (MakeHuman targets), height, skin, what they wear, how the face moves
-const face = { blink: { 'eye-left-closure': 1, 'eye-right-closure': 1 }, open: { 'mouth-open': .55 }, round: { 'mouth-pursing': .8, 'mouth-open': .25 }, smile: { 'mouth-corner-puller': .7 }, brows: { 'eyebrows-left-up': .8, 'eyebrows-right-up': .8 } };
+const face = { blink: { 'eye-left-closure': 1, 'eye-right-closure': 1 }, open: { 'mouth-open': .55 }, round: { 'mouth-pursing': .8, 'mouth-open': .25 }, smile: { 'mouth-corner-puller': .7 }, brows: { 'eyebrows-left-up': .8, 'eyebrows-right-up': .8 },
+  inner: { 'eyebrows-left-inner-up': 1, 'eyebrows-right-inner-up': 1 }, frown: { 'eyebrows-left-down': 1, 'eyebrows-right-down': 1 }, squint: { 'eye-left-slit': 1, 'eye-right-slit': 1 }, wide: { 'eye-left-opened-up': 1, 'eye-right-opened-up': 1 }, down: { 'mouth-depression': 1 }, press: { 'mouth-compression': 1 }, ee: { 'mouth-retraction': 1 }, lift: { 'mouth-elevation': 1 } };
 const D = [['_diffuse', 1024], ['_normal', 1024]], one = (s = 512) => ({ pics: [['_diffuse', s]] }), brow = (n) => ['eyebrows', 'eyebrow00' + n, { pics: [['', 256]] }], lash = (n) => ['eyelashes', 'eyelashes0' + n, { pics: [['', 256]] }];
 // under a coat only the hands and the head are left of the body, and of the trousers what shows below the hem
 const under = (hem) => (x, y, z, J, ID) => y < J[ID.neck][1] + .012 && Math.abs(x) < J[ID.handL][0] - .03, jeans = (below) => ['clothes', 'male_casualsuit02', { ...{ pics: D }, below }];
@@ -19,4 +20,6 @@ export const PEOPLE = {
   suitM: { tall: 1.78, skin: 'young_caucasian_male2', face, shape: { 'caucasian-male-young': 1 }, look: { eye: .06, nose: .12, tip: .10, jaw: .03, lips: .10, cheek: .2 }, cover: neck, wear: [['hair', 'short03', { ...one(1024), move: fringe }], brow(1), lash(1)] },
   suitN: { tall: 1.78, skin: 'young_african_male', face, shape: { 'caucasian-male-young': 1 }, look: { eye: .04, nose: -.22, tip: .10, jaw: .04, lips: .55, cheek: .3 }, cover: neck, wear: [tied('afro01'), brow(3), lash(1)] },
   suitK: { tall: 1.24, skin: 'young_caucasian_female', face, shape: { 'caucasian-female-child': .55, 'caucasian-female-baby': .45 }, cover: neck, wear: [tied('braid01', 1.05), brow(7), lash(1)] } };
+// teeth for the two whose mouths are seen up close, set a little lower than they come so the upper row shows
+for (const [n, dy, dz] of [['emre', .0055, .004], ['suitF', .0055, .006]]) PEOPLE[n].wear.push(['teeth', 'teeth_base', { pics: [['', 256]], move: (x, y, z) => [x, y - dy, z - dz] }]);
 for (const [n, p] of Object.entries(PEOPLE)) if (p.base) { const b = PEOPLE[p.base]; PEOPLE[n] = { ...b, ...p, wear: p.wear ?? b.wear.map((w) => w[0] === 'hair' ? ['hair', p.hair[0], { ...one(1024), ...p.hair[1] }] : w) }; }
