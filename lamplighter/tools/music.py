@@ -82,6 +82,14 @@ def prologue():
     s.swell(4.5, 4.5, .9, 60, 900); s.drum(9, .8, 40, 1.2); [s.drum(9 + i * 1.6, .32, 44, .6) for i in range(1, 9)]; s.swell(24, 6, .5)
     for t, m in ((30.5, 'A4'), (32, 'D5'), (32.8, 'E5'), (34, 'F5'), (36, 'E5'), (37, 'C5'), (38.5, 'A4')): s.piano(n(m), t, 3, .42)
     s.out('prologue', fade=3)
+def cave():  # under the rock, and under a voice: a drone, a few low notes, the lamp theme on a far piano. Ends open, on A, and the round door answers it
+    s = Mix(68, 60, seed=71)
+    for t, k, d in ((0, 'Dm', 15), (14, 'Dm', 9), (22, 'Bb', 8), (29, 'F', 8), (36, 'Gm', 8), (43, 'Dm', 7), (49, 'Bb', 6), (54, 'A', 13)): c = ch(k); s.sub(c[0], t, d, .26); [s.strings(m, t, d, .20, att=3, bright=.14) for m in c[1:4]]
+    for t, m, v in ((3, 'D3', .16), (3.4, 'A3', .12), (7, 'E3', .11), (7.6, 'D3', .14), (11, 'A2', .15)): s.oud(n(m), t, 4, v, -.1, .9)
+    for t, m, d in TH: s.piano(n(m) - 12, 15.5 + t * 1.05, d * 2, .24, .1, .95)
+    for i, k in enumerate(['F', 'F', 'Gm', 'Gm', 'Dm', 'Dm', 'Bb', 'A']): c = ch(k); [s.piano(c[j], 32.5 + i * 3.5 + q * 1.75, 4, .13, -.2, .9) for q, j in enumerate((1, 3))]
+    for t, m, d in TH2[:7]: s.piano(n(m) - 12, 41 + t * 2, d * 3, .20, .15, .95)
+    s.out('cave', fade=5, rev=5., wet=.8, level=.045)
 def launch():
     s = Mix(64 * 60 / 104, 104, seed=6); b = s.b
     for i, k in enumerate(['Dm', 'Dm', 'Bb', 'Bb', 'F', 'F', 'C', 'C', 'Dm', 'Dm', 'Bb', 'Bb', 'Gm', 'Gm', 'A', 'A']):
