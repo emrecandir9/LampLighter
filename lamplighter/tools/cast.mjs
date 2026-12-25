@@ -20,6 +20,6 @@ export const PEOPLE = {
   suitM: { tall: 1.78, skin: 'young_caucasian_male2', face, shape: { 'caucasian-male-young': 1 }, look: { eye: .06, nose: .12, tip: .10, jaw: .03, lips: .10, cheek: .2 }, cover: neck, wear: [['hair', 'short03', { ...one(1024), move: fringe }], brow(1), lash(1)] },
   suitN: { tall: 1.78, skin: 'young_african_male', face, shape: { 'caucasian-male-young': 1 }, look: { eye: .04, nose: -.22, tip: .10, jaw: .04, lips: .55, cheek: .3 }, cover: neck, wear: [tied('afro01'), brow(3), lash(1)] },
   suitK: { tall: 1.24, skin: 'young_caucasian_female', face, shape: { 'caucasian-female-child': .55, 'caucasian-female-baby': .45 }, cover: neck, wear: [tied('braid01', 1.05), brow(7), lash(1)] } };
-// teeth for the two whose mouths are seen up close, set a little lower than they come so the upper row shows
-for (const [n, dy, dz] of [['emre', .0055, .004], ['suitF', .0055, .006]]) PEOPLE[n].wear.push(['teeth', 'teeth_base', { pics: [['', 256]], move: (x, y, z) => [x, y - dy, z - dz] }]);
+// the upper teeth, for the two whose mouths are seen up close, set a little lower than they come so they show; the lower row stays behind the lip in speech, so it is left out
+for (const [n, dz] of [['emre', .004], ['suitF', .006]]) PEOPLE[n].wear.push(['teeth', 'teeth_base', { pics: [['', 256]], comp: [2860, 3362, 2923, 3425, 2986, 3488, 3049, 3551, 3112, 3614, 3175, 3677, 3238, 3740, 3301, 3803], move: (x, y, z) => [x, y - .0055, z - dz] }]);
 for (const [n, p] of Object.entries(PEOPLE)) if (p.base) { const b = PEOPLE[p.base]; PEOPLE[n] = { ...b, ...p, wear: p.wear ?? b.wear.map((w) => w[0] === 'hair' ? ['hair', p.hair[0], { ...one(1024), ...p.hair[1] }] : w) }; }
