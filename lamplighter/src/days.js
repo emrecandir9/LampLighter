@@ -25,7 +25,7 @@ export class Days {
 }
 // Cappadocia, the night of the storm: the power is out, the sky is burning, and a girl stands above a city nobody has used for three hundred years
 export class Eve {
-  constructor(G, root) { this.G = G; const gr = this.gr = G.cappa ??= new Ground(G.ren, { H: CAPPA_H, spots: [[0, 0, 70]], scene: G.scene, color: CAPPA_C, curve: 6371000, rocks: false, seedN: 5 }); gr.show(true); gr.cell = null; const o = this.o = new THREE.Group(), gy = this.gy = gr.h(0, 0); root.add(o);
+  constructor(G, root) { this.G = G; const gr = this.gr = G.cappa ??= new Ground(G.ren, { kind: 'sand', rough: '.95', H: CAPPA_H, spots: [[0, 0, 70]], scene: G.scene, color: CAPPA_C, curve: 6371000, rocks: false, seedN: 5 }); gr.show(true); gr.cell = null; const o = this.o = new THREE.Group(), gy = this.gy = gr.h(0, 0); root.add(o);
     this.reach = { value: 0 }; const from = { value: new THREE.Vector2() }, bulb = new THREE.ShaderMaterial({ uniforms: { uR: this.reach, uO: from }, vertexShader: 'varying vec2 vW; void main(){ vec4 w=modelMatrix*vec4(position,1.); vW=w.xz; gl_Position=projectionMatrix*viewMatrix*w; }', fragmentShader: 'uniform float uR; uniform vec2 uO; varying vec2 vW; void main(){ gl_FragColor=vec4(mix(vec3(.022,.018,.018),vec3(3.2,1.75,.72),smoothstep(uR,uR-2.5,distance(vW,uO))),1.); }' });
     this.glow = new THREE.MeshBasicMaterial({ color: '#000000' }); const Y = this.Y = new Yard(gr, gy, { lamp: bulb, glow: this.glow }); o.add(Y.o); const P = this.P = this.path(.30), F = this.F = this.path(.36).sub(P).setY(0).normalize(), S = this.S = v(-F.z, 0, F.x); from.value.set(P.x, P.z);
     // the girl, first with empty hands, then with the lamp

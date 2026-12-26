@@ -2,7 +2,7 @@
 import * as THREE from 'three'; import { Ground, CAPPA_H, CAPPA_C } from './ground.js'; import { Parts, G as Geo } from './kit.js'; import { RNOISE, N3 } from './glsl.js'; import { lantern } from './oldlamps.js'; import { ease, clamp, lerp } from './flow.js';
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = v(0, 1, 0);
 export function future(G, root) {
-  const gr = G.cappa ??= new Ground(G.ren, { H: CAPPA_H, spots: [[0, 0, 70]], scene: G.scene, color: CAPPA_C, curve: 6371000, rocks: false, seedN: 5 }); gr.show(true); gr.cell = null; const o = new THREE.Group(), y = gr.h(0, 0); root.add(o);
+  const gr = G.cappa ??= new Ground(G.ren, { kind: 'sand', rough: '.95', H: CAPPA_H, spots: [[0, 0, 70]], scene: G.scene, color: CAPPA_C, curve: 6371000, rocks: false, seedN: 5 }); gr.show(true); gr.cell = null; const o = new THREE.Group(), y = gr.h(0, 0); root.add(o);
   // a low stone with a hollow cut into it, stones laid by many hands around it
   const p = new Parts(.9), h = (x, z) => gr.h(x, z); { // the stone: a worn block with a rounded head, and an arched hollow just deep enough to keep the wind off a flame
     const O = new THREE.Shape(), A = new THREE.Path(), n = 60; O.moveTo(-1.16, -.4); for (let i = 0; i <= n; i++) { const t = Math.PI * (1 - i / n), c = Math.cos(t); O.lineTo(1.03 * Math.sign(c) * Math.abs(c) ** .72, 1.72 + .74 * Math.sin(t) ** .8 + .018 * Math.sin(t * 5)); } O.lineTo(1.16, -.4); A.moveTo(-.52, .72); A.lineTo(.52, .72); A.lineTo(.52, 1.52); A.absarc(0, 1.52, .52, 0, Math.PI); A.lineTo(-.52, .72); O.holes.push(A);
